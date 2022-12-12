@@ -14,15 +14,15 @@
         "
         class="img-item"
         :class="{
-          'item-selected': parseInt(item.id) == $store.state.headgear_top_id,
-          'item-disabled': parseInt(item.viewID) == 0,
+          'item-selected': parseInt(item.id) === $store.state.headgear_top_id,
+          'item-disabled': parseInt(item.viewID) === 0,
         }"
         :viewID="item.viewID"
         :id="item.id"
         data-bs-toggle="tooltip"
         data-bs-placement="top"
+        :alt="item.name"
         :title="item.name"
-        :name="item.name"
         @click="clickItem($event)"
       />
     </li>

@@ -14,8 +14,8 @@
         "
         class="img-item"
         :class="{
-          'item-selected': parseInt(item.id) == $store.state.headgear_mid_id,
-          'item-disabled': parseInt(item.viewID) == 0,
+          'item-selected': parseInt(item.id) === $store.state.headgear_mid_id,
+          'item-disabled': parseInt(item.viewID) === 0,
         }"
         :viewID="item.viewID"
         :id="item.id"

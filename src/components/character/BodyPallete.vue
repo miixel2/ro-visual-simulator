@@ -6,8 +6,11 @@
                 v-for="(pallete, index) in body_pallete_list"
                 :key="index"
                 class="li-body-pallete btn btn-outline-primary"
-                :class="{ 'active': pallete.id == $store.state.character.bodyPalette }"
+                :class="{ 'active': pallete.id === $store.state.character.bodyPalette }"
                 :id="pallete.id"
+                :title="pallete.name"
+                data-bs-toggle="tooltip"
+                data-bs-placement="top"
                 @click="clickBodyPallete($event)"
             >
                 {{ pallete.id }}

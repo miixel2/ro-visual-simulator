@@ -78,16 +78,16 @@ export default createStore({
       state.garment_name = name;
     },
     SAVE_CHARACTER_POSITION(state, side) {
-      if (side == "left") {
+      if (side === "left") {
         let action = (state.character.action + 1) % 8;
-        if (action == 0) {
+        if (action === 0) {
           state.character.action -= 7;
         } else {
           state.character.action++;
         }
       } else {
         let action = state.character.action % 8;
-        if (action == 0) {
+        if (action === 0) {
           state.character.action += 7;
         } else {
           state.character.action--;
@@ -98,9 +98,9 @@ export default createStore({
       let positions = [1, 0, 2];
       let current_head_position = state.character.headdir;
       let index = positions.findIndex(
-        (index) => index == current_head_position
+        (index) => index === current_head_position
       );
-      if (side == "right") {
+      if (side === "right") {
         if (index > 0) index--;
         state.character.headdir = positions[index];
       } else {
