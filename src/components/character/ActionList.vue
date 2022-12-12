@@ -7,6 +7,10 @@
                 class="simicon"
                 :class="action.class"
                 :id="action.id"
+                data-bs-toggle="tooltip"
+                data-bs-placement="top"
+                :alt='action.name'
+                :title='action.name'
                 @click="clickAction($event)"
             ></li>
         </ul>
