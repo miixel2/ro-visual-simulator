@@ -1,0 +1,20 @@
+steps:
+  #Create .env file from Google Cloud Build substitution variables
+  - name: node
+    entrypoint: npm
+    args: ["run", "create-env"]
+    env:
+      - 'VUE_APP_NAME=${_VUE_APP_NAME}'
+      - 'VUE_APP_API_URL=${_VUE_APP_API_URL}'
+      - 'VUE_APP_API_KEY=${_VUE_APP_API_KEY}'
+      - 'VUE_APP_ITEM_URL=${_VUE_APP_ITEM_URL}'
+      - 'VUE_APP_AUTHOR_GITHUB_LINK=${_VUE_APP_AUTHOR_GITHUB_LINK}'
+      - 'VUE_APP_PROJECT_GITHUB_LINK=${_VUE_APP_PROJECT_GITHUB_LINK}'
+      - 'VUE_APP_PROJECT_SPONSE_LINK=${_VUE_APP_PROJECT_SPONSE_LINK}'
+      - 'VUE_APP_I18N_LOCALE=${_VUE_APP_I18N_LOCALE}'
+      - 'VUE_APP_I18N_FALLBACK_LOCALE=${_VUE_APP_I18N_FALLBACK_LOCALE}'
+      - 'VUE_APP_I18N_SUPPORTED_LOCALE=${_VUE_APP_I18N_SUPPORTED_LOCALE}'
+  #The .env file is prepared and ready to deploy to Google App Engine
+  - name: "gcr.io/cloud-builders/gcloud"
+    args: ["app", "deploy"]
+timeout: "1600s"
