@@ -2,7 +2,7 @@
 runtime: custom
 env: flex
 # If you have one application, please use "default" for service
-service: vuejsmedium
+service: default
 # VPC Network if you have one
 #network:
 #  name: default
