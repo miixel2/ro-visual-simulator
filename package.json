@@ -2,12 +2,20 @@
   "name": "ragnarok-visual-simulator",
   "version": "0.1.0",
   "private": true,
+  "license": "GNU",
+  "repository": "git@github.com:miixel2/ro-visual-simulator.git",
+  "author": "Thanakit Jumparuang <1920740+miixel2@users.noreply.github.com>",
+  "engines": {
+    "node": "16",
+    "yarn": ">=1.22.7"
+  },
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
     "start": "node server.js",
     "i18n:report": "vue-cli-service i18n:report --src \"./src/**/*.?(js|vue)\" --locales \"./src/locales/**/*.json\"",
-    "create-env": "printenv > .env"
+    "create-env": "printenv > .env",
+    "semantic-release": "semantic-release"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.2",
@@ -19,7 +27,10 @@
     "vue": "^3.2.13",
     "vue-i18n": "^9.1.0",
     "vue-router": "^4.0.3",
-    "vuex": "^4.0.0"
+    "vuex": "^4.0.0",
+    "@semantic-release/changelog": "^6.0.1",
+    "@semantic-release/git": "^10.0.1",
+    "semantic-release": "^19.0.3"
   },
   "devDependencies": {
     "@intlify/vue-i18n-loader": "^3.0.0",
