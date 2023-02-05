@@ -1,0 +1,33 @@
+# 1.0.0 (2023-02-05)
+
+
+### Bug Fixes
+
+* avoid dependency expression ([bb600a7](https://github.com/miixel2/ro-visual-simulator/commit/bb600a7e9bdadb40fee16a35d8c891c27f503707))
+* avoid render in item list ([cbaff8f](https://github.com/miixel2/ro-visual-simulator/commit/cbaff8fa353842a07f7c830a8bbeaa85ba758dd0))
+* change key in ItemList to correct render tooltip ([1420226](https://github.com/miixel2/ro-visual-simulator/commit/142022656eb35811b1c91cd1751934f91789cf0b))
+* downgrade autoprefixer to avoid build warning ([d3ab8f7](https://github.com/miixel2/ro-visual-simulator/commit/d3ab8f7752c2629d6d818a7b8669840ef5839b40))
+* itemList tooltip render after search ([4508655](https://github.com/miixel2/ro-visual-simulator/commit/45086558316fa43e91ce7f55262ffd737a886a9d))
+* update api address ([e96b19b](https://github.com/miixel2/ro-visual-simulator/commit/e96b19bf824c5671eb5937fe02ab70a1107b8c32))
+* update node modules ([ba2b93b](https://github.com/miixel2/ro-visual-simulator/commit/ba2b93ba89fec4cd473a163d02daf72170dbfafc))
+* use router active class in navbar link ([7b44a2d](https://github.com/miixel2/ro-visual-simulator/commit/7b44a2daeead1bb09462d4ceea9829a5f6a9522e))
+
+
+### Features
+
+* add contributors list in about page ([a0dbf1c](https://github.com/miixel2/ro-visual-simulator/commit/a0dbf1c5447e9f4fc4fe87552325cae13abb51ff))
+* add locale support ([650eb22](https://github.com/miixel2/ro-visual-simulator/commit/650eb2212430eaa1831f4986f7f1e266f2d882b5))
+* add more character reset options ([fc4e72f](https://github.com/miixel2/ro-visual-simulator/commit/fc4e72f8fccc3ad85f1c6b35f4cbd9e4abdbebcd))
+* add support to heroku deploy ([accca23](https://github.com/miixel2/ro-visual-simulator/commit/accca23b6dcbd4c537b687ee7fc188ed3117bbb1))
+* add turn character head ([2ee5ec7](https://github.com/miixel2/ro-visual-simulator/commit/2ee5ec7c48c6328866ea5b8ed3e7cc20f7660d63))
+* add use arrow key to move between items ([441e26f](https://github.com/miixel2/ro-visual-simulator/commit/441e26f7033c331cf07c8fadaf4e126f7bb2a759))
+* added item forbidden background ([0d7489a](https://github.com/miixel2/ro-visual-simulator/commit/0d7489a73c228dd03aa0fb7a45a44871a2c3a2fe))
+* reset item name in tab when click to reset ([e5d405a](https://github.com/miixel2/ro-visual-simulator/commit/e5d405ac5cb7b8685d13888f60e319b8ff800687))
+* semantic release plus missing file ([13dacb4](https://github.com/miixel2/ro-visual-simulator/commit/13dacb457d5cef7d77e14cbda991b95780054f30))
+* show item name in tab when select ([058dc51](https://github.com/miixel2/ro-visual-simulator/commit/058dc511ab6c30c7027b4227a8f68e9836d84006))
+* thro support 1 ([b225a76](https://github.com/miixel2/ro-visual-simulator/commit/b225a76e7a7961795259779b21660918d91327ed))
+
+
+### Reverts
+
+* Revert "work around to character http request" ([8e4c955](https://github.com/miixel2/ro-visual-simulator/commit/8e4c9556854581b378512c18b5a124d3c9cd69e2))
