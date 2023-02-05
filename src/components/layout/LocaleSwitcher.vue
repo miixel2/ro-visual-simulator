@@ -4,7 +4,7 @@
       v-for="locale in locales"
       :value="locale"
       :key="locale"
-      :selected="locale == current_language"
+      :selected="locale === current_language"
       class="language_option"
     >
       {{ locale }}

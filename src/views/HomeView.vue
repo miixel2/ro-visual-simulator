@@ -168,7 +168,7 @@
                               role="tabpanel"
                               aria-labelledby="v-pills-garment-tab"
                             >
-                              <ItemListGarmet :item_filter="searchItemQuery" />
+                              <ItemListGarment :item_filter="searchItemQuery" />
                             </div>
                           </div>
                         </div>
@@ -260,7 +260,7 @@ import BodyPallete from "@/components/character/BodyPallete.vue";
 import JobList from "@/components/character/JobList.vue";
 import ItemListHeadTop from "@/components/character/ItemListHeadTop.vue";
 import ItemListHeadMid from "@/components/character/ItemListHeadMid.vue";
-import ItemListGarmet from "@/components/character/ItemListGarmet.vue";
+import ItemListGarment from "@/components/character/ItemListGarment.vue";
 import ItemListHeadBottom from "@/components/character/ItemListHeadBottom.vue";
 import Character from "@/components/character/Character.vue";
 import TurnCharacter from "@/components/character/TurnCharacter.vue";
@@ -292,7 +292,7 @@ export default {
     ItemListHeadTop,
     ItemListHeadMid,
     ItemListHeadBottom,
-    ItemListGarmet,
+    ItemListGarment: ItemListGarment,
     Character,
     TurnCharacter,
     ActionList,

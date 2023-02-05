@@ -4,8 +4,11 @@
             <li v-for="(job, index) in job_list" class="li-job" :key="index">
                 <img
                     :src="require('../../assets/img/job/icon_jobs_' + job.id + '.png')"
-                    :class="{ 'job-selected': job.id == $store.state.character.job }"
+                    :class="{ 'job-selected': job.id === parseInt($store.state.character.job) }"
                     :alt="job.name"
+                    :title="job.name"
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="top"
                     :id="job.id"
                     @click="clickJob($event)"
                 />
