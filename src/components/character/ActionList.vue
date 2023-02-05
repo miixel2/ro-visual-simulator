@@ -7,6 +7,10 @@
                 class="simicon"
                 :class="action.class"
                 :id="action.id"
+                data-bs-toggle="tooltip"
+                data-bs-placement="top"
+                :alt='action.name'
+                :title='action.name'
                 @click="clickAction($event)"
             ></li>
         </ul>
@@ -37,9 +41,9 @@ export default {
     }, methods: {
         ...mapMutations(['SAVE_ACTION']),
         clickAction: function (event) {
-            if (this.active)
-                this.active.target.classList.remove('action-selected')
-
+            if (this.active) {
+              this.active.target.classList.remove('action-selected')
+            }
             this.active = event
             this.active.target.classList.add('action-selected')
             this.SAVE_ACTION(parseInt(event.target.id))

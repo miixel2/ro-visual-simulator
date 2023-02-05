@@ -78,11 +78,11 @@ export default {
             this.SAVE_HAIR_COLOR(parseInt(event.target.id))
         },
         overHairColor: function (event) {
-            if (this.active && this.active.target.id != event.target.id)
+            if (this.active && this.active.target.id !== event.target.id)
                 event.target.src = require('../../assets/img/color/color' + event.target.id + '_over.png')
         },
         leaveHairColor: function (event) {
-            if (this.active && this.active.target.id != event.target.id)
+            if (this.active && this.active.target.id !== event.target.id)
                 event.target.src = require('../../assets/img/color/color' + event.target.id + '_off.png')
         }
     }

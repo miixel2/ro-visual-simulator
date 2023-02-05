@@ -4,7 +4,7 @@
             <li v-for="(head, index) in heads.human_male" :key="index">
                 <img
                     class="li-head-normal"
-                    :class="{ 'li-head-select': parseInt(head) == $store.state.character.head }"
+                    :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
                     :src="require('../../assets/img/head/img_hairstyle' + head + '.png')"
                     :id="head"
                     @click="clickHead($event)"
@@ -15,7 +15,7 @@
             <li v-for="(head, index) in heads.human_female" :key="index">
                 <img
                     class="li-head-normal"
-                    :class="{ 'li-head-select': parseInt(head) == $store.state.character.head }"
+                    :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
                     :src="require('../../assets/img/head/img_hairstyle_girl' + head + '.png')"
                     :id="head"
                     @click="clickHead($event)"
@@ -26,7 +26,7 @@
             <li v-for="(head, index) in heads.doram_male" :key="index">
                 <img
                     class="li-head-normal"
-                    :class="{ 'li-head-select': parseInt(head) == $store.state.character.head }"
+                    :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
                     :src="require('../../assets/img/head/img_hairstyle_doramboy' + head + '.png')"
                     :id="head"
                     @click="clickHead($event)"
@@ -37,7 +37,7 @@
             <li v-for="(head, index) in heads.doram_female" :key="index">
                 <img
                     class="li-head-normal"
-                    :class="{ 'li-head-select': parseInt(head) == $store.state.character.head }"
+                    :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
                     :src="require('../../assets/img/head/img_hairstyle_doramgirl' + head + '.png')"
                     :id="head"
                     @click="clickHead($event)"
@@ -80,13 +80,13 @@ export default {
         changeHeadList: function () {
             this.human_male = this.human_female = this.doram_male = this.doram_female = false
             if (this.character.gender) {
-                if (parseInt(this.character.job[0]) == 4218 || parseInt(this.character.job[0]) == 4308) {
+                if (parseInt(this.character.job[0]) === 4218 || parseInt(this.character.job[0]) === 4308) {
                     this.doram_male = true
                 } else {
                     this.human_male = true
                 }
             } else {
-                if (parseInt(this.character.job[0]) == 4218 || parseInt(this.character.job[0]) == 4308) {
+                if (parseInt(this.character.job[0]) === 4218 || parseInt(this.character.job[0]) === 4308) {
                     this.doram_female = true
                 } else {
                     this.human_female = true
