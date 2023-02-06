@@ -32,3 +32,12 @@ npm run build
 
 ### Customize configuration
 See [Configuration Reference](https://cli.vuejs.org/config/).
+
+### Update Data from Divide-Pride command
+```
+for i in $(< ggt_headup_ids.json); do
+    echo "Fething for $i"
+    item=$(curl -s "https://www.divine-pride.net/api/database/Item/${i}?server=thROG&apiKey=2099a2704d2291dfa89392089e874d78")
+    echo "{\"id\": $i, \"name\": \"$(echo $item | jq -r '.name')\", \"viewId\": $(echo $item | jq -r '.classNum')},"  >> ggt_headup_ids_update.json    
+done
+```
