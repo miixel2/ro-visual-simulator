@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.0.0...v1.1.0) (2023-02-06)
+
+
+### Features
+
+* add linter and prettier ([cc8bb65](https://github.com/miixel2/ro-visual-simulator/commit/cc8bb65e700b52b15b3ee2d3eaea674a7b0fd21b))
+
 # 1.0.0 (2023-02-05)
 
 
