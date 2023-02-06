@@ -3,10 +3,10 @@
         <ul class="ul-hair-color">
             <li v-for="(color, index) in colors" :key="index" class="li-hair-color">
                 <img
+                    :id="color.id"
                     :src="require('../../assets/img/color/color' + color.id + '_off.png')"
                     :alt="color.name"
-                    :id="color.id"
-                     class="img-hair-color"
+                    class="img-hair-color"
                     @click="clickHairColor($event)"
                     @mouseover="overHairColor($event)"
                     @mouseleave="leaveHairColor($event)"
@@ -27,46 +27,46 @@ export default {
             colors: [
                 {
                     id: '01',
-                    name: 'off'
+                    name: 'off',
                 },
                 {
                     id: '02',
-                    name: 'yellow'
+                    name: 'yellow',
                 },
                 {
                     id: '03',
-                    name: 'purple'
+                    name: 'purple',
                 },
                 {
                     id: '04',
-                    name: 'brown'
+                    name: 'brown',
                 },
                 {
                     id: '05',
-                    name: 'green'
+                    name: 'green',
                 },
                 {
                     id: '06',
-                    name: 'blue'
+                    name: 'blue',
                 },
                 {
                     id: '07',
-                    name: 'white'
+                    name: 'white',
                 },
                 {
                     id: '08',
-                    name: 'black'
+                    name: 'black',
                 },
                 {
                     id: '09',
-                    name: 'red'
+                    name: 'red',
                 },
-            ]
+            ],
         }
     },
     methods: {
         ...mapMutations(['SAVE_HAIR_COLOR']),
-        clickHairColor: function (event) {
+        clickHairColor(event) {
             if (this.active)
                 this.active.target.src = require('../../assets/img/color/color' + this.active.target.id + '_off.png')
 
@@ -77,15 +77,15 @@ export default {
             }, 200)
             this.SAVE_HAIR_COLOR(parseInt(event.target.id))
         },
-        overHairColor: function (event) {
+        overHairColor(event) {
             if (this.active && this.active.target.id !== event.target.id)
                 event.target.src = require('../../assets/img/color/color' + event.target.id + '_over.png')
         },
-        leaveHairColor: function (event) {
+        leaveHairColor(event) {
             if (this.active && this.active.target.id !== event.target.id)
                 event.target.src = require('../../assets/img/color/color' + event.target.id + '_off.png')
-        }
-    }
+        },
+    },
 }
 </script>
 

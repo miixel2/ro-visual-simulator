@@ -1,13 +1,13 @@
 <template>
     <div class="container-body-pallete">
-        <h6>{{$t("clothesColor")}}</h6>
+        <h6>{{ $t('clothesColor') }}</h6>
         <ul class="ul-body-pallete-list">
             <li
                 v-for="(pallete, index) in body_pallete_list"
+                :id="pallete.id"
                 :key="index"
                 class="li-body-pallete btn btn-outline-primary"
-                :class="{ 'active': pallete.id === $store.state.character.bodyPalette }"
-                :id="pallete.id"
+                :class="{ active: pallete.id === $store.state.character.bodyPalette }"
                 :title="pallete.name"
                 data-bs-toggle="tooltip"
                 data-bs-placement="top"
@@ -29,28 +29,29 @@ export default {
             body_pallete_list: [
                 {
                     id: 0,
-                    name: 'regular'
+                    name: 'regular',
                 },
                 {
                     id: 1,
-                    name: 'blue'
+                    name: 'blue',
                 },
                 {
                     id: 2,
-                    name: 'red'
+                    name: 'red',
                 },
                 {
                     id: 3,
-                    name: 'green'
+                    name: 'green',
                 },
             ],
         }
-    }, methods: {
+    },
+    methods: {
         ...mapMutations(['SAVE_BODY_PALETTE']),
-        clickBodyPallete: function (event) {
+        clickBodyPallete(event) {
             this.SAVE_BODY_PALETTE(parseInt(event.target.getAttribute('id')))
-        }
-    }
+        },
+    },
 }
 </script>
 

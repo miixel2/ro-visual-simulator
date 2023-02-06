@@ -3,14 +3,14 @@
         <ul class="ul-action-list">
             <li
                 v-for="action in actions"
+                :id="action.id"
                 :key="action.id"
                 class="simicon"
                 :class="action.class"
-                :id="action.id"
                 data-bs-toggle="tooltip"
                 data-bs-placement="top"
-                :alt='action.name'
-                :title='action.name'
+                :alt="action.name"
+                :title="action.name"
                 @click="clickAction($event)"
             ></li>
         </ul>
@@ -20,35 +20,36 @@
 <script>
 import { mapMutations } from 'vuex'
 export default {
-    name: "ActionList",
+    name: 'ActionList',
     data() {
         return {
             actions: [
-                { id: 0, name: "idle", class: "sim_a00" },
-                { id: 8, name: "walk", class: "sim_a01" },
-                { id: 16, name: "sitting", class: "sim_a02" },
-                { id: 24, name: "picking", class: "sim_a03" },
-                { id: 32, name: "standby", class: "sim_a04" },
-                { id: 40, name: "attacking", class: "sim_a10" },
-                { id: 48, name: "damage", class: "sim_a06" },
-                { id: 64, name: "dead", class: "sim_a08" },
-                { id: 80, name: "attack", class: "sim_a11" },
-                { id: 88, name: "attack", class: "sim_a12" },
-                { id: 96, name: "casting", class: "sim_a12" },
+                { id: 0, name: 'idle', class: 'sim_a00' },
+                { id: 8, name: 'walk', class: 'sim_a01' },
+                { id: 16, name: 'sitting', class: 'sim_a02' },
+                { id: 24, name: 'picking', class: 'sim_a03' },
+                { id: 32, name: 'standby', class: 'sim_a04' },
+                { id: 40, name: 'attacking', class: 'sim_a10' },
+                { id: 48, name: 'damage', class: 'sim_a06' },
+                { id: 64, name: 'dead', class: 'sim_a08' },
+                { id: 80, name: 'attack', class: 'sim_a11' },
+                { id: 88, name: 'attack', class: 'sim_a12' },
+                { id: 96, name: 'casting', class: 'sim_a12' },
             ],
-            active: false
+            active: false,
         }
-    }, methods: {
+    },
+    methods: {
         ...mapMutations(['SAVE_ACTION']),
-        clickAction: function (event) {
+        clickAction(event) {
             if (this.active) {
-              this.active.target.classList.remove('action-selected')
+                this.active.target.classList.remove('action-selected')
             }
             this.active = event
             this.active.target.classList.add('action-selected')
             this.SAVE_ACTION(parseInt(event.target.id))
-        }
-    }
+        },
+    },
 }
 </script>
 
@@ -58,7 +59,7 @@ export default {
 }
 
 .simicon {
-    background-image: url("~@/assets/img/interface/icons.png");
+    background-image: url('~@/assets/img/interface/icons.png');
     background-color: #f6feff;
     background-position: center;
     background-repeat: no-repeat;
