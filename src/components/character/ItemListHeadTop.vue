@@ -27,14 +27,14 @@
 
 <script>
 import { mapMutations } from 'vuex'
-import headUps from '../../static/data/costume/headup.json'
+import headTop from '../../static/data/costume/headtop.json'
 
 export default {
     name: 'ItemListHeadTop',
     props: ['item_filter'],
     data() {
         return {
-            items: headUps.items,
+            items: headTop.items,
             active: false,
         }
     },

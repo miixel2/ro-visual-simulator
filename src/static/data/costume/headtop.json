@@ -166,6 +166,30 @@
     {"id": 400020, "name": "Costume Beachball", "viewId": 1918},
     {"id": 400129, "name": "Costume Puriku Cap", "viewId": 2076},
     {"id": 400163, "name": "Costume Whale Cap", "viewId": 2140},
-    {"id": 400204, "name": "Costume Pink Witch Hat", "viewId": 2153}
+    {"id": 400204, "name": "Costume Pink Witch Hat", "viewId": 2153},
+
+    {"id": 31161, "name": "Costume Tiger Mask", "viewId": 181},
+    {"id": 19840, "name": "Costume Helm Of Sun", "viewId": 138},
+    {"id": 31028, "name": "Costume Black Cat Hoodie", "viewId": 1481},
+    {"id": 19540, "name": "Costume Rabbit Earplugs", "viewId": 515},
+    {"id": 19823, "name": "Costume White Cat Hood", "viewId": 1052},
+    {"id": 19424, "name": "Costume Master Cat", "viewId": 1806},
+    {"id": 436008, "name": "Costume Hwa Ho Jom Jong", "viewId": 2216},
+    {"id": 31030, "name": "Costume Tiger Face", "viewId": 483},
+    {"id": 21206, "name": "Costume Nut Cracker", "viewId": 1991},
+    {"id": 20299, "name": "Costume Face Crasher", "viewId": 1341},
+    {"id": 31455, "name": "Costume Enchanted Dog", "viewId": 1718},
+    {"id": 20397, "name": "Costume Jakk", "viewId": 1415},
+    {"id": 20195, "name": "Costume Scratching Cat", "viewId": 1292},
+    {"id": 19875, "name": "Costume Love Rabbit Hood", "viewId": 549},
+    {"id": 20468, "name": "Costume You in ONE", "viewId": 1462},
+    {"id": 440010, "name": "Costume Bear Head", "viewId": 2147},
+    {"id": 20163, "name": "Costume Lamb Hat", "viewId": 1278},
+    {"id": 20102, "name": "Costume Horse King", "viewId": 1189},
+    {"id": 440000, "name": "Costume Shark Hat", "viewId": 1919},
+    {"id": 31172, "name": "Costume Roast Memory", "viewId": 1576},
+    {"id": 20300, "name": "Costume Hill Wind Mask", "viewId": 1342},
+    {"id": 19610, "name": "Costume Whisper Mask", "viewId": 321},
+    {"id": 19850, "name": "Costume Bongun Hat", "viewId": 139}
   ]
 }
