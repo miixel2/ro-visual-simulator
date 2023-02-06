@@ -1,25 +1,25 @@
 <template>
-  <div>
     <div>
-        <button type="button" class="btn btn-outline-danger btn-sm m-2" @click="resetCharacter()">
-            {{ $t('resetCharacter') }}
-        </button>
+        <div>
+            <button type="button" class="btn btn-outline-danger btn-sm m-2" @click="resetCharacter()">
+                {{ $t('resetCharacter') }}
+            </button>
+        </div>
+        <div>
+            <button type="button" class="btn btn-outline-danger btn-sm m-2" @click="resetHeadgearTop()">
+                {{ $t('top') }}
+            </button>
+            <button type="button" class="btn btn-outline-danger btn-sm m-2" @click="resetHeadgearMid()">
+                {{ $t('mid') }}
+            </button>
+            <button type="button" class="btn btn-outline-danger btn-sm m-2" @click="resetHeadgearBot()">
+                {{ $t('bot') }}
+            </button>
+            <button type="button" class="btn btn-outline-danger btn-sm m-2" @click="resetGarment()">
+                {{ $t('garment') }}
+            </button>
+        </div>
     </div>
-    <div>
-        <button type="button" class="btn btn-outline-danger btn-sm m-2" @click="resetHeadgearTop()">
-            {{ $t('top') }}
-        </button>
-        <button type="button" class="btn btn-outline-danger btn-sm m-2" @click="resetHeadgearMid()">
-            {{ $t('mid') }}
-        </button>
-        <button type="button" class="btn btn-outline-danger btn-sm m-2" @click="resetHeadgearBot()">
-            {{ $t('bot') }}
-        </button>
-        <button type="button" class="btn btn-outline-danger btn-sm m-2" @click="resetGarment()">
-            {{ $t('garment') }}
-        </button>
-    </div>
-  </div>
 </template>
 
 <script>

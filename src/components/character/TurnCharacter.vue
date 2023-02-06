@@ -1,14 +1,14 @@
 <template>
-  <div>
     <div>
-        <img class="mx-1 min_turn" :src="turn_left_src" @click="turnHeadLeft($event)" />
-        <img class="mx-1 min_turn" :src="turn_right_src" @click="turnHeadRight($event)" />
+        <div>
+            <img class="mx-1 min_turn" :src="turn_left_src" @click="turnHeadLeft($event)" />
+            <img class="mx-1 min_turn" :src="turn_right_src" @click="turnHeadRight($event)" />
+        </div>
+        <div>
+            <img class="mx-1" :src="turn_left_src" @click="turnLeft($event)" />
+            <img class="mx-1" :src="turn_right_src" @click="turnRight($event)" />
+        </div>
     </div>
-    <div>
-        <img class="mx-1" :src="turn_left_src" @click="turnLeft($event)" />
-        <img class="mx-1" :src="turn_right_src" @click="turnRight($event)" />
-    </div>
-  </div>
 </template>
 
 <script>
