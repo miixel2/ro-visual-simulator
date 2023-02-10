@@ -1,19 +1,19 @@
 <template>
-    <div class="container-body-pallete">
+    <div class="container-body-palette">
         <h6>{{ $t('clothesColor') }}</h6>
-        <ul class="ul-body-pallete-list">
+        <ul class="ul-body-palette-list">
             <li
-                v-for="(pallete, index) in body_pallete_list"
-                :id="pallete.id"
+                v-for="(palette, index) in body_palette_list"
+                :id="palette.id"
                 :key="index"
-                class="li-body-pallete btn btn-outline-primary"
-                :class="{ active: pallete.id === $store.state.character.bodyPalette }"
-                :title="pallete.name"
+                class="li-body-palette btn btn-outline-primary"
+                :class="{ active: palette.id === $store.state.character.bodyPalette }"
+                :title="palette.name"
                 data-bs-toggle="tooltip"
                 data-bs-placement="top"
-                @click="clickBodyPallete($event)"
+                @click="clickBodyPalette($event)"
             >
-                {{ pallete.id }}
+                {{ palette.id }}
             </li>
         </ul>
     </div>
@@ -26,7 +26,7 @@ export default {
     name: 'BodyPallet',
     data() {
         return {
-            body_pallete_list: [
+            body_palette_list: [
                 {
                     id: 0,
                     name: 'regular',
@@ -48,7 +48,7 @@ export default {
     },
     methods: {
         ...mapMutations(['SAVE_BODY_PALETTE']),
-        clickBodyPallete(event) {
+        clickBodyPalette(event) {
             this.SAVE_BODY_PALETTE(parseInt(event.target.getAttribute('id')))
         },
     },
@@ -56,10 +56,10 @@ export default {
 </script>
 
 <style scoped>
-.ul-body-pallete-list {
+.ul-body-palette-list {
     list-style: none;
 }
-.li-body-pallete {
+.li-body-palette {
     float: left;
     padding: 2px 8px;
     margin: 4px;

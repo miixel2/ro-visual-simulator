@@ -188,7 +188,7 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <div class="d-flex justify-content-center">
-                                                        <BodyPallete />
+                                                        <BodyPalette />
                                                     </div>
                                                 </div>
                                             </div>
@@ -240,7 +240,7 @@ import { mapMutations } from 'vuex'
 import GenderList from '@/components/character/GenderList.vue'
 import HairColorList from '@/components/character/HairColorList.vue'
 import HeadList from '@/components/character/HeadList.vue'
-import BodyPallete from '@/components/character/BodyPallete.vue'
+import BodyPalette from '@/components/character/BodyPalette.vue'
 import JobList from '@/components/character/JobList.vue'
 import ItemListHeadTop from '@/components/character/ItemListHeadTop.vue'
 import ItemListHeadMid from '@/components/character/ItemListHeadMid.vue'
@@ -257,7 +257,7 @@ export default {
         GenderList,
         HairColorList,
         HeadList,
-        BodyPallete,
+        BodyPalette,
         JobList,
         ItemListHeadTop,
         ItemListHeadMid,
