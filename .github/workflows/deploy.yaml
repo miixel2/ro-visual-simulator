@@ -6,6 +6,7 @@ on:
 
 env:
   APP_VERSION: ${{ github.event.release.tag_name }}
+  NODE_VERSION: '16'
 
 jobs:
   setup_environment:
