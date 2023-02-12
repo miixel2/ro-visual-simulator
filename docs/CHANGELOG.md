@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.2.0...v1.3.0) (2023-02-12)
+
+
+### Features
+
+* auto deploy flow ([9e6a40d](https://github.com/miixel2/ro-visual-simulator/commit/9e6a40dbe6df1a41fb28d78a0effd498756242ca))
+
 # [1.2.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.1.0...v1.2.0) (2023-02-12)
 
 
