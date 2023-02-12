@@ -1,3 +1,17 @@
+# [1.2.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.1.0...v1.2.0) (2023-02-12)
+
+
+### Bug Fixes
+
+* character hair item ([6d2fc1b](https://github.com/miixel2/ro-visual-simulator/commit/6d2fc1b73c47a9c8e9ac3f893ae4cf8885a5ad7e))
+* selected item label ([83146fa](https://github.com/miixel2/ro-visual-simulator/commit/83146fa42fd5005735fab12b1a363d47f705c182))
+
+
+### Features
+
+* add download button ([6f193d8](https://github.com/miixel2/ro-visual-simulator/commit/6f193d801960e645a41bdd77795e1ec871f42149))
+* add image lazy loader ([33dde62](https://github.com/miixel2/ro-visual-simulator/commit/33dde62eab6d36972c72b10d7bb981a8b9aa50d2))
+
 # [1.1.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.0.0...v1.1.0) (2023-02-06)
 
 
