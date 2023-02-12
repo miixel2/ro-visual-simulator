@@ -8,6 +8,7 @@
                     :class="{ 'job-selected': job.id === parseInt($store.state.character.job) }"
                     :alt="job.name"
                     :title="job.name"
+                    :name="job.name"
                     data-bs-toggle="tooltip"
                     data-bs-placement="top"
                     @click="clickJob($event)"
@@ -372,9 +373,10 @@ export default {
         }
     },
     methods: {
-        ...mapMutations(['SAVE_JOB']),
+        ...mapMutations(['SAVE_JOB', 'SAVE_JOB_NAME']),
         clickJob(event) {
             this.SAVE_JOB(parseInt(event.target.id))
+            this.SAVE_JOB_NAME(event.target.getAttribute('name'))
         },
     },
 }

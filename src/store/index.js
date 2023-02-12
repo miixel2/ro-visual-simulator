@@ -5,6 +5,7 @@ export default createStore({
         character: {
             gender: 1,
             job: ['0'],
+            jobName: 'Novice',
             head: 1,
             headPalette: 1,
             headdir: 0,
@@ -40,6 +41,9 @@ export default createStore({
         },
         SAVE_JOB(state, id) {
             state.character.job[0] = id.toString()
+        },
+        SAVE_JOB_NAME(state, name) {
+            state.character.jobName = name
         },
         SAVE_HEADGEAR_TOP(state, viewId) {
             state.character.headgear[1] = viewId
@@ -121,6 +125,7 @@ export default createStore({
         RESET_CHARACTER(state, payload) {
             state.character.gender = 1
             state.character.job = ['0']
+            state.character.jobName = 'Novice'
             state.character.head = 1
             state.character.headPalette = 1
             state.character.headgear = [0, 0, 0]
