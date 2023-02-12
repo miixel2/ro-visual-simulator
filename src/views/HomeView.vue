@@ -274,10 +274,11 @@ export default {
     },
     data() {
         return {
-            item_top_src: 'https://static.divine-pride.net/images/items/item/19547.png',
-            item_mid_src: 'https://static.divine-pride.net/images/items/item/19735.png',
-            item_bot_src: 'https://static.divine-pride.net/images/items/item/19783.png',
-            item_garment_src: 'https://static.divine-pride.net/images/items/item/20571.png',
+            dp_img_url: process.env.VUE_APP_ITEM_URL,
+            item_top_src: `${process.env.VUE_APP_ITEM_URL}/19547.png`,
+            item_mid_src: `${process.env.VUE_APP_ITEM_URL}/19735.png`,
+            item_bot_src: `${process.env.VUE_APP_ITEM_URL}/19783.png`,
+            item_garment_src: `${process.env.VUE_APP_ITEM_URL}/20571.png`,
             searchItemQuery: '',
         }
     },
@@ -350,25 +351,25 @@ export default {
         '$store.state.headgear_top_id': {
             deep: true,
             handler(newValue, oldValue) {
-                this.item_top_src = `https://static.divine-pride.net/images/items/item/${newValue}.png`
+                this.item_top_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
             },
         },
         '$store.state.headgear_mid_id': {
             deep: true,
             handler(newValue, oldValue) {
-                this.item_mid_src = `https://static.divine-pride.net/images/items/item/${newValue}.png`
+                this.item_mid_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
             },
         },
         '$store.state.headgear_bottom_id': {
             deep: true,
             handler(newValue, oldValue) {
-                this.item_bot_src = `https://static.divine-pride.net/images/items/item/${newValue}.png`
+                this.item_bot_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
             },
         },
         '$store.state.garment_id': {
             deep: true,
             handler(newValue, oldValue) {
-                this.item_garment_src = `https://static.divine-pride.net/images/items/item/${newValue}.png`
+                this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
             },
         },
     },
@@ -399,8 +400,8 @@ export default {
 }
 
 .card-job-shadow {
-    -webkit-box-shadow: 0px 0px 2px 5px #cddefb;
-    box-shadow: 0px 0px 2px 5px #cddefb;
+    -webkit-box-shadow: 0 0 2px 5px #cddefb;
+    box-shadow: 0 0 2px 5px #cddefb;
 }
 
 .card-job-inner {

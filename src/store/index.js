@@ -41,38 +41,38 @@ export default createStore({
         SAVE_JOB(state, id) {
             state.character.job[0] = id.toString()
         },
-        SAVE_HEADGEAR_TOP(state, viewID) {
-            state.character.headgear[1] = viewID
+        SAVE_HEADGEAR_TOP(state, viewId) {
+            state.character.headgear[1] = viewId
         },
-        SAVE_HEADGEAR_TOP_ID(state, itemID) {
-            state.headgear_top_id = itemID
+        SAVE_HEADGEAR_TOP_ID(state, itemId) {
+            state.headgear_top_id = itemId
         },
         SAVE_HEADGEAR_TOP_NAME(state, name) {
             state.headgear_top_name = name
         },
-        SAVE_HEADGEAR_MID(state, viewID) {
-            state.character.headgear[2] = viewID
+        SAVE_HEADGEAR_MID(state, viewId) {
+            state.character.headgear[2] = viewId
         },
-        SAVE_HEADGEAR_MID_ID(state, itemID) {
-            state.headgear_mid_id = itemID
+        SAVE_HEADGEAR_MID_ID(state, itemId) {
+            state.headgear_mid_id = itemId
         },
         SAVE_HEADGEAR_MID_NAME(state, name) {
             state.headgear_mid_name = name
         },
-        SAVE_HEADGEAR_BOTTOM(state, viewID) {
-            state.character.headgear[0] = viewID
+        SAVE_HEADGEAR_BOTTOM(state, viewId) {
+            state.character.headgear[0] = viewId
         },
-        SAVE_HEADGEAR_BOTTOM_ID(state, itemID) {
-            state.headgear_bottom_id = itemID
+        SAVE_HEADGEAR_BOTTOM_ID(state, itemId) {
+            state.headgear_bottom_id = itemId
         },
         SAVE_HEADGEAR_BOTTOM_NAME(state, name) {
             state.headgear_bottom_name = name
         },
-        SAVE_GARMENT(state, viewID) {
-            state.character.garment = viewID
+        SAVE_GARMENT(state, viewId) {
+            state.character.garment = viewId
         },
-        SAVE_GARMENT_ID(state, itemID) {
-            state.garment_id = itemID
+        SAVE_GARMENT_ID(state, itemId) {
+            state.garment_id = itemId
         },
         SAVE_GARMENT_NAME(state, name) {
             state.garment_name = name
