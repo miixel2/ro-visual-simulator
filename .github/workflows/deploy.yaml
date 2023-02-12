@@ -52,7 +52,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: Install dependencies
-        run: yarn install --frozen-lockfilemit=$(git rev-parse --short $GITHUB_SHA)" >> $GITHUB_OUTPUT
+        run: yarn install --frozen-lockfile
       - name: Build
         run: yarn build
       - name: Copy static files to path
