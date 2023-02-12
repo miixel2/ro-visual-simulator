@@ -181,6 +181,16 @@
                                                     <div
                                                         class="character-box d-flex flex-column justify-content-center align-items-center"
                                                     >
+                                                        <img
+                                                            id="download-icon"
+                                                            src="~@/assets/img/download.svg"
+                                                            data-bs-toggle="tooltip"
+                                                            data-bs-placement="top"
+                                                            :data-bs-original-title="
+                                                                'Download your ' + selected_job + ' character'
+                                                            "
+                                                            @click="downloadImage(selected_job)"
+                                                        />
                                                         <Character />
                                                     </div>
                                                     <div class="mb-3 d-flex flex-column align-items-center">
@@ -240,6 +250,7 @@
 <script>
 import { Tooltip } from 'bootstrap'
 import { mapMutations } from 'vuex'
+import dayjs from 'dayjs'
 import GenderList from '@/components/character/GenderList.vue'
 import HairColorList from '@/components/character/HairColorList.vue'
 import HeadList from '@/components/character/HeadList.vue'
@@ -279,6 +290,7 @@ export default {
             item_mid_src: `${process.env.VUE_APP_ITEM_URL}/19735.png`,
             item_bot_src: `${process.env.VUE_APP_ITEM_URL}/19783.png`,
             item_garment_src: `${process.env.VUE_APP_ITEM_URL}/20571.png`,
+            selected_job: 'Novice',
             searchItemQuery: '',
         }
     },
@@ -346,6 +358,14 @@ export default {
                 this.RESET_CHARACTER()
             }
         },
+        downloadImage(jobName) {
+            const charImage = document.getElementById('charImage')
+            const imageLink = document.createElement('a')
+            const date = dayjs().format('YYYY-MM-DD-HHmmss')
+            imageLink.download = `Your-${jobName}-style-${date}.png`
+            imageLink.href = charImage.src
+            imageLink.click()
+        },
     },
     watch: {
         '$store.state.headgear_top_id': {
@@ -370,6 +390,12 @@ export default {
             deep: true,
             handler(newValue, oldValue) {
                 this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
+            },
+        },
+        '$store.state.character.jobName': {
+            deep: true,
+            handler(newValue, oldValue) {
+                this.selected_job = `${newValue}`
             },
         },
     },
@@ -417,6 +443,9 @@ export default {
 .character-box {
     width: 100%;
     height: 200px;
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
 }
 
 .container-character {
@@ -425,5 +454,15 @@ export default {
 
 .btn-tab-item {
     min-width: 125px;
+}
+
+.character-box #download-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
 }
 </style>
