@@ -1,3 +1,10 @@
+## [1.3.2](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.1...v1.3.2) (2023-02-12)
+
+
+### Bug Fixes
+
+* node version in flow ([686a54d](https://github.com/miixel2/ro-visual-simulator/commit/686a54d8f61335426c641902ca172c7240c15dbb))
+
 ## [1.3.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.0...v1.3.1) (2023-02-12)
 
 
