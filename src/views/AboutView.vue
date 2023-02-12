@@ -109,10 +109,12 @@
                         <div class="card-body">
                             <a :href="github_repo + '/graphs/contributors'">
                                 <img
-                                    v-lazy="{ src: 'https://github.com/alisonrag.png?size=40' }" style="border-radius: 50%;"
+                                    v-lazy="{ src: 'https://github.com/alisonrag.png?size=40' }"
+                                    style="border-radius: 50%"
                                 />
                                 <img
-                                  v-lazy="{ src: 'https://github.com/miixel2.png?size=40' }" style="border-radius: 50%;"
+                                    v-lazy="{ src: 'https://github.com/miixel2.png?size=40' }"
+                                    style="border-radius: 50%"
                                 />
                             </a>
                         </div>
@@ -134,8 +136,8 @@
                                     <i class="fa-brands fa-github"></i>
                                 </a>
                                 <a href="https://www.facebook.com/miixel2" target="_blank">
-                                <i class="fa-brands fa-facebook"></i>
-                              </a>
+                                    <i class="fa-brands fa-facebook"></i>
+                                </a>
                             </h2>
                         </div>
                     </div>
@@ -147,14 +149,14 @@
 
 <script>
 export default {
+    data() {
+        return {
+            github_repo: process.env.VUE_APP_PROJECT_GITHUB_LINK,
+        }
+    },
     mounted() {
         document.title = 'Ragnarok Online Visual Simulator - About'
     },
-    data() {
-      return {
-        github_repo: process.env.VUE_APP_PROJECT_GITHUB_LINK,
-      }
-    }
 }
 </script>
 
