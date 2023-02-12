@@ -1,0 +1,61 @@
+name: Deploy to Server
+
+on:
+  release:
+    types: [released]
+
+env:
+  APP_VERSION: ${{ github.event.release.tag_name }}
+
+jobs:
+  setup_environment:
+    name: Setup Environment
+    runs-on: ubuntu-latest
+    steps:
+      - name: GitHub Environment Variables Action
+        uses: FranzDiebold/github-env-vars-action@v2
+      - name: Setup Staging environment
+        run: |
+          echo "DEST_ENVIRONMENT=staging" >> $GITHUB_ENV
+      - name: Modify project slug
+        id: modified-project-slug
+        run: |
+          if [[ "$CI_REPOSITORY_NAME_SLUG" =~ .*"-service"$ ]]; then
+            echo "project-slug=$CI_REPOSITORY_NAME_SLUG" >> $GITHUB_ENV
+          else
+            echo "project-slug=$CI_REPOSITORY_NAME_SLUG-service" >> $GITHUB_ENV
+          fi
+      - name: Checkout Tag
+        uses: actions/checkout@v3
+      - name: Resolve Tag Revision
+        id: resolve-tag-revision
+        run: |
+          echo "SHA_SHORT=`git rev-parse --short $GITHUB_SHA`" >> $GITHUB_ENV
+    outputs:
+      DEST_ENVIRONMENT: ${{ env.DEST_ENVIRONMENT }}
+      SHA_SHORT: ${{ env.SHA_SHORT }}
+      PROJECT_SLUG: ${{ env.project-slug }}
+  build_and_deploy:
+    needs: [setup_environment]
+    name: Deploy to Server
+    runs-on: self-hosted
+    outputs:
+      latest-commit: ${{ steps.get-latest-commit.outputs.latest-commit }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install dependencies
+        run: yarn install --frozen-lockfilemit=$(git rev-parse --short $GITHUB_SHA)" >> $GITHUB_OUTPUT
+      - name: Build
+        run: yarn build
+      - name: Copy static files to path
+        run: |
+          mkdir -p ${{ env.DEST_PATH }}
+          cp -r ./dist/* ${{ env.DEST_PATH }}  

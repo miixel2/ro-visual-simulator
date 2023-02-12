@@ -107,9 +107,12 @@
                     </div>
                     <div class="card col-md-12">
                         <div class="card-body">
-                            <a href="https://github.com/alisonrag/vue-visual-simulator/graphs/contributors">
+                            <a :href="github_repo + '/graphs/contributors'">
                                 <img
-                                    v-lazy="{ src: 'https://contrib.rocks/image?repo=alisonrag/vue-visual-simulator' }"
+                                    v-lazy="{ src: 'https://github.com/alisonrag.png?size=40' }" style="border-radius: 50%;"
+                                />
+                                <img
+                                  v-lazy="{ src: 'https://github.com/miixel2.png?size=40' }" style="border-radius: 50%;"
                                 />
                             </a>
                         </div>
@@ -127,9 +130,12 @@
                     <div class="row p-5 text-center">
                         <div class="col-md-12">
                             <h2>
-                                <a href="https://github.com/alisonrag/vue-visual-simulator" target="_blank">
+                                <a :href="github_repo" target="_blank">
                                     <i class="fa-brands fa-github"></i>
                                 </a>
+                                <a href="https://www.facebook.com/miixel2" target="_blank">
+                                <i class="fa-brands fa-facebook"></i>
+                              </a>
                             </h2>
                         </div>
                     </div>
@@ -144,6 +150,11 @@ export default {
     mounted() {
         document.title = 'Ragnarok Online Visual Simulator - About'
     },
+    data() {
+      return {
+        github_repo: process.env.VUE_APP_PROJECT_GITHUB_LINK,
+      }
+    }
 }
 </script>
 
