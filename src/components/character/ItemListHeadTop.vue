@@ -8,7 +8,7 @@
         >
             <img
                 :id="item.id"
-                :src="'https://static.divine-pride.net/images/items/item/' + item.id + '.png'"
+                v-lazy="{ src: 'https://static.divine-pride.net/images/items/item/' + item.id + '.png' }"
                 class="img-item"
                 :class="{
                     'item-selected': parseInt(item.id) === $store.state.headgear_top_id,
