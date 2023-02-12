@@ -4,7 +4,7 @@
             <li v-for="(job, index) in job_list" :key="index" class="li-job">
                 <img
                     :id="job.id"
-                    :src="require('../../assets/img/job/icon_jobs_' + job.id + '.png')"
+                    v-lazy="{ src: require('../../assets/img/job/icon_jobs_' + job.id + '.png') }"
                     :class="{ 'job-selected': job.id === parseInt($store.state.character.job) }"
                     :alt="job.name"
                     :title="job.name"

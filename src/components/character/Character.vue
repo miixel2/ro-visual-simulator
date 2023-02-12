@@ -1,5 +1,5 @@
 <template>
-    <img :src="img_src" alt="character" />
+    <img v-lazy="{ src: img_src }" alt="character" />
 </template>
 
 <script>

@@ -63,7 +63,7 @@
                                                             aria-controls="v-pills-top"
                                                             aria-selected="true"
                                                         >
-                                                            <img :src="item_top_src" alt="Item Top Tab" />
+                                                            <img v-lazy="{ src: item_top_src }" alt="Item Top Tab" />
                                                             <br />
                                                             <label v-if="$store.state.headgear_top_name !== null">
                                                                 {{ $store.state.headgear_top_name }}
@@ -80,7 +80,7 @@
                                                             aria-controls="v-pills-mid"
                                                             aria-selected="false"
                                                         >
-                                                            <img :src="item_mid_src" alt="Item Mid Tab" />
+                                                            <img v-lazy="{ src: item_mid_src }" alt="Item Mid Tab" />
                                                             <br />
                                                             <label v-if="$store.state.headgear_mid_name !== null">
                                                                 {{ $store.state.headgear_mid_name }}
@@ -97,7 +97,7 @@
                                                             aria-controls="v-pills-bot"
                                                             aria-selected="false"
                                                         >
-                                                            <img :src="item_bot_src" alt="Item Bot Tab" />
+                                                            <img v-lazy="{ src: item_bot_src }" alt="Item Bot Tab" />
                                                             <br />
                                                             <label v-if="$store.state.headgear_bottom_name !== null">
                                                                 {{ $store.state.headgear_bottom_name }}
@@ -114,7 +114,10 @@
                                                             aria-controls="v-pills-garment"
                                                             aria-selected="false"
                                                         >
-                                                            <img :src="item_garmet_src" alt="Item Garmet Tab" />
+                                                            <img
+                                                                v-lazy="{ src: item_garment_src }"
+                                                                alt="Item Garment Tab"
+                                                            />
                                                             <br />
                                                             <label v-if="$store.state.garment_name !== null">
                                                                 {{ $store.state.garment_name }}
@@ -274,7 +277,7 @@ export default {
             item_top_src: 'https://static.divine-pride.net/images/items/item/19547.png',
             item_mid_src: 'https://static.divine-pride.net/images/items/item/19735.png',
             item_bot_src: 'https://static.divine-pride.net/images/items/item/19783.png',
-            item_garmet_src: 'https://static.divine-pride.net/images/items/item/20571.png',
+            item_garment_src: 'https://static.divine-pride.net/images/items/item/20571.png',
             searchItemQuery: '',
         }
     },
@@ -365,7 +368,7 @@ export default {
         '$store.state.garment_id': {
             deep: true,
             handler(newValue, oldValue) {
-                this.item_garmet_src = `https://static.divine-pride.net/images/items/item/${newValue}.png`
+                this.item_garment_src = `https://static.divine-pride.net/images/items/item/${newValue}.png`
             },
         },
     },

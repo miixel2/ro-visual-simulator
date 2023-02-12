@@ -108,7 +108,9 @@
                     <div class="card col-md-12">
                         <div class="card-body">
                             <a href="https://github.com/alisonrag/vue-visual-simulator/graphs/contributors">
-                                <img src="https://contrib.rocks/image?repo=alisonrag/vue-visual-simulator" />
+                                <img
+                                    v-lazy="{ src: 'https://contrib.rocks/image?repo=alisonrag/vue-visual-simulator' }"
+                                />
                             </a>
                         </div>
                     </div>
