@@ -1,3 +1,10 @@
+## [1.3.7](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.6...v1.3.7) (2023-02-14)
+
+
+### Bug Fixes
+
+* set target path ([6922c5a](https://github.com/miixel2/ro-visual-simulator/commit/6922c5a40d238e63d0655cd47d1d14d34e13b662))
+
 ## [1.3.6](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.5...v1.3.6) (2023-02-14)
 
 
