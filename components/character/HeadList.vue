@@ -4,9 +4,9 @@
             <li v-for="(head, index) in heads.human_male" :key="index">
                 <img
                     :id="head"
+                    v-lazy="{ src: require('../../assets/img/head/img_hairstyle' + head + '.png') }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
-                    :src="require('../../assets/img/head/img_hairstyle' + head + '.png')"
                     @click="clickHead($event)"
                 />
             </li>
@@ -15,9 +15,9 @@
             <li v-for="(head, index) in heads.human_female" :key="index">
                 <img
                     :id="head"
+                    v-lazy="{ src: require('../../assets/img/head/img_hairstyle_girl' + head + '.png') }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
-                    :src="require('../../assets/img/head/img_hairstyle_girl' + head + '.png')"
                     @click="clickHead($event)"
                 />
             </li>
@@ -26,9 +26,9 @@
             <li v-for="(head, index) in heads.doram_male" :key="index">
                 <img
                     :id="head"
+                    v-lazy="{ src: require('../../assets/img/head/img_hairstyle_doramboy' + head + '.png') }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
-                    :src="require('../../assets/img/head/img_hairstyle_doramboy' + head + '.png')"
                     @click="clickHead($event)"
                 />
             </li>
@@ -37,9 +37,9 @@
             <li v-for="(head, index) in heads.doram_female" :key="index">
                 <img
                     :id="head"
+                    v-lazy="{ src: require('../../assets/img/head/img_hairstyle_doramgirl' + head + '.png') }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
-                    :src="require('../../assets/img/head/img_hairstyle_doramgirl' + head + '.png')"
                     @click="clickHead($event)"
                 />
             </li>
@@ -86,7 +86,6 @@ export default {
                     '28',
                     '29',
                     '30',
-                    '31',
                 ],
                 human_female: [
                     '01',
@@ -119,7 +118,6 @@ export default {
                     '28',
                     '29',
                     '30',
-                    '31',
                 ],
                 doram_male: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'],
                 doram_female: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'],

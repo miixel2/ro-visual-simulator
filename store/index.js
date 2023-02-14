@@ -5,6 +5,7 @@ export default createStore({
         character: {
             gender: 1,
             job: ['0'],
+            jobName: 'Novice',
             head: 1,
             headPalette: 1,
             headdir: 0,
@@ -41,38 +42,41 @@ export default createStore({
         SAVE_JOB(state, id) {
             state.character.job[0] = id.toString()
         },
-        SAVE_HEADGEAR_TOP(state, viewID) {
-            state.character.headgear[1] = viewID
+        SAVE_JOB_NAME(state, name) {
+            state.character.jobName = name
         },
-        SAVE_HEADGEAR_TOP_ID(state, itemID) {
-            state.headgear_top_id = itemID
+        SAVE_HEADGEAR_TOP(state, viewId) {
+            state.character.headgear[1] = viewId
+        },
+        SAVE_HEADGEAR_TOP_ID(state, itemId) {
+            state.headgear_top_id = itemId
         },
         SAVE_HEADGEAR_TOP_NAME(state, name) {
             state.headgear_top_name = name
         },
-        SAVE_HEADGEAR_MID(state, viewID) {
-            state.character.headgear[2] = viewID
+        SAVE_HEADGEAR_MID(state, viewId) {
+            state.character.headgear[2] = viewId
         },
-        SAVE_HEADGEAR_MID_ID(state, itemID) {
-            state.headgear_mid_id = itemID
+        SAVE_HEADGEAR_MID_ID(state, itemId) {
+            state.headgear_mid_id = itemId
         },
         SAVE_HEADGEAR_MID_NAME(state, name) {
             state.headgear_mid_name = name
         },
-        SAVE_HEADGEAR_BOTTOM(state, viewID) {
-            state.character.headgear[0] = viewID
+        SAVE_HEADGEAR_BOTTOM(state, viewId) {
+            state.character.headgear[0] = viewId
         },
-        SAVE_HEADGEAR_BOTTOM_ID(state, itemID) {
-            state.headgear_bottom_id = itemID
+        SAVE_HEADGEAR_BOTTOM_ID(state, itemId) {
+            state.headgear_bottom_id = itemId
         },
         SAVE_HEADGEAR_BOTTOM_NAME(state, name) {
             state.headgear_bottom_name = name
         },
-        SAVE_GARMENT(state, viewID) {
-            state.character.garment = viewID
+        SAVE_GARMENT(state, viewId) {
+            state.character.garment = viewId
         },
-        SAVE_GARMENT_ID(state, itemID) {
-            state.garment_id = itemID
+        SAVE_GARMENT_ID(state, itemId) {
+            state.garment_id = itemId
         },
         SAVE_GARMENT_NAME(state, name) {
             state.garment_name = name
@@ -121,6 +125,7 @@ export default createStore({
         RESET_CHARACTER(state, payload) {
             state.character.gender = 1
             state.character.job = ['0']
+            state.character.jobName = 'Novice'
             state.character.head = 1
             state.character.headPalette = 1
             state.character.headgear = [0, 0, 0]

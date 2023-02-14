@@ -8,17 +8,18 @@
         >
             <img
                 :id="item.id"
-                :src="'https://static.divine-pride.net/images/items/item/' + item.id + '.png'"
+                v-lazy="{ src: `${dp_img_url}/${item.id}.png` }"
                 class="img-item"
                 :class="{
                     'item-selected': parseInt(item.id) === $store.state.garment_id,
                     'item-disabled': parseInt(item.viewId) === 0,
                 }"
-                :viewID="item.viewId"
+                :viewId="item.viewId"
                 data-bs-toggle="tooltip"
                 data-bs-placement="top"
                 :alt="item.name"
                 :title="item.name"
+                :name="item.name"
                 @click="clickItem($event)"
             />
         </li>
@@ -33,6 +34,7 @@ export default {
     props: ['item_filter'],
     data() {
         return {
+            dp_img_url: process.env.VUE_APP_ITEM_URL,
             items: garment.items,
             active: false,
         }
@@ -40,7 +42,7 @@ export default {
     methods: {
         ...mapMutations(['SAVE_GARMENT', 'SAVE_GARMENT_ID', 'SAVE_GARMENT_NAME']),
         clickItem(event) {
-            this.SAVE_GARMENT(parseInt(event.target.getAttribute('viewID')))
+            this.SAVE_GARMENT(parseInt(event.target.getAttribute('viewId')))
             this.SAVE_GARMENT_ID(parseInt(event.target.getAttribute('id')))
             this.SAVE_GARMENT_NAME(event.target.getAttribute('name'))
         },

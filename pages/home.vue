@@ -63,7 +63,7 @@
                                                             aria-controls="v-pills-top"
                                                             aria-selected="true"
                                                         >
-                                                            <img :src="item_top_src" alt="Item Top Tab" />
+                                                            <img v-lazy="{ src: item_top_src }" alt="Item Top Tab" />
                                                             <br />
                                                             <label v-if="$store.state.headgear_top_name !== null">
                                                                 {{ $store.state.headgear_top_name }}
@@ -80,7 +80,7 @@
                                                             aria-controls="v-pills-mid"
                                                             aria-selected="false"
                                                         >
-                                                            <img :src="item_mid_src" alt="Item Mid Tab" />
+                                                            <img v-lazy="{ src: item_mid_src }" alt="Item Mid Tab" />
                                                             <br />
                                                             <label v-if="$store.state.headgear_mid_name !== null">
                                                                 {{ $store.state.headgear_mid_name }}
@@ -97,7 +97,7 @@
                                                             aria-controls="v-pills-bot"
                                                             aria-selected="false"
                                                         >
-                                                            <img :src="item_bot_src" alt="Item Bot Tab" />
+                                                            <img v-lazy="{ src: item_bot_src }" alt="Item Bot Tab" />
                                                             <br />
                                                             <label v-if="$store.state.headgear_bottom_name !== null">
                                                                 {{ $store.state.headgear_bottom_name }}
@@ -114,7 +114,10 @@
                                                             aria-controls="v-pills-garment"
                                                             aria-selected="false"
                                                         >
-                                                            <img :src="item_garmet_src" alt="Item Garmet Tab" />
+                                                            <img
+                                                                v-lazy="{ src: item_garment_src }"
+                                                                alt="Item Garment Tab"
+                                                            />
                                                             <br />
                                                             <label v-if="$store.state.garment_name !== null">
                                                                 {{ $store.state.garment_name }}
@@ -178,7 +181,17 @@
                                                     <div
                                                         class="character-box d-flex flex-column justify-content-center align-items-center"
                                                     >
-                                                        <Character />
+                                                        <img
+                                                            id="download-icon"
+                                                            src="~@/assets/img/download.svg"
+                                                            data-bs-toggle="tooltip"
+                                                            data-bs-placement="top"
+                                                            :data-bs-original-title="
+                                                                'Download your ' + selected_job + ' character'
+                                                            "
+                                                            @click="downloadImage(selected_job)"
+                                                        />
+                                                        <JobCharacter />
                                                     </div>
                                                     <div class="mb-3 d-flex flex-column align-items-center">
                                                         <TurnCharacter />
@@ -188,7 +201,7 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <div class="d-flex justify-content-center">
-                                                        <BodyPallete />
+                                                        <BodyPalette />
                                                     </div>
                                                 </div>
                                             </div>
@@ -237,16 +250,17 @@
 <script>
 import { Tooltip } from 'bootstrap'
 import { mapMutations } from 'vuex'
+import dayjs from 'dayjs'
 import GenderList from '@/components/character/GenderList.vue'
 import HairColorList from '@/components/character/HairColorList.vue'
 import HeadList from '@/components/character/HeadList.vue'
-import BodyPallete from '@/components/character/BodyPallete.vue'
+import BodyPalette from '@/components/character/BodyPalette.vue'
 import JobList from '@/components/character/JobList.vue'
 import ItemListHeadTop from '@/components/character/ItemListHeadTop.vue'
 import ItemListHeadMid from '@/components/character/ItemListHeadMid.vue'
 import ItemListGarment from '@/components/character/ItemListGarment.vue'
 import ItemListHeadBottom from '@/components/character/ItemListHeadBottom.vue'
-import Character from '@/components/character/Character.vue'
+import JobCharacter from '@/components/character/Character.vue'
 import TurnCharacter from '@/components/character/TurnCharacter.vue'
 import ActionList from '@/components/character/ActionList.vue'
 import ClearCharacterButton from '@/components/character/ClearCharacterButton.vue'
@@ -257,13 +271,13 @@ export default {
         GenderList,
         HairColorList,
         HeadList,
-        BodyPallete,
+        BodyPalette,
         JobList,
         ItemListHeadTop,
         ItemListHeadMid,
         ItemListHeadBottom,
         ItemListGarment,
-        Character,
+        JobCharacter,
         TurnCharacter,
         ActionList,
         ClearCharacterButton,
@@ -271,10 +285,12 @@ export default {
     },
     data() {
         return {
-            item_top_src: 'https://static.divine-pride.net/images/items/item/19547.png',
-            item_mid_src: 'https://static.divine-pride.net/images/items/item/19735.png',
-            item_bot_src: 'https://static.divine-pride.net/images/items/item/19783.png',
-            item_garmet_src: 'https://static.divine-pride.net/images/items/item/20571.png',
+            dp_img_url: process.env.VUE_APP_ITEM_URL,
+            item_top_src: `${process.env.VUE_APP_ITEM_URL}/19547.png`,
+            item_mid_src: `${process.env.VUE_APP_ITEM_URL}/19735.png`,
+            item_bot_src: `${process.env.VUE_APP_ITEM_URL}/19783.png`,
+            item_garment_src: `${process.env.VUE_APP_ITEM_URL}/20571.png`,
+            selected_job: 'Novice',
             searchItemQuery: '',
         }
     },
@@ -342,30 +358,44 @@ export default {
                 this.RESET_CHARACTER()
             }
         },
+        downloadImage(jobName) {
+            const charImage = document.getElementById('charImage')
+            const imageLink = document.createElement('a')
+            const date = dayjs().format('YYYY-MM-DD-HHmmss')
+            imageLink.download = `Your-${jobName}-style-${date}.png`
+            imageLink.href = charImage.src
+            imageLink.click()
+        },
     },
     watch: {
         '$store.state.headgear_top_id': {
             deep: true,
             handler(newValue, oldValue) {
-                this.item_top_src = `https://static.divine-pride.net/images/items/item/${newValue}.png`
+                this.item_top_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
             },
         },
         '$store.state.headgear_mid_id': {
             deep: true,
             handler(newValue, oldValue) {
-                this.item_mid_src = `https://static.divine-pride.net/images/items/item/${newValue}.png`
+                this.item_mid_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
             },
         },
         '$store.state.headgear_bottom_id': {
             deep: true,
             handler(newValue, oldValue) {
-                this.item_bot_src = `https://static.divine-pride.net/images/items/item/${newValue}.png`
+                this.item_bot_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
             },
         },
         '$store.state.garment_id': {
             deep: true,
             handler(newValue, oldValue) {
-                this.item_garmet_src = `https://static.divine-pride.net/images/items/item/${newValue}.png`
+                this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
+            },
+        },
+        '$store.state.character.jobName': {
+            deep: true,
+            handler(newValue, oldValue) {
+                this.selected_job = `${newValue}`
             },
         },
     },
@@ -396,8 +426,8 @@ export default {
 }
 
 .card-job-shadow {
-    -webkit-box-shadow: 0px 0px 2px 5px #cddefb;
-    box-shadow: 0px 0px 2px 5px #cddefb;
+    -webkit-box-shadow: 0 0 2px 5px #cddefb;
+    box-shadow: 0 0 2px 5px #cddefb;
 }
 
 .card-job-inner {
@@ -413,6 +443,9 @@ export default {
 .character-box {
     width: 100%;
     height: 200px;
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
 }
 
 .container-character {
@@ -421,5 +454,15 @@ export default {
 
 .btn-tab-item {
     min-width: 125px;
+}
+
+.character-box #download-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
 }
 </style>

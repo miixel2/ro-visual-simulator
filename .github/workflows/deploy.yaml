@@ -56,6 +56,9 @@ jobs:
         run: yarn install --frozen-lockfile
       - name: Build
         run: yarn build
+      - name: Prepare Deployment DIR
+        run: |
+          cp -r dist fe
       - name: Copy static files to path
         uses: appleboy/scp-action@master
         with:
@@ -63,5 +66,7 @@ jobs:
           username: ${{ secrets.CDC_SSH_USERNAME }}
           port: 22
           key: ${{ secrets.CDC_SSH_KEY }}
-          source: 'dist/*'
-          target: ${{ env.DEST_PATH }}
+          passphrase: ${{ secrets.CDC_SSH_KEY_PASSPHRASE }}
+          source: './fe/*'
+          target: '/usr/app/rovisual/'
+          overwrite: true

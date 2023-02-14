@@ -1,3 +1,122 @@
+# [1.5.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.4.0...v1.5.0) (2023-02-14)
+
+
+### Features
+
+* amend dir before deploy ([88bab7a](https://github.com/miixel2/ro-visual-simulator/commit/88bab7ae3eac31447aa49aa9259505527be7296e))
+
+# [1.4.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.7...v1.4.0) (2023-02-14)
+
+
+### Features
+
+* update source dest for scp ([7e1d7ef](https://github.com/miixel2/ro-visual-simulator/commit/7e1d7efee270f8009d82e91e0e3ec1242fd71e02))
+
+## [1.3.7](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.6...v1.3.7) (2023-02-14)
+
+
+### Bug Fixes
+
+* set target path ([6922c5a](https://github.com/miixel2/ro-visual-simulator/commit/6922c5a40d238e63d0655cd47d1d14d34e13b662))
+
+## [1.3.6](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.5...v1.3.6) (2023-02-14)
+
+
+### Bug Fixes
+
+* test env DEST_PATH ([9fb907e](https://github.com/miixel2/ro-visual-simulator/commit/9fb907eb6d0c3a7be962a4f497ce87b6fcdbf4fa))
+
+## [1.3.5](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.4...v1.3.5) (2023-02-14)
+
+
+### Bug Fixes
+
+* adjust deploy flow ([149ae0e](https://github.com/miixel2/ro-visual-simulator/commit/149ae0e6479b35f415a31eb719aa1dab5adcbd81))
+
+## [1.3.4](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.3...v1.3.4) (2023-02-14)
+
+
+### Bug Fixes
+
+* update deploy workflow ([da2f52f](https://github.com/miixel2/ro-visual-simulator/commit/da2f52fefb957958a855353fb28559ed7cba1f2d))
+
+## [1.3.3](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.2...v1.3.3) (2023-02-14)
+
+
+### Bug Fixes
+
+* update deploy workflow ([19cc34c](https://github.com/miixel2/ro-visual-simulator/commit/19cc34ced005ed7c13e89efaac34826d556650f6))
+
+## [1.3.2](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.1...v1.3.2) (2023-02-12)
+
+
+### Bug Fixes
+
+* node version in flow ([686a54d](https://github.com/miixel2/ro-visual-simulator/commit/686a54d8f61335426c641902ca172c7240c15dbb))
+
+## [1.3.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.0...v1.3.1) (2023-02-12)
+
+
+### Bug Fixes
+
+* auto deploy flow ([12c70e4](https://github.com/miixel2/ro-visual-simulator/commit/12c70e4051a24d3d02edb26d07a0c65db6dff93d))
+
+# [1.3.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.2.0...v1.3.0) (2023-02-12)
+
+
+### Features
+
+* auto deploy flow ([9e6a40d](https://github.com/miixel2/ro-visual-simulator/commit/9e6a40dbe6df1a41fb28d78a0effd498756242ca))
+
+# [1.2.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.1.0...v1.2.0) (2023-02-12)
+
+
+### Bug Fixes
+
+* character hair item ([6d2fc1b](https://github.com/miixel2/ro-visual-simulator/commit/6d2fc1b73c47a9c8e9ac3f893ae4cf8885a5ad7e))
+* selected item label ([83146fa](https://github.com/miixel2/ro-visual-simulator/commit/83146fa42fd5005735fab12b1a363d47f705c182))
+
+
+### Features
+
+* add download button ([6f193d8](https://github.com/miixel2/ro-visual-simulator/commit/6f193d801960e645a41bdd77795e1ec871f42149))
+* add image lazy loader ([33dde62](https://github.com/miixel2/ro-visual-simulator/commit/33dde62eab6d36972c72b10d7bb981a8b9aa50d2))
+
+## [1.3.2](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.1...v1.3.2) (2023-02-12)
+
+
+### Bug Fixes
+
+* node version in flow ([686a54d](https://github.com/miixel2/ro-visual-simulator/commit/686a54d8f61335426c641902ca172c7240c15dbb))
+
+## [1.3.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.0...v1.3.1) (2023-02-12)
+
+
+### Bug Fixes
+
+* auto deploy flow ([12c70e4](https://github.com/miixel2/ro-visual-simulator/commit/12c70e4051a24d3d02edb26d07a0c65db6dff93d))
+
+# [1.3.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.2.0...v1.3.0) (2023-02-12)
+
+
+### Features
+
+* auto deploy flow ([9e6a40d](https://github.com/miixel2/ro-visual-simulator/commit/9e6a40dbe6df1a41fb28d78a0effd498756242ca))
+
+# [1.2.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.1.0...v1.2.0) (2023-02-12)
+
+
+### Bug Fixes
+
+* character hair item ([6d2fc1b](https://github.com/miixel2/ro-visual-simulator/commit/6d2fc1b73c47a9c8e9ac3f893ae4cf8885a5ad7e))
+* selected item label ([83146fa](https://github.com/miixel2/ro-visual-simulator/commit/83146fa42fd5005735fab12b1a363d47f705c182))
+
+
+### Features
+
+* add download button ([6f193d8](https://github.com/miixel2/ro-visual-simulator/commit/6f193d801960e645a41bdd77795e1ec871f42149))
+* add image lazy loader ([33dde62](https://github.com/miixel2/ro-visual-simulator/commit/33dde62eab6d36972c72b10d7bb981a8b9aa50d2))
+
 # [1.1.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.0.0...v1.1.0) (2023-02-06)
 
 

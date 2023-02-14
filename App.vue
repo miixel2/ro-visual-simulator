@@ -1,19 +1,19 @@
 <template>
     <div class="container-content">
-        <Navbar :logo-image="logo_url" :logo-image-alt="logo_alt" :project-name="project_name" />
+        <NavBar :logo-image="logo_url" :logo-image-alt="logo_alt" :project-name="project_name" />
         <router-view />
-        <Footer :project-git="project_git" :author-git="author_git" :project-name="project_name" />
+        <PageFooter :project-git="project_git" :author-git="author_git" :project-name="project_name" />
     </div>
 </template>
 
 <script>
-import Navbar from './components/layout/Navbar'
-import Footer from './components/layout/Footer'
+import NavBar from './components/layout/Navbar'
+import PageFooter from './components/layout/Footer'
 
 export default {
     components: {
-        Navbar,
-        Footer,
+        NavBar,
+        PageFooter,
     },
     data() {
         return {
@@ -29,7 +29,7 @@ export default {
 
 <style scoped>
 .container-content {
-    background: url('~@/assets/img/interface/background.jpg');
+    background: url('/assets/img/interface/background.jpg');
     background-size: cover;
 }
 </style>

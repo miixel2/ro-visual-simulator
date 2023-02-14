@@ -1,11 +1,11 @@
 <template>
-    <img :src="img_src" alt="character" />
+    <img id="charImage" v-lazy="{ src: img_src }" alt="character" />
 </template>
 
 <script>
 import { mapState } from 'vuex'
 export default {
-    name: 'Character',
+    name: 'JobCharacter',
     data() {
         return {
             img_src: '',

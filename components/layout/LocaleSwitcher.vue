@@ -18,7 +18,7 @@ export default {
     data() {
         return {
             locales: process.env.VUE_APP_I18N_SUPPORTED_LOCALE.split(','),
-            current_language: 'en',
+            current_language: 'th',
         }
     },
     mounted() {

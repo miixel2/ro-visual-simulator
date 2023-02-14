@@ -38,7 +38,7 @@
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher.vue'
 
 export default {
-    name: 'Navbar',
+    name: 'NavBar',
     components: {
         LocaleSwitcher,
     },
