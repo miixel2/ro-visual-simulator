@@ -56,6 +56,9 @@ jobs:
         run: yarn install --frozen-lockfile
       - name: Build
         run: yarn build
+      - name: Check DEST_PATH
+        run: |
+          echo "DEST_PATH is " ${{ env.DEST_PATH }}
       - name: Copy static files to path
         uses: appleboy/scp-action@master
         with:
