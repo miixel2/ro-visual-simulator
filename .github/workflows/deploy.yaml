@@ -63,5 +63,6 @@ jobs:
           username: ${{ secrets.CDC_SSH_USERNAME }}
           port: 22
           key: ${{ secrets.CDC_SSH_KEY }}
+          passphrase: ${{ secrets.CDC_SSH_KEY_PASSPHRASE }}
           source: 'dist/*'
           target: ${{ env.DEST_PATH }}
