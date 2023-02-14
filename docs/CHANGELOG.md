@@ -1,3 +1,10 @@
+## [1.3.4](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.3...v1.3.4) (2023-02-14)
+
+
+### Bug Fixes
+
+* update deploy workflow ([da2f52f](https://github.com/miixel2/ro-visual-simulator/commit/da2f52fefb957958a855353fb28559ed7cba1f2d))
+
 ## [1.3.3](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.2...v1.3.3) (2023-02-14)
 
 
