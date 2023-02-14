@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.4.0...v1.5.0) (2023-02-14)
+
+
+### Features
+
+* amend dir before deploy ([88bab7a](https://github.com/miixel2/ro-visual-simulator/commit/88bab7ae3eac31447aa49aa9259505527be7296e))
+
 # [1.4.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.7...v1.4.0) (2023-02-14)
 
 
