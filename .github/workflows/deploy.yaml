@@ -39,7 +39,7 @@ jobs:
   build_and_deploy:
     needs: [setup_environment]
     name: Deploy to Server
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     outputs:
       latest-commit: ${{ steps.get-latest-commit.outputs.latest-commit }}
     steps:
@@ -57,6 +57,11 @@ jobs:
       - name: Build
         run: yarn build
       - name: Copy static files to path
-        run: |
-          mkdir -p ${{ env.DEST_PATH }}
-          cp -r ./dist/* ${{ env.DEST_PATH }}  
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.CDC_SSH_HOST }}
+          username: ${{ secrets.CDC_SSH_USERNAME }}
+          port: 22
+          key: ${{ secrets.CDC_SSH_KEY }}
+          source: 'dist/*'
+          target: ${{ env.DEST_PATH }}
