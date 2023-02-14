@@ -66,3 +66,4 @@ jobs:
           passphrase: ${{ secrets.CDC_SSH_KEY_PASSPHRASE }}
           source: 'dist/*'
           target: ${{ env.DEST_PATH }}
+          overwrite: true
