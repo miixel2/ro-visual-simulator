@@ -1,3 +1,10 @@
+## [1.3.6](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.5...v1.3.6) (2023-02-14)
+
+
+### Bug Fixes
+
+* test env DEST_PATH ([9fb907e](https://github.com/miixel2/ro-visual-simulator/commit/9fb907eb6d0c3a7be962a4f497ce87b6fcdbf4fa))
+
 ## [1.3.5](https://github.com/miixel2/ro-visual-simulator/compare/v1.3.4...v1.3.5) (2023-02-14)
 
 
