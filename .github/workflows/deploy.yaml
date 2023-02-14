@@ -64,6 +64,6 @@ jobs:
           port: 22
           key: ${{ secrets.CDC_SSH_KEY }}
           passphrase: ${{ secrets.CDC_SSH_KEY_PASSPHRASE }}
-          source: 'dist/*'
-          target: '/usr/app/rovisual/fe'
+          source: './dist/*'
+          target: '/usr/app/rovisual/fe/'
           overwrite: true
