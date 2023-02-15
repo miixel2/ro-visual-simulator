@@ -26,7 +26,7 @@
     </ul>
 </template>
 
-<script>
+<script lang="ts">
 import { mapMutations } from 'vuex'
 import headMid from '../../static/data/costume/headmid.json'
 export default {

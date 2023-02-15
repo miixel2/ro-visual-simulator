@@ -26,7 +26,7 @@
     </ul>
 </template>
 
-<script>
+<script lang="ts">
 import { mapMutations } from 'vuex'
 import garment from '../../static/data/costume/garment.json'
 export default {

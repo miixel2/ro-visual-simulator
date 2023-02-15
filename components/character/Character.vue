@@ -2,7 +2,7 @@
     <img id="charImage" v-lazy="{ src: img_src }" alt="character" />
 </template>
 
-<script>
+<script lang="ts">
 import { mapState } from 'vuex'
 export default {
     name: 'JobCharacter',

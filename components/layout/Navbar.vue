@@ -34,7 +34,7 @@
     </nav>
 </template>
 
-<script>
+<script lang="ts">
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher.vue'
 
 export default {

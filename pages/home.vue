@@ -247,7 +247,7 @@
     </div>
 </template>
 
-<script>
+<script lang="ts">
 import { Tooltip } from 'bootstrap'
 import { mapMutations } from 'vuex'
 import dayjs from 'dayjs'

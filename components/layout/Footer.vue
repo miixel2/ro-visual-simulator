@@ -20,7 +20,7 @@
     </footer>
 </template>
 
-<script>
+<script lang="ts">
 export default {
     name: 'PageFooter',
     props: ['projectName', 'projectGit', 'authorGit'],

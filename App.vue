@@ -6,7 +6,7 @@
     </div>
 </template>
 
-<script>
+<script lang="ts">
 import NavBar from './components/layout/Navbar'
 import PageFooter from './components/layout/Footer'
 

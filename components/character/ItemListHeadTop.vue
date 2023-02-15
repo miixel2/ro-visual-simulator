@@ -26,7 +26,7 @@
     </ul>
 </template>
 
-<script>
+<script lang="ts">
 import { mapMutations } from 'vuex'
 import headTop from '../../static/data/costume/headtop.json'
 
