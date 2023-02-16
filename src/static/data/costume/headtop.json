@@ -1,6 +1,8 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 15952, "name": "Costume 15th Nov Helmet", "viewId": 2296},
+    {"id": 15842, "name": "Costume Pocket Watch Magic Hat", "viewId": 1998},
     {"id": 15888, "name": "Costume Dragon Claw Helm", "viewId": 1018},
     {"id": 15925, "name": "Costume Splash Hat", "viewId": 649},
     {"id": 18740, "name": "Costume Hair Of The Strong", "viewId": 879},
@@ -167,7 +169,6 @@
     {"id": 400129, "name": "Costume Puriku Cap", "viewId": 2076},
     {"id": 400163, "name": "Costume Whale Cap", "viewId": 2140},
     {"id": 400204, "name": "Costume Pink Witch Hat", "viewId": 2153},
-
     {"id": 31161, "name": "Costume Tiger Mask", "viewId": 181},
     {"id": 19840, "name": "Costume Helm Of Sun", "viewId": 138},
     {"id": 31028, "name": "Costume Black Cat Hoodie", "viewId": 1481},
