@@ -21,10 +21,10 @@
 </template>
 
 <script lang="ts">
-export default {
+export default defineComponent({
     name: 'PageFooter',
-    props: ['projectName', 'projectGit', 'authorGit'],
-}
+    props: defineProps(['projectName', 'projectGit', 'authorGit']),
+})
 </script>
 
 <style scoped>

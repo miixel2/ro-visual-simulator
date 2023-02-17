@@ -2,7 +2,7 @@
     <ul class="ul-item-list">
         <li
             v-for="item in items"
-            v-show="item.name.toLowerCase().includes(item_filter.toLowerCase())"
+            v-show="item.name.toLowerCase().includes(item - filter.toLowerCase())"
             :key="item.id"
             class="li-item"
         >
@@ -28,10 +28,10 @@
 
 <script lang="ts">
 import { mapMutations } from 'vuex'
-import headLow from '../../static/data/costume/headlow.json'
-export default {
+import headLow from '@/static/data/costume/headlow.json'
+export default defineComponent({
     name: 'ItemListHeadBottom',
-    props: ['item_filter'],
+    props: defineProps(['item-filter']),
     data() {
         return {
             dp_img_url: process.env.VUE_APP_ITEM_URL,
@@ -41,13 +41,13 @@ export default {
     },
     methods: {
         ...mapMutations(['SAVE_HEADGEAR_BOTTOM', 'SAVE_HEADGEAR_BOTTOM_ID', 'SAVE_HEADGEAR_BOTTOM_NAME']),
-        clickItem(event) {
+        clickItem(event: any) {
             this.SAVE_HEADGEAR_BOTTOM(parseInt(event.target.getAttribute('viewId')))
             this.SAVE_HEADGEAR_BOTTOM_ID(parseInt(event.target.getAttribute('id')))
             this.SAVE_HEADGEAR_BOTTOM_NAME(event.target.getAttribute('name'))
         },
     },
-}
+})
 </script>
 
 <style scoped>

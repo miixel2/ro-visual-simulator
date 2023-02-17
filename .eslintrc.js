@@ -5,10 +5,9 @@ module.exports = {
         node: true,
     },
     parserOptions: {
-        parser: '@babel/eslint-parser',
-        requireConfigFile: false,
+        ecmaVersion: 2020,
     },
-    extends: ['@nuxtjs', '@nuxtjs/eslint-config-typescript', 'plugin:nuxt/recommended', 'prettier'],
+    extends: ['@nuxtjs', '@nuxtjs/eslint-config-typescript', 'plugin:nuxt/recommended', 'plugin:prettier/recommended'],
     plugins: ['prettier'],
     rules: {
         'prettier/prettier': ['error'],

@@ -50,7 +50,7 @@
 <script lang="ts">
 import { mapState, mapMutations } from 'vuex'
 
-export default {
+export default defineComponent({
     name: 'HeadList',
     data() {
         return {
@@ -131,12 +131,26 @@ export default {
     },
     computed: {
         ...mapState({
-            character: (state) => state.character,
+            character: (state: any) => state.character,
         }),
+    },
+    watch: {
+        '$store.state.character.gender': {
+            deep: true,
+            handler() {
+                this.changeHeadList()
+            },
+        },
+        '$store.state.character.job': {
+            deep: true,
+            handler() {
+                this.changeHeadList()
+            },
+        },
     },
     methods: {
         ...mapMutations(['SAVE_HEAD']),
-        clickHead(event) {
+        clickHead(event: any) {
             this.SAVE_HEAD(parseInt(event.target.id))
         },
         changeHeadList() {
@@ -150,21 +164,7 @@ export default {
             }
         },
     },
-    watch: {
-        '$store.state.character.gender': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.changeHeadList()
-            },
-        },
-        '$store.state.character.job': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.changeHeadList()
-            },
-        },
-    },
-}
+})
 </script>
 
 <style scoped>

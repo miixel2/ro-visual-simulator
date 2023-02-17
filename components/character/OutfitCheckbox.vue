@@ -15,15 +15,15 @@
 <script lang="ts">
 import { mapMutations } from 'vuex'
 
-export default {
+export default defineComponent({
     name: 'OutfitCheckbox',
     methods: {
         ...mapMutations(['SAVE_OUTFIT']),
-        outfitCheck(event) {
+        outfitCheck(event: any) {
             this.SAVE_OUTFIT(event.target.checked)
         },
     },
-}
+})
 </script>
 
 <style></style>

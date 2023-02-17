@@ -10,4 +10,5 @@ coverage
 .prettierignore
 
 # All assets
-src/assets
+assets
+docs

@@ -7,10 +7,10 @@
 </template>
 
 <script lang="ts">
-import NavBar from './components/layout/Navbar'
-import PageFooter from './components/layout/Footer'
+import NavBar from '@/components/layout/Navbar.vue'
+import PageFooter from '@/components/layout/Footer.vue'
 
-export default {
+export default defineComponent({
     components: {
         NavBar,
         PageFooter,
@@ -24,7 +24,7 @@ export default {
             author_git: process.env.VUE_APP_AUTHOR_GITHUB_LINK,
         }
     },
-}
+})
 </script>
 
 <style scoped>

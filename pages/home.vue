@@ -132,7 +132,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-top-tab"
                                                         >
-                                                            <ItemListHeadTop :item_filter="searchItemQuery" />
+                                                            <ItemListHeadTop :item-filter="searchItemQuery" />
                                                         </div>
                                                         <div
                                                             id="v-pills-mid"
@@ -140,7 +140,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-mid-tab"
                                                         >
-                                                            <ItemListHeadMid :item_filter="searchItemQuery" />
+                                                            <ItemListHeadMid :item-filter="searchItemQuery" />
                                                         </div>
                                                         <div
                                                             id="v-pills-bot"
@@ -148,7 +148,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-bot-tab"
                                                         >
-                                                            <ItemListHeadBottom :item_filter="searchItemQuery" />
+                                                            <ItemListHeadBottom :item-filter="searchItemQuery" />
                                                         </div>
                                                         <div
                                                             id="v-pills-garment"
@@ -156,7 +156,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-garment-tab"
                                                         >
-                                                            <ItemListGarment :item_filter="searchItemQuery" />
+                                                            <ItemListGarment :item-filter="searchItemQuery" />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -248,8 +248,8 @@
 </template>
 
 <script lang="ts">
-import { Tooltip } from 'bootstrap'
 import { mapMutations } from 'vuex'
+import { Tooltip } from 'bootstrap/index'
 import dayjs from 'dayjs'
 import GenderList from '@/components/character/GenderList.vue'
 import HairColorList from '@/components/character/HairColorList.vue'
@@ -266,7 +266,7 @@ import ActionList from '@/components/character/ActionList.vue'
 import ClearCharacterButton from '@/components/character/ClearCharacterButton.vue'
 import OutfitCheckbox from '@/components/character/OutfitCheckbox.vue'
 
-export default {
+export default defineComponent({
     components: {
         GenderList,
         HairColorList,
@@ -294,6 +294,38 @@ export default {
             searchItemQuery: '',
         }
     },
+    watch: {
+        '$store.state.headgear_top_id': {
+            deep: true,
+            handler(newValue, _oldValue) {
+                this.item_top_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
+            },
+        },
+        '$store.state.headgear_mid_id': {
+            deep: true,
+            handler(newValue, _oldValue) {
+                this.item_mid_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
+            },
+        },
+        '$store.state.headgear_bottom_id': {
+            deep: true,
+            handler(newValue, _oldValue) {
+                this.item_bot_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
+            },
+        },
+        '$store.state.garment_id': {
+            deep: true,
+            handler(newValue, _oldValue) {
+                this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
+            },
+        },
+        '$store.state.character.jobName': {
+            deep: true,
+            handler(newValue, _oldValue) {
+                this.selected_job = `${newValue}`
+            },
+        },
+    },
     mounted() {
         document.title = 'Ragnarok Online Visual Simulator'
         this.loadLocalStorage()
@@ -303,38 +335,38 @@ export default {
             const keyName = event.key
             if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(keyName)) {
                 event.preventDefault()
-                const tabPaneItemsWidth = document.querySelector(
-                    'div.tab-pane-items[id^=v-pills-].show.active'
-                ).clientWidth
+                const tabPaneItemsWidth =
+                    document.querySelector('div.tab-pane-items[id^=v-pills-].show.active')?.clientWidth || 0
                 const numberOfItems = document.querySelectorAll(
-                    'div.tab-pane-items[id^=v-pills-].show.active li.li-item'
+                    'div.tab-pane-items[id^=v-pills-].show.active li.li-item',
                 ).length
-                const itemsPerRow = parseInt((tabPaneItemsWidth - 32) / 32)
+                const itemsPerRow = (tabPaneItemsWidth - 32) / 32
                 const listOfAllItems = document.querySelector(
-                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list'
+                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list',
                 )
                 const selectedItem = document.querySelector(
-                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list img.item-selected'
-                ).parentElement
-                const selectedItemIndex = Array.prototype.indexOf.call(listOfAllItems.children, selectedItem)
+                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list img.item-selected',
+                )?.parentElement
+                const selectedItemIndex = Array.prototype.indexOf.call(listOfAllItems?.children, selectedItem)
                 const itemList = document.querySelectorAll(
-                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item'
+                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item',
                 )
 
                 switch (keyName) {
                     case 'ArrowUp':
                         if (selectedItemIndex >= itemsPerRow)
-                            itemList[selectedItemIndex - itemsPerRow].children[0].click()
+                            (itemList[selectedItemIndex - itemsPerRow].children[0] as HTMLElement).click()
                         break
                     case 'ArrowDown':
                         if (selectedItemIndex < numberOfItems - itemsPerRow)
-                            itemList[selectedItemIndex + itemsPerRow].children[0].click()
+                            (itemList[selectedItemIndex + itemsPerRow].children[0] as HTMLElement).click()
                         break
                     case 'ArrowLeft':
-                        if (selectedItemIndex >= 1) itemList[selectedItemIndex - 1].children[0].click()
+                        if (selectedItemIndex >= 1) (itemList[selectedItemIndex - 1].children[0] as HTMLElement).click()
                         break
                     case 'ArrowRight':
-                        if (selectedItemIndex < numberOfItems - 1) itemList[selectedItemIndex + 1].children[0].click()
+                        if (selectedItemIndex < numberOfItems - 1)
+                            (itemList[selectedItemIndex + 1].children[0] as HTMLElement).click()
                         break
                     default:
                 }
@@ -358,48 +390,16 @@ export default {
                 this.RESET_CHARACTER()
             }
         },
-        downloadImage(jobName) {
-            const charImage = document.getElementById('charImage')
+        downloadImage(jobName: string) {
+            const charImage = document.getElementById('charImage') as HTMLImageElement
             const imageLink = document.createElement('a')
             const date = dayjs().format('YYYY-MM-DD-HHmmss')
             imageLink.download = `Your-${jobName}-style-${date}.png`
-            imageLink.href = charImage.src
+            imageLink.href = charImage?.src
             imageLink.click()
         },
     },
-    watch: {
-        '$store.state.headgear_top_id': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.item_top_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.headgear_mid_id': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.item_mid_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.headgear_bottom_id': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.item_bot_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.garment_id': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.character.jobName': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.selected_job = `${newValue}`
-            },
-        },
-    },
-}
+})
 </script>
 <style scoped>
 .item-list {

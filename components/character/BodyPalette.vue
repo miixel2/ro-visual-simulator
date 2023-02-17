@@ -22,7 +22,7 @@
 <script lang="ts">
 import { mapMutations } from 'vuex'
 
-export default {
+export default defineComponent({
     name: 'BodyPallet',
     data() {
         return {
@@ -48,11 +48,12 @@ export default {
     },
     methods: {
         ...mapMutations(['SAVE_BODY_PALETTE']),
-        clickBodyPalette(event) {
-            this.SAVE_BODY_PALETTE(parseInt(event.target.getAttribute('id')))
+        clickBodyPalette(event: Event) {
+            const target = event.target as HTMLElement
+            this.SAVE_BODY_PALETTE(target.getAttribute('id'))
         },
     },
-}
+})
 </script>
 
 <style scoped>

@@ -1,3 +1,3 @@
 module.exports = {
-    presets: ['@nuxt/babel-preset-app'],
+    presets: ['@vue/cli-plugin-babel/preset'],
 }

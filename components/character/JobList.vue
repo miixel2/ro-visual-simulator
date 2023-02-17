@@ -21,7 +21,7 @@
 <script lang="ts">
 import { mapMutations } from 'vuex'
 
-export default {
+export default defineComponent({
     data() {
         return {
             job_list: [
@@ -374,12 +374,12 @@ export default {
     },
     methods: {
         ...mapMutations(['SAVE_JOB', 'SAVE_JOB_NAME']),
-        clickJob(event) {
+        clickJob(event: any) {
             this.SAVE_JOB(parseInt(event.target.id))
             this.SAVE_JOB_NAME(event.target.getAttribute('name'))
         },
     },
-}
+})
 </script>
 
 <style scoped>

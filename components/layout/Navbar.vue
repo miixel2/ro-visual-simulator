@@ -37,13 +37,13 @@
 <script lang="ts">
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher.vue'
 
-export default {
+export default defineComponent({
     name: 'NavBar',
     components: {
         LocaleSwitcher,
     },
-    props: ['logoImage', 'logoImageAlt', 'projectName'],
-}
+    props: defineProps(['logoImage', 'logoImageAlt', 'projectName']),
+})
 </script>
 
 <style scoped>

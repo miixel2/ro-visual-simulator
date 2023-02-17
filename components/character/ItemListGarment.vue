@@ -2,7 +2,7 @@
     <ul class="ul-item-list">
         <li
             v-for="item in items"
-            v-show="item.name.toLowerCase().includes(item_filter.toLowerCase())"
+            v-show="item.name.toLowerCase().includes(item - filter.toLowerCase())"
             :key="item.id"
             class="li-item"
         >
@@ -28,10 +28,11 @@
 
 <script lang="ts">
 import { mapMutations } from 'vuex'
-import garment from '../../static/data/costume/garment.json'
-export default {
+import garment from '@/static/data/costume/garment.json'
+
+export default defineComponent({
     name: 'ItemListGarment',
-    props: ['item_filter'],
+    props: defineProps(['item-filter']),
     data() {
         return {
             dp_img_url: process.env.VUE_APP_ITEM_URL,
@@ -41,13 +42,13 @@ export default {
     },
     methods: {
         ...mapMutations(['SAVE_GARMENT', 'SAVE_GARMENT_ID', 'SAVE_GARMENT_NAME']),
-        clickItem(event) {
+        clickItem(event: any) {
             this.SAVE_GARMENT(parseInt(event.target.getAttribute('viewId')))
             this.SAVE_GARMENT_ID(parseInt(event.target.getAttribute('id')))
             this.SAVE_GARMENT_NAME(event.target.getAttribute('name'))
         },
     },
-}
+})
 </script>
 
 <style scoped>

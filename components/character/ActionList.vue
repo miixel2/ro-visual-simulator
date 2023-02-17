@@ -19,7 +19,7 @@
 
 <script lang="ts">
 import { mapMutations } from 'vuex'
-export default {
+export default defineComponent({
     name: 'ActionList',
     data() {
         return {
@@ -36,21 +36,22 @@ export default {
                 { id: 88, name: 'attack', class: 'sim_a12' },
                 { id: 96, name: 'casting', class: 'sim_a12' },
             ],
-            active: false,
+            active: Event.prototype,
         }
     },
     methods: {
         ...mapMutations(['SAVE_ACTION']),
-        clickAction(event) {
+        clickAction(event: Event) {
             if (this.active) {
-                this.active.target.classList.remove('action-selected')
+                ;(this.active.target as HTMLElement).classList.remove('action-selected')
             }
             this.active = event
-            this.active.target.classList.add('action-selected')
-            this.SAVE_ACTION(parseInt(event.target.id))
+            const target = this.active.target as HTMLElement
+            target.classList.add('action-selected')
+            this.SAVE_ACTION(parseInt(target.id))
         },
     },
-}
+})
 </script>
 
 <style scoped>

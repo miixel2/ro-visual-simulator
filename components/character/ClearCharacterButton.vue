@@ -25,7 +25,7 @@
 <script lang="ts">
 import { mapMutations } from 'vuex'
 
-export default {
+export default defineComponent({
     name: 'ClearCharacterButton',
     methods: {
         ...mapMutations([
@@ -71,5 +71,5 @@ export default {
             this.SAVE_GARMENT_NAME(null)
         },
     },
-}
+})
 </script>
