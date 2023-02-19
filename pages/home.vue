@@ -132,7 +132,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-top-tab"
                                                         >
-                                                            <ItemListHeadTop :item-filter="searchItemQuery" />
+                                                            <ItemListHeadTop :itemFilter="searchItemQuery" />
                                                         </div>
                                                         <div
                                                             id="v-pills-mid"
@@ -140,7 +140,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-mid-tab"
                                                         >
-                                                            <ItemListHeadMid :item-filter="searchItemQuery" />
+                                                            <ItemListHeadMid :itemFilter="searchItemQuery" />
                                                         </div>
                                                         <div
                                                             id="v-pills-bot"
@@ -148,7 +148,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-bot-tab"
                                                         >
-                                                            <ItemListHeadBottom :item-filter="searchItemQuery" />
+                                                            <ItemListHeadBottom :itemFilter="searchItemQuery" />
                                                         </div>
                                                         <div
                                                             id="v-pills-garment"
@@ -156,7 +156,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-garment-tab"
                                                         >
-                                                            <ItemListGarment :item-filter="searchItemQuery" />
+                                                            <ItemListGarment :itemFilter="searchItemQuery" />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -249,7 +249,7 @@
 
 <script lang="ts">
 import { mapMutations } from 'vuex'
-import { Tooltip } from 'bootstrap/index'
+import { Tooltip } from 'bootstrap'
 import dayjs from 'dayjs'
 import GenderList from '@/components/character/GenderList.vue'
 import HairColorList from '@/components/character/HairColorList.vue'

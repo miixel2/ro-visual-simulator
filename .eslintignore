@@ -5,6 +5,7 @@ node_modules/*
 dist/*
 build/*
 coverage/*
-
+.nuxt
+.output
 # 3rd party libs
 public/

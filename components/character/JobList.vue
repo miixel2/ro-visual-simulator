@@ -3,7 +3,7 @@
         <ul class="ul-jobs">
             <li v-for="(job, index) in job_list" :key="index" class="li-job">
                 <img
-                    :id="job.id"
+                    :id="job.id.toString()"
                     v-lazy="{ src: require('../../assets/img/job/icon_jobs_' + job.id + '.png') }"
                     :class="{ 'job-selected': job.id === parseInt($store.state.character.job) }"
                     :alt="job.name"

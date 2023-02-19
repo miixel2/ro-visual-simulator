@@ -4,7 +4,7 @@
         <ul class="ul-body-palette-list">
             <li
                 v-for="(palette, index) in body_palette_list"
-                :id="palette.id"
+                :id="palette.id.toString()"
                 :key="index"
                 class="li-body-palette btn btn-outline-primary"
                 :class="{ active: palette.id === $store.state.character.bodyPalette }"

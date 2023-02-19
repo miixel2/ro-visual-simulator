@@ -3,7 +3,7 @@
         <ul class="ul-action-list">
             <li
                 v-for="action in actions"
-                :id="action.id"
+                :id="action.id.toString()"
                 :key="action.id"
                 class="simicon"
                 :class="action.class"

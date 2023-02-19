@@ -2,17 +2,17 @@
     <ul class="ul-item-list">
         <li
             v-for="item in items"
-            v-show="item.name.toLowerCase().includes(item - filter.toLowerCase())"
+            v-show="item.name.toLowerCase().includes(itemFilter.toLowerCase())"
             :key="item.id"
             class="li-item"
         >
             <img
-                :id="item.id"
+                :id="item.id.toString()"
                 v-lazy="{ src: `${dp_img_url}/${item.id}.png` }"
                 class="img-item"
                 :class="{
-                    'item-selected': parseInt(item.id) === $store.state.headgear_top_id,
-                    'item-disabled': parseInt(item.viewId) === 0,
+                    'item-selected': item.id === $store.state.headgear_top_id,
+                    'item-disabled': item.viewId === 0,
                 }"
                 :viewId="item.viewId"
                 data-bs-toggle="tooltip"
@@ -32,7 +32,7 @@ import headTop from '@/static/data/costume/headtop.json'
 
 export default defineComponent({
     name: 'ItemListHeadTop',
-    props: defineProps(['item-filter']),
+    props: ['item-filter'],
     data() {
         return {
             dp_img_url: process.env.VUE_APP_ITEM_URL,

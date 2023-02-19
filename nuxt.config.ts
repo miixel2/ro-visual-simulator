@@ -1,66 +1,80 @@
+import UnpluginComponentsVite from 'unplugin-vue-components/vite'
+import IconsResolver from 'unplugin-icons/resolver'
+
 export default defineNuxtConfig({
     // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
     ssr: false,
-    // Global page headers: https://go.nuxtjs.dev/config-head
-    app: {
-        head: {
-            title: 'ro-visual-simulator',
-            htmlAttrs: {
-                lang: 'en',
-            },
-            meta: [
-                { charset: 'utf-8' },
-                { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-                { name: 'format-detection', content: 'telephone=no' },
-            ],
-            link: [{ rel: 'icon', type: 'image/x-icon', href: 'public/favicon.ico' }],
-        },
-    },
 
-    // Global CSS: https://go.nuxtjs.dev/config-css
-    css: ['~/assets/css/main.css'],
-    postcss: {
-        plugins: {
-            tailwindcss: {},
-            autoprefixer: {},
-        },
+    typescript: {
+        strict: true,
+        typeCheck: true,
     },
+    // Global page headers: https://go.nuxtjs.dev/config-head
+    // Global CSS: https://go.nuxtjs.dev/config-css
+    css: ['~/assets/sass/vendor.scss', '~/assets/sass/app.scss'],
+
     // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
-    plugins: ['~/plugins/i18n.ts'],
+    plugins: ['~/plugins/navbar.ts'],
 
     imports: {
         dirs: ['stores'],
     },
+
     // Modules: https://go.nuxtjs.dev/config-modules
     modules: [
-        '@nuxtjs/tailwindcss',
+        'unplugin-icons/nuxt',
+        '@intlify/nuxt3',
+        '@pinia/nuxt',
+        '@nuxt/content',
         '@nuxtjs/device',
         '@vueuse/nuxt',
         '@nuxtjs/i18n',
-        [
-            '@pinia/nuxt',
-            {
-                autoImports: ['defineStore', 'acceptHMRUpdate'],
-            },
-        ],
+        'nuxt-windicss',
     ],
-    i18n: {
-        locales: ['en', 'th'],
-        defaultLocale: process.env.VUE_APP_I18N_LOCALE || 'en',
-        vueI18n: {
-            fallbackLocale: 'en',
-            messages: {
-                en: require('./locales/en.json'),
-                th: require('./locales/th.json'),
-            },
-        },
-    },
-    // Build Configuration: https://go.nuxtjs.dev/config-build
-    build: {},
+    // auto import components
+    components: true,
 
-    typescript: {
-        strict: true,
-    },
+    // Build Configuration: https://go.nuxtjs.dev/config-build
+    build: { transpile: ['@headlessui/vue'] },
 
     devServerHandlers: [],
+    // vite plugins
+    vite: {
+        plugins: [
+            UnpluginComponentsVite({
+                dts: true,
+                resolvers: [
+                    IconsResolver({
+                        prefix: 'Icon',
+                    }),
+                ],
+            }),
+        ],
+    },
+    // app config
+    app: {
+        // global transition
+        pageTransition: { name: 'page', mode: 'out-in' },
+        layoutTransition: { name: 'layout', mode: 'out-in' },
+    },
+    // localization - i18n config
+    intlify: {
+        localeDir: 'locales',
+        vueI18n: {
+            locale: 'en',
+            fallbackLocale: 'en',
+            availableLocales: ['th', 'en'],
+        },
+    },
+
+    // content
+    content: {
+        documentDriven: true,
+        markdown: {
+            mdc: true,
+        },
+        highlight: {
+            theme: 'github-dark',
+        },
+    },
 })

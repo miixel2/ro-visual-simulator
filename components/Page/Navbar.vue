@@ -1,9 +1,9 @@
 <template>
     <nav class="navbar navbar-expand-lg navbar-dark navbar-inner">
         <div class="container-fluid">
-            <router-link to="/" class="navbar-brand">
+            <NuxtLink to="/" class="navbar-brand">
                 {{ projectName }}
-            </router-link>
+            </NuxtLink>
             <button
                 class="navbar-toggler"
                 type="button"
@@ -18,15 +18,15 @@
             <div id="navbarSupportedContent" class="collapse navbar-collapse">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                     <li class="nav-item mx-2">
-                        <router-link to="/" class="nav-link">{{ $t('home') }}</router-link>
+                        <NuxtLink to="/" class="nav-link">{{ $t('home') }}</NuxtLink>
                     </li>
                     <li class="nav-item mx-2">
-                        <router-link to="/about" class="nav-link">{{ $t('about') }}</router-link>
+                        <NuxtLink to="/about" class="nav-link">{{ $t('about') }}</NuxtLink>
                     </li>
                 </ul>
                 <ul>
                     <li class="navbar-nav ms-auto mb-2 mb-lg-0">
-                        <LocaleSwitcher />
+                        <LanguageSwitcher />
                     </li>
                 </ul>
             </div>
@@ -34,16 +34,8 @@
     </nav>
 </template>
 
-<script lang="ts">
-import LocaleSwitcher from '@/components/layout/LocaleSwitcher.vue'
-
-export default defineComponent({
-    name: 'NavBar',
-    components: {
-        LocaleSwitcher,
-    },
-    props: defineProps(['logoImage', 'logoImageAlt', 'projectName']),
-})
+<script lang="ts" setup>
+const props = defineProps(['logoImage', 'logoImageAlt', 'projectName'])
 </script>
 
 <style scoped>
@@ -51,7 +43,6 @@ export default defineComponent({
     background: transparent;
 }
 
-.router-link-exact-active,
 .navbar-brand {
     color: #fff !important;
     font-weight: 500;

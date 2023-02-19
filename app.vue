@@ -1,36 +1,34 @@
-<template>
-    <div class="container-content">
-        <NavBar :logo-image="logo_url" :logo-image-alt="logo_alt" :project-name="project_name" />
-        <router-view />
-        <PageFooter :project-git="project_git" :author-git="author_git" :project-name="project_name" />
-    </div>
-</template>
+<script lang="ts" setup>
+import { AppConfigInput } from '@nuxt/schema'
+import { AppSetup } from './utils/app'
+import { ITheme } from './utils/theme'
+AppSetup()
+const theme = useState<ITheme>('theme.current')
+const locale = useState<string>('locale.setting')
+const app = useAppConfig() as AppConfigInput
 
-<script lang="ts">
-import NavBar from '@/components/layout/Navbar.vue'
-import PageFooter from '@/components/layout/Footer.vue'
-
-export default defineComponent({
-    components: {
-        NavBar,
-        PageFooter,
-    },
-    data() {
-        return {
-            logo_url: process.env.VUE_APP_LOGO_URL,
-            logo_alt: process.env.VUE_APP_NAME,
-            project_name: process.env.VUE_APP_NAME,
-            project_git: process.env.VUE_APP_PROJECT_GITHUB_LINK,
-            author_git: process.env.VUE_APP_AUTHOR_GITHUB_LINK,
-        }
-    },
+useHead({
+    title: app.name,
+    titleTemplate: '%s',
+    meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        {
+            hid: 'description',
+            name: 'description',
+            content: 'Ragnarok Online Visual Simulator for ROGGT',
+        },
+    ],
+    link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
 })
 </script>
 
-<style scoped>
-.container-content {
-    background: url('/assets/img/interface/background.jpg');
-    background-size: cover;
-}
-</style>
->
+<template>
+    <Html :class="`${theme === 'dark' ? 'dark' : ''}`" :lang="locale">
+        <Body
+            class="antialiased duration-300 transition-colors text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-900"
+        >
+            <NuxtLoadingIndicator :height="5" :duration="3000" :throttle="400" />
+            <NuxtPage />
+        </Body>
+    </Html>
+</template>
