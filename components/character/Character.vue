@@ -29,8 +29,9 @@ const requestCharacter = async () => {
     })
         .then((response) => response.data)
         .then((data: any) => {
-            const charImage = document.getElementById('charImage')
-            if (charImage) {
+            const element = document.getElementById('charImage')
+            if (element) {
+                const charImage = element as HTMLImageElement
                 imgSrc = URL.createObjectURL(data.value)
                 charImage.src = imgSrc
             }
