@@ -2,49 +2,36 @@ import UnpluginComponentsVite from 'unplugin-vue-components/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 
 export default defineNuxtConfig({
-    // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
+    // server side rendering mode
     ssr: false,
 
+    // typescripts
     typescript: {
         strict: true,
         typeCheck: true,
     },
-    // Global page headers: https://go.nuxtjs.dev/config-head
-    // Global CSS: https://go.nuxtjs.dev/config-css
+
+    // css
     css: ['~/assets/sass/vendor.scss', '~/assets/sass/app.scss'],
 
-    // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
+    // plugins
     plugins: ['~/plugins/navbar.ts'],
 
-    imports: {
-        dirs: ['stores'],
+    // build
+    build: {
+        transpile: ['@headlessui/vue'],
     },
 
-    // Modules: https://go.nuxtjs.dev/config-modules
-    modules: [
-        'unplugin-icons/nuxt',
-        '@intlify/nuxt3',
-        '@pinia/nuxt',
-        '@nuxt/content',
-        '@nuxtjs/device',
-        '@vueuse/nuxt',
-        '@nuxtjs/i18n',
-        'nuxt-windicss',
-    ],
+    // modules
+    modules: ['unplugin-icons/nuxt', '@intlify/nuxt3', '@pinia/nuxt', '@nuxt/content', '@vueuse/nuxt', 'nuxt-windicss'],
+
+    // experimental features
+    experimental: {
+        reactivityTransform: false,
+    },
+
     // auto import components
     components: true,
-
-    // Build Configuration: https://go.nuxtjs.dev/config-build
-    build: { transpile: ['@headlessui/vue'] },
-
-    devServerHandlers: [],
-
-    // app config
-    app: {
-        // global transition
-        pageTransition: { name: 'page', mode: 'out-in' },
-        layoutTransition: { name: 'layout', mode: 'out-in' },
-    },
 
     // vite plugins
     vite: {
@@ -60,6 +47,13 @@ export default defineNuxtConfig({
         ],
     },
 
+    // app config
+    app: {
+        // global transition
+        pageTransition: { name: 'page', mode: 'out-in' },
+        layoutTransition: { name: 'layout', mode: 'out-in' },
+    },
+
     // localization - i18n config
     intlify: {
         localeDir: 'locales',
@@ -68,6 +62,25 @@ export default defineNuxtConfig({
             fallbackLocale: 'en',
             availableLocales: ['th', 'en'],
         },
+    },
+
+    // vueuse
+    vueuse: {
+        ssrHandlers: true,
+    },
+
+    // windicss
+    windicss: {
+        analyze: {
+            analysis: {
+                interpretUtilities: false,
+            },
+            server: {
+                port: 4000,
+                open: false,
+            },
+        },
+        scan: true,
     },
 
     // content
@@ -79,15 +92,6 @@ export default defineNuxtConfig({
         highlight: {
             theme: 'github-dark',
         },
-    },
-
-    // pinia
-    pinia: {
-        autoImports: [
-            // automatically imports `defineStore`
-            'defineStore', // import { defineStore } from 'pinia'
-            ['defineStore', 'definePiniaStore'], // import { defineStore as definePiniaStore } from 'pinia'
-        ],
     },
 
     // Environment variables

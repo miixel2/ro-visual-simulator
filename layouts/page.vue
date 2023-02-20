@@ -22,7 +22,7 @@
 
 <script lang="ts" setup>
 const config = useRuntimeConfig()
-
+const logoUrl = config.public.logoUrl
 const logoAlt = config.public.name
 const projectName = config.public.name
 const projectGit = config.public.projectGithubLink

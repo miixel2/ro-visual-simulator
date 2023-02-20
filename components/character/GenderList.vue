@@ -32,7 +32,7 @@ const {
 } = getImages()
 
 const character = useCharacterStore()
-const btMaleOn = bt_male_on.png
+const btMaleOn = bt_male_on
 const btMaleOff = bt_male_off
 const btMaleOver = bt_male_over
 const btMalePress = bt_male_press
