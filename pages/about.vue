@@ -107,14 +107,16 @@
                     </div>
                     <div class="card col-md-12">
                         <div class="card-body">
-                            <a :href="github_repo + '/graphs/contributors'">
+                            <a :href="projectGithubLink + '/graphs/contributors'">
                                 <img
-                                    v-lazy="{ src: 'https://github.com/alisonrag.png?size=40' }"
+                                    :src="'https://github.com/alisonrag.png?size=40'"
                                     style="border-radius: 50%"
+                                    alt="Alison"
                                 />
                                 <img
-                                    v-lazy="{ src: 'https://github.com/miixel2.png?size=40' }"
+                                    :src="'https://github.com/miixel2.png?size=40'"
                                     style="border-radius: 50%"
+                                    alt="Miixel2"
                                 />
                             </a>
                         </div>
@@ -132,10 +134,10 @@
                     <div class="row p-5 text-center">
                         <div class="col-md-12">
                             <h2>
-                                <a :href="github_repo" target="_blank">
+                                <a :href="projectGithubLink" target="_blank">
                                     <i class="fa-brands fa-github"></i>
                                 </a>
-                                <a href="https://www.facebook.com/miixel2" target="_blank">
+                                <a :href="myFBUrl" target="_blank">
                                     <i class="fa-brands fa-facebook"></i>
                                 </a>
                             </h2>
@@ -147,17 +149,10 @@
     </div>
 </template>
 
-<script lang="ts">
-export default {
-    data() {
-        return {
-            github_repo: process.env.VUE_APP_PROJECT_GITHUB_LINK,
-        }
-    },
-    mounted() {
-        document.title = 'Ragnarok Online Visual Simulator - About'
-    },
-}
+<script lang="ts" setup>
+const config = useRuntimeConfig()
+const projectGithubLink = config.public.projectGithubLink
+const myFBUrl = ref('https://www.facebook.com/miixel2')
 </script>
 
 <style scoped>

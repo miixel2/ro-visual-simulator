@@ -26,7 +26,7 @@
                 </ul>
                 <ul>
                     <li class="navbar-nav ms-auto mb-2 mb-lg-0">
-                        <LanguageSwitcher />
+                        <LocaleSwitcher />
                     </li>
                 </ul>
             </div>

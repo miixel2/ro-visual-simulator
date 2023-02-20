@@ -1,6 +1,5 @@
 <template>
     <div class="container-content">
-        <p>Hi I'm {{ a }}</p>
         <Home />
     </div>
 </template>

@@ -21,9 +21,10 @@
 </template>
 
 <script lang="ts" setup>
-const logoUrl = process.env.VUE_APP_LOGO_URL
-const logoAlt = process.env.VUE_APP_NAME
-const projectName = process.env.VUE_APP_NAME
-const projectGit = process.env.VUE_APP_PROJECT_GITHUB_LINK
-const authorGit = process.env.VUE_APP_AUTHOR_GITHUB_LINK
+const config = useRuntimeConfig()
+
+const logoAlt = config.public.name
+const projectName = config.public.name
+const projectGit = config.public.projectGithubLink
+const authorGit = config.public.authorGithubLink
 </script>

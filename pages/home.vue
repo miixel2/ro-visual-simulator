@@ -63,10 +63,10 @@
                                                             aria-controls="v-pills-top"
                                                             aria-selected="true"
                                                         >
-                                                            <img v-lazy="{ src: item_top_src }" alt="Item Top Tab" />
+                                                            <img :src="itemTopSrc" alt="Item Top Tab" />
                                                             <br />
-                                                            <label v-if="$store.state.headgear_top_name !== null">
-                                                                {{ $store.state.headgear_top_name }}
+                                                            <label v-if="character.headgearTopName !== null">
+                                                                {{ character.headgearTopName }}
                                                             </label>
                                                             <label v-else>{{ $t('top') }}</label>
                                                         </button>
@@ -80,10 +80,10 @@
                                                             aria-controls="v-pills-mid"
                                                             aria-selected="false"
                                                         >
-                                                            <img v-lazy="{ src: item_mid_src }" alt="Item Mid Tab" />
+                                                            <img :src="itemMidSrc" alt="Item Mid Tab" />
                                                             <br />
-                                                            <label v-if="$store.state.headgear_mid_name !== null">
-                                                                {{ $store.state.headgear_mid_name }}
+                                                            <label v-if="character.headgearMidName !== null">
+                                                                {{ character.headgearMidName }}
                                                             </label>
                                                             <label v-else>{{ $t('mid') }}</label>
                                                         </button>
@@ -97,10 +97,10 @@
                                                             aria-controls="v-pills-bot"
                                                             aria-selected="false"
                                                         >
-                                                            <img v-lazy="{ src: item_bot_src }" alt="Item Bot Tab" />
+                                                            <img :src="itemBotSrc" alt="Item Bot Tab" />
                                                             <br />
-                                                            <label v-if="$store.state.headgear_bottom_name !== null">
-                                                                {{ $store.state.headgear_bottom_name }}
+                                                            <label v-if="character.headgearBottomName !== null">
+                                                                {{ character.headgearBottomName }}
                                                             </label>
                                                             <label v-else>{{ $t('bot') }}</label>
                                                         </button>
@@ -114,13 +114,10 @@
                                                             aria-controls="v-pills-garment"
                                                             aria-selected="false"
                                                         >
-                                                            <img
-                                                                v-lazy="{ src: item_garment_src }"
-                                                                alt="Item Garment Tab"
-                                                            />
+                                                            <img :src="itemGarmentSrc" alt="Item Garment Tab" />
                                                             <br />
-                                                            <label v-if="$store.state.garment_name !== null">
-                                                                {{ $store.state.garment_name }}
+                                                            <label v-if="character.garmentName !== null">
+                                                                {{ character.garmentName }}
                                                             </label>
                                                             <label v-else>{{ $t('garment') }}</label>
                                                         </button>
@@ -183,13 +180,14 @@
                                                     >
                                                         <img
                                                             id="download-icon"
-                                                            src="~@/assets/img/download.svg"
+                                                            :src="getImgAssets('download.svg')"
                                                             data-bs-toggle="tooltip"
                                                             data-bs-placement="top"
                                                             :data-bs-original-title="
-                                                                'Download your ' + selected_job + ' character'
+                                                                'Download your ' + selectedJob + ' character'
                                                             "
-                                                            @click="downloadImage(selected_job)"
+                                                            alt="Download your icon"
+                                                            @click="downloadImage(selectedJob)"
                                                         />
                                                         <JobCharacter />
                                                     </div>
@@ -247,8 +245,7 @@
     </div>
 </template>
 
-<script lang="ts">
-import { mapMutations } from 'vuex'
+<script lang="ts" setup>
 import { Tooltip } from 'bootstrap'
 import dayjs from 'dayjs'
 import GenderList from '@/components/character/GenderList.vue'
@@ -265,141 +262,110 @@ import TurnCharacter from '@/components/character/TurnCharacter.vue'
 import ActionList from '@/components/character/ActionList.vue'
 import ClearCharacterButton from '@/components/character/ClearCharacterButton.vue'
 import OutfitCheckbox from '@/components/character/OutfitCheckbox.vue'
+import { useCharacterStore } from '@/stores/character'
+import { getImgAssets } from '~/composables/useAssets'
+const config = useRuntimeConfig()
 
-export default defineComponent({
-    components: {
-        GenderList,
-        HairColorList,
-        HeadList,
-        BodyPalette,
-        JobList,
-        ItemListHeadTop,
-        ItemListHeadMid,
-        ItemListHeadBottom,
-        ItemListGarment,
-        JobCharacter,
-        TurnCharacter,
-        ActionList,
-        ClearCharacterButton,
-        OutfitCheckbox,
-    },
-    data() {
-        return {
-            dp_img_url: process.env.VUE_APP_ITEM_URL,
-            item_top_src: `${process.env.VUE_APP_ITEM_URL}/19547.png`,
-            item_mid_src: `${process.env.VUE_APP_ITEM_URL}/19735.png`,
-            item_bot_src: `${process.env.VUE_APP_ITEM_URL}/19783.png`,
-            item_garment_src: `${process.env.VUE_APP_ITEM_URL}/20571.png`,
-            selected_job: 'Novice',
-            searchItemQuery: '',
+const { character, SAVE_CHARACTER, RESET_CHARACTER } = useCharacterStore()
+
+const dpImgUrl = config.public.itemUrl
+let itemTopSrc = `${dpImgUrl}/19547.png`
+let itemMidSrc = `${dpImgUrl}/19735.png`
+let itemBotSrc = `${dpImgUrl}/19783.png`
+let itemGarmentSrc = `${dpImgUrl}/20571.png`
+let selectedJob = 'Novice'
+const searchItemQuery = ''
+
+watch([character.headgearTopId], (val) => updateItemSrc('headgear_top_id', val[0]))
+watch([character.headgearMidId], (val) => updateItemSrc('headgear_mid_id', val[0]))
+watch([character.headgearBottomId], (val) => updateItemSrc('headgear_bottom_id', val[0]))
+watch([character.garmentId], (val) => updateItemSrc('garment_id', val[0]))
+watch([character.jobName], (val) => updateItemSrc('character.jobName', val[0]))
+
+const updateItemSrc = (item: string, val: number | string) => {
+    if (item === 'headgear_top_id') {
+        itemTopSrc = `${dpImgUrl}/${val}.png`
+    } else if (item === 'headgear_mid_id') {
+        itemMidSrc = `${dpImgUrl}/${val}.png`
+    } else if (item === 'headgear_bottom_id') {
+        itemBotSrc = `${dpImgUrl}/${val}.png`
+    } else if (item === 'garment_id') {
+        itemGarmentSrc = `${dpImgUrl}/${val}.png`
+    } else if (item === 'character.jobName') {
+        selectedJob = `${dpImgUrl}/${val}.png`
+    }
+}
+
+onMounted(() => {
+    document.title = 'Ragnarok Online Visual Simulator'
+    loadLocalStorage()
+    activeTooltip()
+
+    document.addEventListener('keydown', (event) => {
+        const keyName = event.key
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(keyName)) {
+            event.preventDefault()
+            const tabPaneItemsWidth =
+                document.querySelector('div.tab-pane-items[id^=v-pills-].show.active')?.clientWidth || 0
+            const numberOfItems = document.querySelectorAll(
+                'div.tab-pane-items[id^=v-pills-].show.active li.li-item',
+            ).length
+            const itemsPerRow = (tabPaneItemsWidth - 32) / 32
+            const listOfAllItems = document.querySelector(
+                'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list',
+            )
+            const selectedItem = document.querySelector(
+                'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list img.item-selected',
+            )?.parentElement
+            const selectedItemIndex = Array.prototype.indexOf.call(listOfAllItems?.children, selectedItem)
+            const itemList = document.querySelectorAll(
+                'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item',
+            )
+
+            switch (keyName) {
+                case 'ArrowUp':
+                    if (selectedItemIndex >= itemsPerRow)
+                        (itemList[selectedItemIndex - itemsPerRow].children[0] as HTMLElement).click()
+                    break
+                case 'ArrowDown':
+                    if (selectedItemIndex < numberOfItems - itemsPerRow)
+                        (itemList[selectedItemIndex + itemsPerRow].children[0] as HTMLElement).click()
+                    break
+                case 'ArrowLeft':
+                    if (selectedItemIndex >= 1) (itemList[selectedItemIndex - 1].children[0] as HTMLElement).click()
+                    break
+                case 'ArrowRight':
+                    if (selectedItemIndex < numberOfItems - 1)
+                        (itemList[selectedItemIndex + 1].children[0] as HTMLElement).click()
+                    break
+                default:
+            }
         }
-    },
-    watch: {
-        '$store.state.headgear_top_id': {
-            deep: true,
-            handler(newValue, _oldValue) {
-                this.item_top_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.headgear_mid_id': {
-            deep: true,
-            handler(newValue, _oldValue) {
-                this.item_mid_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.headgear_bottom_id': {
-            deep: true,
-            handler(newValue, _oldValue) {
-                this.item_bot_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.garment_id': {
-            deep: true,
-            handler(newValue, _oldValue) {
-                this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.character.jobName': {
-            deep: true,
-            handler(newValue, _oldValue) {
-                this.selected_job = `${newValue}`
-            },
-        },
-    },
-    mounted() {
-        document.title = 'Ragnarok Online Visual Simulator'
-        this.loadLocalStorage()
-        this.activeTooltip()
-
-        document.addEventListener('keydown', (event) => {
-            const keyName = event.key
-            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(keyName)) {
-                event.preventDefault()
-                const tabPaneItemsWidth =
-                    document.querySelector('div.tab-pane-items[id^=v-pills-].show.active')?.clientWidth || 0
-                const numberOfItems = document.querySelectorAll(
-                    'div.tab-pane-items[id^=v-pills-].show.active li.li-item',
-                ).length
-                const itemsPerRow = (tabPaneItemsWidth - 32) / 32
-                const listOfAllItems = document.querySelector(
-                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list',
-                )
-                const selectedItem = document.querySelector(
-                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list img.item-selected',
-                )?.parentElement
-                const selectedItemIndex = Array.prototype.indexOf.call(listOfAllItems?.children, selectedItem)
-                const itemList = document.querySelectorAll(
-                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item',
-                )
-
-                switch (keyName) {
-                    case 'ArrowUp':
-                        if (selectedItemIndex >= itemsPerRow)
-                            (itemList[selectedItemIndex - itemsPerRow].children[0] as HTMLElement).click()
-                        break
-                    case 'ArrowDown':
-                        if (selectedItemIndex < numberOfItems - itemsPerRow)
-                            (itemList[selectedItemIndex + itemsPerRow].children[0] as HTMLElement).click()
-                        break
-                    case 'ArrowLeft':
-                        if (selectedItemIndex >= 1) (itemList[selectedItemIndex - 1].children[0] as HTMLElement).click()
-                        break
-                    case 'ArrowRight':
-                        if (selectedItemIndex < numberOfItems - 1)
-                            (itemList[selectedItemIndex + 1].children[0] as HTMLElement).click()
-                        break
-                    default:
-                }
-            }
-        })
-    },
-    methods: {
-        ...mapMutations(['SAVE_CHARACTER', 'RESET_CHARACTER']),
-        activeTooltip() {
-            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-            tooltipTriggerList.map(function (tooltipTriggerEl) {
-                return new Tooltip(tooltipTriggerEl)
-            })
-        },
-        loadLocalStorage() {
-            const character = localStorage.getItem('character')
-
-            if (character != null) {
-                this.SAVE_CHARACTER(JSON.parse(character))
-            } else {
-                this.RESET_CHARACTER()
-            }
-        },
-        downloadImage(jobName: string) {
-            const charImage = document.getElementById('charImage') as HTMLImageElement
-            const imageLink = document.createElement('a')
-            const date = dayjs().format('YYYY-MM-DD-HHmmss')
-            imageLink.download = `Your-${jobName}-style-${date}.png`
-            imageLink.href = charImage?.src
-            imageLink.click()
-        },
-    },
+    })
 })
+
+const activeTooltip = () => {
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new Tooltip(tooltipTriggerEl)
+    })
+}
+const loadLocalStorage = () => {
+    const character = localStorage.getItem('character')
+    if (character != null) {
+        SAVE_CHARACTER(JSON.parse(character))
+    } else {
+        RESET_CHARACTER()
+    }
+}
+const downloadImage = (jobName: string) => {
+    const charImage = document.getElementById('charImage') as HTMLImageElement
+    const imageLink = document.createElement('a')
+    const date = dayjs().format('YYYY-MM-DD-HHmmss')
+    imageLink.download = `Your-${jobName}-style-${date}.png`
+    imageLink.href = charImage?.src
+    imageLink.click()
+}
 </script>
 <style scoped>
 .item-list {

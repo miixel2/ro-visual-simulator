@@ -25,6 +25,7 @@ module.exports = {
             },
         ],
         'vue/attribute-hyphenation': 'off',
+        camelcase: 'off',
     },
     globals: {
         _: true,

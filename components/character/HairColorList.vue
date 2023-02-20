@@ -4,7 +4,7 @@
             <li v-for="(color, index) in colors" :key="index" class="li-hair-color">
                 <img
                     :id="color.id"
-                    v-lazy="{ src: require('@/assets/img/color/color' + color.id + '_off.png') }"
+                    :src="getImgAssets(`color${color.id}_off.png`)"
                     :alt="color.name"
                     class="img-hair-color"
                     @click="clickHairColor($event)"
@@ -16,93 +16,50 @@
     </div>
 </template>
 
-<script lang="ts">
-import { mapMutations } from 'vuex'
+<script lang="ts" setup>
+import { useCharacterStore } from '@/stores/character'
+import hairColor from '@/static/data/character/haircolor.json'
+import { getImgAssets } from '~/composables/useAssets'
 
-export default defineComponent({
-    name: 'HairColorList',
-    data() {
-        return {
-            active: Event.prototype,
-            colors: [
-                {
-                    id: '01',
-                    name: 'off',
-                },
-                {
-                    id: '02',
-                    name: 'yellow',
-                },
-                {
-                    id: '03',
-                    name: 'purple',
-                },
-                {
-                    id: '04',
-                    name: 'brown',
-                },
-                {
-                    id: '05',
-                    name: 'green',
-                },
-                {
-                    id: '06',
-                    name: 'blue',
-                },
-                {
-                    id: '07',
-                    name: 'white',
-                },
-                {
-                    id: '08',
-                    name: 'black',
-                },
-                {
-                    id: '09',
-                    name: 'red',
-                },
-            ],
+const { SAVE_HAIR_COLOR } = useCharacterStore()
+let active: any
+const colors = hairColor.colors
+
+const clickHairColor = (event: Event) => {
+    if (event) {
+        const target = event.target as HTMLImageElement
+        if (active) {
+            const activeTarget = (active as Event).target as HTMLImageElement
+            if (activeTarget) {
+                activeTarget.src = getImgAssets(`color${activeTarget.id}_off.png`)
+            }
         }
-    },
-    methods: {
-        ...mapMutations(['SAVE_HAIR_COLOR']),
-        clickHairColor(event: Event) {
-            if (event) {
-                const target = event.target as HTMLImageElement
-                if (this.active) {
-                    const activeTarget = this.active.target as HTMLImageElement
-                    if (activeTarget) {
-                        activeTarget.src = require('@/assets/img/color/color' + activeTarget.id + '_off.png')
-                    }
-                }
-                this.active = event
-                target.src = require('@/assets/img/color/color' + target.id + '_press.png')
-                setTimeout(function () {
-                    target.src = require('@/assets/img/color/color' + target.id + '_on.png')
-                }, 200)
-                this.SAVE_HAIR_COLOR(parseInt(target.id))
-            }
-        },
-        overHairColor(event: Event) {
-            if (event && this.active) {
-                const target = event.target as HTMLImageElement
-                const activeTarget = this.active.target as HTMLImageElement
-                if (activeTarget.id !== target.id) {
-                    target.src = require('@/assets/img/color/color' + target.id + '_off.png')
-                }
-            }
-        },
-        leaveHairColor(event: Event) {
-            if (event && this.active) {
-                const target = event.target as HTMLImageElement
-                const activeTarget = this.active.target as HTMLImageElement
-                if (activeTarget.id !== target.id) {
-                    target.src = require('@/assets/img/color/color' + target.id + '_off.png')
-                }
-            }
-        },
-    },
-})
+        active = event
+        target.src = getImgAssets(`color${target.id}_press.png`)
+        setTimeout(function () {
+            target.src = getImgAssets(`color${target.id}_on.png`)
+        }, 200)
+        SAVE_HAIR_COLOR(parseInt(target.id))
+    }
+}
+const overHairColor = (event: Event) => {
+    if (event && active) {
+        const target = event.target as HTMLImageElement
+        const activeTarget = active.target as HTMLImageElement
+        if (activeTarget.id !== target.id) {
+            target.src = getImgAssets(`color${target.id}_off.png`)
+        }
+    }
+}
+const leaveHairColor = (event: Event) => {
+    if (event && active) {
+        const target = event.target as HTMLImageElement
+        const activeTarget = active.target as HTMLImageElement
+        if (activeTarget.id !== target.id) {
+            target.src = getImgAssets(`color${target.id}_off.png`)
+        }
+    }
+}
 </script>
 
 <style scoped>

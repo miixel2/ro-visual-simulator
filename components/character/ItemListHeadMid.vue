@@ -8,10 +8,10 @@
         >
             <img
                 :id="item.id.toString()"
-                v-lazy="{ src: `${dp_img_url}/${item.id}.png` }"
+                :src="`${dpImgUrl}/${item.id}.png`"
                 class="img-item"
                 :class="{
-                    'item-selected': item.id === $store.state.headgear_mid_id,
+                    'item-selected': item.id === character.headgearMidId,
                     'item-disabled': item.viewId === 0,
                 }"
                 :viewId="item.viewId"
@@ -26,28 +26,23 @@
     </ul>
 </template>
 
-<script lang="ts">
-import { mapMutations } from 'vuex'
+<script lang="ts" setup>
+import { useCharacterStore } from '~/stores/character'
 import headMid from '@/static/data/costume/headmid.json'
-export default defineComponent({
-    name: 'ItemListHeadMid',
-    props: ['itemFilter'],
-    data() {
-        return {
-            dp_img_url: process.env.VUE_APP_ITEM_URL,
-            items: headMid.items,
-            active: false,
-        }
-    },
-    methods: {
-        ...mapMutations(['SAVE_HEADGEAR_MID', 'SAVE_HEADGEAR_MID_ID', 'SAVE_HEADGEAR_MID_NAME']),
-        clickItem(event: any) {
-            this.SAVE_HEADGEAR_MID(parseInt(event.target.getAttribute('viewId')))
-            this.SAVE_HEADGEAR_MID_ID(parseInt(event.target.getAttribute('id')))
-            this.SAVE_HEADGEAR_MID_NAME(event.target.getAttribute('name'))
-        },
-    },
-})
+
+const { character, SAVE_HEADGEAR_MID, SAVE_HEADGEAR_MID_ID, SAVE_HEADGEAR_MID_NAME } = useCharacterStore()
+const props = defineProps(['itemFilter'])
+const config = useRuntimeConfig()
+
+const dpImgUrl = config.itemUrl
+const items = headMid.items
+const active = false
+console.log('itemUrl', config.itemUrl)
+const clickItem = (event: any) => {
+    SAVE_HEADGEAR_MID(parseInt(event.target.getAttribute('viewId')))
+    SAVE_HEADGEAR_MID_ID(parseInt(event.target.getAttribute('id')))
+    SAVE_HEADGEAR_MID_NAME(event.target.getAttribute('name'))
+}
 </script>
 
 <style scoped>
@@ -59,7 +54,7 @@ export default defineComponent({
     float: left;
     width: 32px;
     height: 32px;
-    background: url('~@/assets/img/interface/item-bg.png');
+    background: url('@/assets/img/interface/item-bg.png');
 }
 
 .img-item {
@@ -78,6 +73,6 @@ export default defineComponent({
 
 .item-disabled {
     opacity: 0.5;
-    background: url('~@/assets/img/interface/forbidden_item.png');
+    background: url('@/assets/img/interface/forbidden_item.png');
 }
 </style>

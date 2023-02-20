@@ -1,14 +1,14 @@
 <template>
     <div class="container-gender">
         <img
-            v-lazy="{ src: male_btn_src }"
+            :src="maleBtnImgSrc"
             alt="Male"
             @click="clickSexBtn(1)"
             @mouseover="overSexBtn(1)"
             @mouseleave="outSexBtn(1)"
         />
         <img
-            v-lazy="{ src: female_btn_src }"
+            :src="femaleBtnImgSrc"
             alt="Female"
             @click="clickSexBtn(0)"
             @mouseover="overSexBtn(0)"
@@ -17,74 +17,81 @@
     </div>
 </template>
 
-<script lang="ts">
-import { mapMutations } from 'vuex'
+<script lang="ts" setup>
+import { useCharacterStore } from '~/stores/character'
+import { getImages } from '~/composables/useAssets'
+const {
+    bt_male_on,
+    bt_male_off,
+    bt_male_over,
+    bt_male_press,
+    bt_female_press,
+    bt_female_on,
+    bt_female_over,
+    bt_female_off,
+} = getImages()
 
-export default defineComponent({
-    name: 'GenderList',
-    data() {
-        return {
-            male_btn_src: require('@/assets/img/gender/bt_male_on.png'),
-            male_btn_state: 1,
-            female_btn_src: require('@/assets/img/gender/bt_female_off.png'),
-            female_btn_state: 0,
+const character = useCharacterStore()
+const btMaleOn = bt_male_on.png
+const btMaleOff = bt_male_off
+const btMaleOver = bt_male_over
+const btMalePress = bt_male_press
+const btFemalePress = bt_female_press
+const btFemaleOn = bt_female_on
+const btFemaleOver = bt_female_over
+const btFemaleOff = bt_female_off
+
+let maleBtnImgSrc = btMaleOn
+let maleBtnState = 1
+let femaleBtnImgSrc = btFemaleOff
+let femaleBtnState = 0
+
+const clickSexBtn = (id: number) => {
+    if (id) {
+        if (!maleBtnState) {
+            maleBtnState = 1
+            maleBtnImgSrc = btMalePress
+            setTimeout(function (this: any) {
+                maleBtnImgSrc = btMaleOn
+            }, 250)
+            femaleBtnState = 0
+            femaleBtnImgSrc = btFemaleOff
         }
-    },
-    watch: {
-        '$store.state.character.gender': {
-            handler(newValue, _oldValue) {
-                this.clickSexBtn(newValue)
-            },
-        },
-    },
-    methods: {
-        ...mapMutations(['SAVE_GENDER']),
-        clickSexBtn(id: number) {
-            if (id) {
-                if (!this.male_btn_state) {
-                    this.male_btn_state = 1
-                    this.male_btn_src = require('@/assets/img/gender/bt_male_press.png')
-                    setTimeout(function (this: any) {
-                        this.male_btn_src = require('@/assets/img/gender/bt_male_on.png')
-                    }, 250)
-                    this.female_btn_state = 0
-                    this.female_btn_src = require('@/assets/img/gender/bt_female_off.png')
-                }
-            } else if (!this.female_btn_state) {
-                this.female_btn_state = 1
-                this.female_btn_src = require('@/assets/img/gender/bt_female_press.png')
-                setTimeout(function (this: any) {
-                    this.female_btn_src = require('@/assets/img/gender/bt_female_on.png')
-                }, 250)
-                this.male_btn_state = 0
-                this.male_btn_src = require('@/assets/img/gender/bt_male_off.png')
-            }
-            this.SAVE_GENDER(id)
-        },
-        overSexBtn(id: number) {
-            if (id) {
-                if (!this.male_btn_state) {
-                    this.male_btn_src = require('@/assets/img/gender/bt_male_over.png')
-                }
-            } else if (!this.female_btn_state) {
-                this.female_btn_src = require('@/assets/img/gender/bt_female_over.png')
-            }
-        },
-        outSexBtn(id: number) {
-            if (id) {
-                if (this.male_btn_state) {
-                    this.male_btn_src = require('@/assets/img/gender/bt_male_on.png')
-                } else {
-                    this.male_btn_src = require('@/assets/img/gender/bt_male_off.png')
-                }
-            } else if (this.female_btn_state) {
-                this.female_btn_src = require('@/assets/img/gender/bt_female_on.png')
-            } else {
-                this.female_btn_src = require('@/assets/img/gender/bt_female_off.png')
-            }
-        },
-    },
-})
+    } else if (!femaleBtnState) {
+        femaleBtnState = 1
+        femaleBtnImgSrc = btFemalePress
+        setTimeout(function (this: any) {
+            femaleBtnImgSrc = btFemaleOn
+        }, 250)
+        maleBtnState = 0
+        maleBtnImgSrc = btMaleOff
+    }
+    character.SAVE_GENDER(id)
+}
+
+const overSexBtn = (id: number) => {
+    if (id) {
+        if (!maleBtnState) {
+            maleBtnImgSrc = btMaleOver
+        }
+    } else if (!femaleBtnState) {
+        femaleBtnImgSrc = btFemaleOver
+    }
+}
+
+const outSexBtn = (id: number) => {
+    if (id) {
+        if (maleBtnState) {
+            maleBtnImgSrc = btMaleOn
+        } else {
+            maleBtnImgSrc = btMaleOff
+        }
+    } else if (femaleBtnState) {
+        femaleBtnImgSrc = btFemaleOn
+    } else {
+        femaleBtnImgSrc = btFemaleOff
+    }
+}
 </script>
 
 <style scoped></style>

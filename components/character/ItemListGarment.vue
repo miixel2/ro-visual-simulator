@@ -8,10 +8,10 @@
         >
             <img
                 :id="item.id.toString()"
-                v-lazy="{ src: `${dp_img_url}/${item.id}.png` }"
+                :src="`${dpImgUrl}/${item.id}.png`"
                 class="img-item"
                 :class="{
-                    'item-selected': item.id === $store.state.garment_id,
+                    'item-selected': item.id === character.garmentId,
                     'item-disabled': item.viewId === 0,
                 }"
                 :viewId="item.viewId"
@@ -26,29 +26,22 @@
     </ul>
 </template>
 
-<script lang="ts">
-import { mapMutations } from 'vuex'
+<script lang="ts" setup>
+import { useCharacterStore } from '~/stores/character'
 import garment from '@/static/data/costume/garment.json'
 
-export default defineComponent({
-    name: 'ItemListGarment',
-    props: ['itemFilter'],
-    data() {
-        return {
-            dp_img_url: process.env.VUE_APP_ITEM_URL,
-            items: garment.items,
-            active: false,
-        }
-    },
-    methods: {
-        ...mapMutations(['SAVE_GARMENT', 'SAVE_GARMENT_ID', 'SAVE_GARMENT_NAME']),
-        clickItem(event: any) {
-            this.SAVE_GARMENT(parseInt(event.target.getAttribute('viewId')))
-            this.SAVE_GARMENT_ID(parseInt(event.target.getAttribute('id')))
-            this.SAVE_GARMENT_NAME(event.target.getAttribute('name'))
-        },
-    },
-})
+const { character, SAVE_GARMENT, SAVE_GARMENT_ID, SAVE_GARMENT_NAME } = useCharacterStore()
+const config = useRuntimeConfig()
+const props = defineProps(['itemFilter'])
+const dpImgUrl = config.public.itemUrl
+const items = garment.items
+const active = false
+
+const clickItem = (event: any) => {
+    SAVE_GARMENT(parseInt(event.target.getAttribute('viewId')))
+    SAVE_GARMENT_ID(parseInt(event.target.getAttribute('id')))
+    SAVE_GARMENT_NAME(event.target.getAttribute('name'))
+}
 </script>
 
 <style scoped>
@@ -60,7 +53,7 @@ export default defineComponent({
     float: left;
     width: 32px;
     height: 32px;
-    background: url('~@/assets/img/interface/item-bg.png');
+    background: url('@/assets/img/interface/item-bg.png');
 }
 
 .img-item {
@@ -79,6 +72,6 @@ export default defineComponent({
 
 .item-disabled {
     opacity: 0.5;
-    background: url('~@/assets/img/interface/forbidden_item.png');
+    background: url('@/assets/img/interface/forbidden_item.png');
 }
 </style>

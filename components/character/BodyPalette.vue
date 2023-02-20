@@ -3,11 +3,11 @@
         <h6>{{ $t('clothesColor') }}</h6>
         <ul class="ul-body-palette-list">
             <li
-                v-for="(palette, index) in body_palette_list"
+                v-for="(palette, index) in bodyPalettes"
                 :id="palette.id.toString()"
                 :key="index"
                 class="li-body-palette btn btn-outline-primary"
-                :class="{ active: palette.id === $store.state.character.bodyPalette }"
+                :class="{ active: palette.id === character.bodyPalette }"
                 :title="palette.name"
                 data-bs-toggle="tooltip"
                 data-bs-placement="top"
@@ -19,41 +19,20 @@
     </div>
 </template>
 
-<script lang="ts">
-import { mapMutations } from 'vuex'
+<script lang="ts" setup>
+import bodyPalette from '@/static/data/character/bodypalette.json'
+import { useCharacterStore } from '@/stores/character'
 
-export default defineComponent({
-    name: 'BodyPallet',
-    data() {
-        return {
-            body_palette_list: [
-                {
-                    id: 0,
-                    name: 'regular',
-                },
-                {
-                    id: 1,
-                    name: 'blue',
-                },
-                {
-                    id: 2,
-                    name: 'red',
-                },
-                {
-                    id: 3,
-                    name: 'green',
-                },
-            ],
-        }
-    },
-    methods: {
-        ...mapMutations(['SAVE_BODY_PALETTE']),
-        clickBodyPalette(event: Event) {
-            const target = event.target as HTMLElement
-            this.SAVE_BODY_PALETTE(target.getAttribute('id'))
-        },
-    },
-})
+const { character, SAVE_BODY_PALETTE } = useCharacterStore()
+const bodyPalettes = bodyPalette.palettes
+
+const clickBodyPalette = (event: Event) => {
+    const target = event.target as HTMLElement
+    const id = target.getAttribute('id')
+    if (id) {
+        SAVE_BODY_PALETTE(parseInt(id))
+    }
+}
 </script>
 
 <style scoped>

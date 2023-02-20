@@ -8,10 +8,10 @@
         >
             <img
                 :id="item.id.toString()"
-                v-lazy="{ src: `${dp_img_url}/${item.id}.png` }"
+                :src="`${dpImgUrl}/${item.id}.png`"
                 class="img-item"
                 :class="{
-                    'item-selected': item.id === $store.state.headgear_top_id,
+                    'item-selected': item.id === character.headgearTopId,
                     'item-disabled': item.viewId === 0,
                 }"
                 :viewId="item.viewId"
@@ -26,29 +26,23 @@
     </ul>
 </template>
 
-<script lang="ts">
-import { mapMutations } from 'vuex'
+<script lang="ts" setup>
 import headTop from '@/static/data/costume/headtop.json'
+import { useCharacterStore } from '~/stores/character'
 
-export default defineComponent({
-    name: 'ItemListHeadTop',
-    props: ['item-filter'],
-    data() {
-        return {
-            dp_img_url: process.env.VUE_APP_ITEM_URL,
-            items: headTop.items,
-            active: false,
-        }
-    },
-    methods: {
-        ...mapMutations(['SAVE_HEADGEAR_TOP', 'SAVE_HEADGEAR_TOP_ID', 'SAVE_HEADGEAR_TOP_NAME']),
-        clickItem(event: any) {
-            this.SAVE_HEADGEAR_TOP(parseInt(event.target.getAttribute('viewId')))
-            this.SAVE_HEADGEAR_TOP_ID(parseInt(event.target.getAttribute('id')))
-            this.SAVE_HEADGEAR_TOP_NAME(event.target.getAttribute('name'))
-        },
-    },
-})
+const { character, SAVE_HEADGEAR_TOP, SAVE_HEADGEAR_TOP_ID, SAVE_HEADGEAR_TOP_NAME } = useCharacterStore()
+const props = defineProps(['itemFilter'])
+const config = useRuntimeConfig()
+
+const dpImgUrl = config.public.itemUrl
+const items = headTop.items
+const active = false
+
+const clickItem = (event: any) => {
+    SAVE_HEADGEAR_TOP(parseInt(event.target.getAttribute('viewId')))
+    SAVE_HEADGEAR_TOP_ID(parseInt(event.target.getAttribute('id')))
+    SAVE_HEADGEAR_TOP_NAME(event.target.getAttribute('name'))
+}
 </script>
 
 <style scoped>
@@ -60,7 +54,7 @@ export default defineComponent({
     float: left;
     width: 32px;
     height: 32px;
-    background: url('~@/assets/img/interface/item-bg.png');
+    background: url('@/assets/img/interface/item-bg.png');
 }
 
 .img-item {
@@ -79,6 +73,6 @@ export default defineComponent({
 
 .item-disabled {
     opacity: 0.5;
-    background: url('~@/assets/img/interface/forbidden_item.png');
+    background: url('@/assets/img/interface/forbidden_item.png');
 }
 </style>
