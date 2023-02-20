@@ -23,14 +23,14 @@ import charAction from '@/static/data/character/actions.json'
 
 const { SAVE_ACTION } = useCharacterStore()
 const actions = charAction.actions
-let active = Event.prototype
+let active: any
 
-const clickAction = (event: Event) => {
+const clickAction = (event: any) => {
     if (active) {
-        ;(active.target as HTMLElement).classList.remove('action-selected')
+        active.target.classList.remove('action-selected')
     }
     active = event
-    const target = active.target as HTMLElement
+    const target = active.target
     target.classList.add('action-selected')
     SAVE_ACTION(parseInt(target.id))
 }

@@ -3,23 +3,39 @@
 </template>
 
 <script lang="ts" setup>
-import { AxiosResponse } from 'axios'
 import { useCharacterStore } from '~/stores/character'
-
+const config = useRuntimeConfig()
+const baseApiUrl = config.public.apiUrl
+const apiKey = config.public.apiKey
 const character = useCharacterStore()
-const $api = useNuxtApp()
 let imgSrc = ''
 
 watch(character.character, () => requestCharacter())
 
+onMounted(() => {
+    requestCharacter()
+})
+
 const requestCharacter = async () => {
     const char = JSON.stringify(character.getCharacter)
-    await $api.zrenderer
-        .getCharacter(char)
-        .then((response: AxiosResponse) => {
-            imgSrc = URL.createObjectURL(response.data.blob())
+    const url = `${baseApiUrl}&accesstoken=${apiKey}`
+    console.log('Get Character from: ' + url)
+    await useFetch(url, {
+        method: 'POST',
+        body: char,
+        headers: {
+            'Content-Type': 'application/vnd.api+json',
+        },
+    })
+        .then((response) => response.data)
+        .then((data: any) => {
+            const charImage = document.getElementById('charImage')
+            if (charImage) {
+                imgSrc = URL.createObjectURL(data.value)
+                charImage.src = imgSrc
+            }
         })
-        .error((error: any) => {
+        .catch((error: any) => {
             console.log('There has been a problem with character fetch operation: ' + error.message)
         })
     localStorage.setItem('character', char)

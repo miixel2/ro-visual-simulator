@@ -26,8 +26,8 @@ import { useCharacterStore } from '@/stores/character'
 const { character, SAVE_BODY_PALETTE } = useCharacterStore()
 const bodyPalettes = bodyPalette.palettes
 
-const clickBodyPalette = (event: Event) => {
-    const target = event.target as HTMLElement
+const clickBodyPalette = (event: any) => {
+    const target = event.target
     const id = target.getAttribute('id')
     if (id) {
         SAVE_BODY_PALETTE(parseInt(id))

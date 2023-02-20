@@ -37,7 +37,6 @@ const config = useRuntimeConfig()
 const dpImgUrl = config.itemUrl
 const items = headMid.items
 const active = false
-console.log('itemUrl', config.itemUrl)
 const clickItem = (event: any) => {
     SAVE_HEADGEAR_MID(parseInt(event.target.getAttribute('viewId')))
     SAVE_HEADGEAR_MID_ID(parseInt(event.target.getAttribute('id')))

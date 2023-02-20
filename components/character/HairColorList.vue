@@ -25,11 +25,11 @@ const { SAVE_HAIR_COLOR } = useCharacterStore()
 let active: any
 const colors = hairColor.colors
 
-const clickHairColor = (event: Event) => {
+const clickHairColor = (event: any) => {
     if (event) {
-        const target = event.target as HTMLImageElement
+        const target = event.target
         if (active) {
-            const activeTarget = (active as Event).target as HTMLImageElement
+            const activeTarget = active.target
             if (activeTarget) {
                 activeTarget.src = getImgAssets(`color${activeTarget.id}_off.png`)
             }
@@ -42,19 +42,19 @@ const clickHairColor = (event: Event) => {
         SAVE_HAIR_COLOR(parseInt(target.id))
     }
 }
-const overHairColor = (event: Event) => {
+const overHairColor = (event: any) => {
     if (event && active) {
-        const target = event.target as HTMLImageElement
-        const activeTarget = active.target as HTMLImageElement
+        const target = event.target
+        const activeTarget = active.target
         if (activeTarget.id !== target.id) {
             target.src = getImgAssets(`color${target.id}_off.png`)
         }
     }
 }
-const leaveHairColor = (event: Event) => {
+const leaveHairColor = (event: any) => {
     if (event && active) {
-        const target = event.target as HTMLImageElement
-        const activeTarget = active.target as HTMLImageElement
+        const target = event.target
+        const activeTarget = active.target
         if (activeTarget.id !== target.id) {
             target.src = getImgAssets(`color${target.id}_off.png`)
         }
