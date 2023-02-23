@@ -1,6 +1,10 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 420015, "name": "Costume Onihime Camellia", "viewId": 2026},
+    {"id": 400343, "name": "Costume Fox Bamboo Hat", "viewId": 2294},
+    {"id": 31151, "name": "Costume Cheshire Ear", "viewId": 1565},
+    {"id": 19806, "name": "Costume Bloom Blossom Hairpin", "viewId": 1046},
     {"id": 15952, "name": "Costume 15th Nov Helmet", "viewId": 2296},
     {"id": 15842, "name": "Costume Pocket Watch Magic Hat", "viewId": 1998},
     {"id": 15888, "name": "Costume Dragon Claw Helm", "viewId": 1018},
