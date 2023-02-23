@@ -1,9 +1,10 @@
 import UnpluginComponentsVite from 'unplugin-vue-components/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 
+// https://v3.nuxtjs.org/docs/directory-structure/nuxt.config
 export default defineNuxtConfig({
     // server side rendering mode
-    ssr: false,
+    ssr: true,
 
     // typescripts
     typescript: {
@@ -93,7 +94,6 @@ export default defineNuxtConfig({
             theme: 'github-dark',
         },
     },
-
     // Environment variables
     runtimeConfig: {
         public: {

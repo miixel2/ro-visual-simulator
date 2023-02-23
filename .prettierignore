@@ -1,11 +1,10 @@
 # Ignore artifacts:
-build
 dist
-coverage
+.output
+.nuxt
+node_modules
 
 # Ignore all HTML files:
-*.html
-
 .gitignore
 .prettierignore
 

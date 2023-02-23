@@ -248,22 +248,32 @@
 <script lang="ts" setup>
 import { Tooltip } from 'bootstrap'
 import dayjs from 'dayjs'
-import GenderList from '@/components/character/GenderList.vue'
-import HairColorList from '@/components/character/HairColorList.vue'
-import HeadList from '@/components/character/HeadList.vue'
-import BodyPalette from '@/components/character/BodyPalette.vue'
-import JobList from '@/components/character/JobList.vue'
-import ItemListHeadTop from '@/components/character/ItemListHeadTop.vue'
-import ItemListHeadMid from '@/components/character/ItemListHeadMid.vue'
-import ItemListGarment from '@/components/character/ItemListGarment.vue'
-import ItemListHeadBottom from '@/components/character/ItemListHeadBottom.vue'
-import JobCharacter from '@/components/character/Character.vue'
-import TurnCharacter from '@/components/character/TurnCharacter.vue'
-import ActionList from '@/components/character/ActionList.vue'
-import ClearCharacterButton from '@/components/character/ClearCharacterButton.vue'
-import OutfitCheckbox from '@/components/character/OutfitCheckbox.vue'
+import GenderList from '@/components/Character/GenderList.vue'
+import HairColorList from '@/components/Character/HairColorList.vue'
+import HeadList from '@/components/Character/HeadList.vue'
+import BodyPalette from '@/components/Character/BodyPalette.vue'
+import JobList from '@/components/Character/JobList.vue'
+import ItemListHeadTop from '@/components/Character/ItemListHeadTop.vue'
+import ItemListHeadMid from '@/components/Character/ItemListHeadMid.vue'
+import ItemListGarment from '@/components/Character/ItemListGarment.vue'
+import ItemListHeadBottom from '@/components/Character/ItemListHeadBottom.vue'
+import JobCharacter from '@/components/Character/Character.vue'
+import TurnCharacter from '@/components/Character/TurnCharacter.vue'
+import ActionList from '@/components/Character/ActionList.vue'
+import ClearCharacterButton from '@/components/Character/ClearCharacterButton.vue'
+import OutfitCheckbox from '@/components/Character/OutfitCheckbox.vue'
 import { useCharacterStore } from '@/stores/character'
 import { getImgAssets } from '~/composables/useAssets'
+
+// composable
+const { t } = useLang()
+
+// meta
+definePageMeta({
+    layout: 'page',
+})
+
+const tooltip = ref(false)
 const config = useRuntimeConfig()
 
 const { character, SAVE_CHARACTER, RESET_CHARACTER } = useCharacterStore()
@@ -367,68 +377,3 @@ const downloadImage = (jobName: string) => {
     imageLink.click()
 }
 </script>
-<style scoped>
-.item-list {
-    padding: 10px;
-}
-
-.bg-gradient-ragnarok {
-    background-image: linear-gradient(
-        135deg,
-        rgba(231, 231, 255, 1) 0%,
-        rgba(255, 231, 231, 1) 35%,
-        rgba(225, 255, 254, 1) 100%
-    );
-    padding: 5px;
-}
-
-.bg-gradient-ragnarok-border {
-    border: solid 1px #dddddd;
-    border-radius: 5px;
-}
-
-.ragnarok-card {
-    padding: 10px;
-}
-
-.card-job-shadow {
-    -webkit-box-shadow: 0 0 2px 5px #cddefb;
-    box-shadow: 0 0 2px 5px #cddefb;
-}
-
-.card-job-inner {
-    border: 1px dashed #4bb1f5;
-    border-radius: 6px;
-}
-
-.tab-pane-items {
-    max-height: 250px;
-    overflow-y: scroll;
-}
-
-.character-box {
-    width: 100%;
-    height: 200px;
-    display: flex;
-    flex-wrap: wrap;
-    position: relative;
-}
-
-.container-character {
-    min-height: 90vh;
-}
-
-.btn-tab-item {
-    min-width: 125px;
-}
-
-.character-box #download-icon {
-    width: 1.3rem;
-    height: 1.3rem;
-    cursor: pointer;
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 1;
-}
-</style>

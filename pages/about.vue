@@ -1,3 +1,17 @@
+<script lang="ts" setup>
+const config = useRuntimeConfig()
+const projectGithubLink = config.public.projectGithubLink
+const myFBUrl = ref('https://www.facebook.com/miixel2')
+
+// composable
+const { t } = useLang()
+
+// meta
+definePageMeta({
+    layout: 'page',
+})
+</script>
+
 <template>
     <div class="about">
         <div class="container container-about my-5">
@@ -148,12 +162,6 @@
         </div>
     </div>
 </template>
-
-<script lang="ts" setup>
-const config = useRuntimeConfig()
-const projectGithubLink = config.public.projectGithubLink
-const myFBUrl = ref('https://www.facebook.com/miixel2')
-</script>
 
 <style scoped>
 .about {
