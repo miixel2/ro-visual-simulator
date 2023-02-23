@@ -1,6 +1,9 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 410171, "name": "Costume Wishing Tree", "viewId": 1270},
+    {"id": 410051, "name": "Costume Falling Snow", "viewId": 2080},
+    {"id": 19755, "name": "Costume Yin Yang Earring", "viewId": 744},
     {"id": 15953, "name": "Costume Somtam", "viewId": 2298},
     {"id": 410157, "name": "Costume Happening Clover", "viewId": 2262},
     {"id": 31437, "name": "Costume Baby Penguin", "viewId": 1705},
