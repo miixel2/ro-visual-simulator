@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.6.0...v1.7.0) (2023-02-23)
+
+
+### Features
+
+* update costume as of 23 Feb 2023 ([80bf3fe](https://github.com/miixel2/ro-visual-simulator/commit/80bf3fe33faee66f9100a7c4b8758ca33052b710))
+
 # [1.6.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.5.0...v1.6.0) (2023-02-16)
 
 
