@@ -1,6 +1,10 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 480223, "name": "Costume Muramasa Blade", "viewId": 147},
+    {"id": 480222, "name": "Costume Wagasa", "viewId": 146},
+    {"id": 480221, "name": "Costume Nine Tails", "viewId": 145},
+    {"id": 480052, "name": "Costume Blossom Festival Ribbon", "viewId": 69},
     {"id": 20619, "name": "Costume Phaya Ploeng Suriyan", "viewId": 150},
     {"id": 480111, "name": "Costume Flower Wing", "viewId": 106},
     {"id": 480158, "name": "Costume Lunatic Bag", "viewId": 123},
