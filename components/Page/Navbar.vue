@@ -11,16 +11,17 @@ export interface IMenuItem {
 const props = defineProps(['logoImage', 'logoImageAlt', 'projectName'])
 const { t } = useLang()
 const app = useAppConfig() as AppConfigInput
+const config = useRuntimeConfig()
 const menus = computed((): IMenuItem[] => [
     {
         type: 'link',
-        text: t('home'),
+        text: t('pages.index.nav'),
         route: { name: 'home' },
     },
-    { type: 'link', text: t('about'), route: { name: 'about' } },
+    { type: 'link', text: t('pages.about.nav'), route: { name: 'about' } },
     {
         type: 'button',
-        text: t('dashboard'),
+        text: t('pages.dashboard.nav'),
         route: { name: 'dashboard' },
     },
 ])
@@ -35,7 +36,7 @@ const menus = computed((): IMenuItem[] => [
                     <Anchor
                         class="underline font-bold"
                         :text="$t('others.learn_more')"
-                        href="https://github.com/viandwi24/nuxt3-awesome-starter"
+                        :href="config.projectGithubLink"
                     />
                 </span>
             </div>

@@ -9,7 +9,7 @@
                                 <div class="row g-0">
                                     <div class="col-md-12 content">
                                         <i class="fa fa-user-circle" aria-hidden="true"></i>
-                                        {{ $t('visualSimulator') }}
+                                        {{ $t('pages.index.title') }}
                                     </div>
                                 </div>
                             </div>
@@ -129,7 +129,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-top-tab"
                                                         >
-                                                            <ItemListHeadTop :itemFilter="searchItemQuery" />
+                                                            <ItemListHeadTop :item-filter="searchItemQuery" />
                                                         </div>
                                                         <div
                                                             id="v-pills-mid"
@@ -137,7 +137,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-mid-tab"
                                                         >
-                                                            <ItemListHeadMid :itemFilter="searchItemQuery" />
+                                                            <ItemListHeadMid :item-filter="searchItemQuery" />
                                                         </div>
                                                         <div
                                                             id="v-pills-bot"
@@ -145,7 +145,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-bot-tab"
                                                         >
-                                                            <ItemListHeadBottom :itemFilter="searchItemQuery" />
+                                                            <ItemListHeadBottom :item-filter="searchItemQuery" />
                                                         </div>
                                                         <div
                                                             id="v-pills-garment"
@@ -153,7 +153,7 @@
                                                             role="tabpanel"
                                                             aria-labelledby="v-pills-garment-tab"
                                                         >
-                                                            <ItemListGarment :itemFilter="searchItemQuery" />
+                                                            <ItemListGarment :item-filter="searchItemQuery" />
                                                         </div>
                                                     </div>
                                                 </div>

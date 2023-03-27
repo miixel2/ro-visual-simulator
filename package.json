@@ -23,7 +23,7 @@
     "lint": "eslint --ext \".ts,.js,.vue\" --ignore-path .eslintignore .",
     "lint-fix": "eslint --fix --ext \".ts,.js,.vue\" --ignore-path .eslintignore .",
     "prepare": "husky install",
-    "generate:locales": "node tools/translator.js ./locales en.yml",
+    "generate:locales": "node tools/translator.js ./locales th.yml",
     "prepush": "yarn lint",
     "semantic-release": "semantic-release",
     "pretty": "prettier --write --ignore-unknown ./**/*.ts ./**/*.js ./**/*.vue"

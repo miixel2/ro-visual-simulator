@@ -1,7 +1,8 @@
 # /node_modules/* in the project root is ignored by default
 node_modules/*
 components.d.ts
-dist/
+nuxt.d.ts
+dist
 .nuxt
 .output
 .idea

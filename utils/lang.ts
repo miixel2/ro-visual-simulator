@@ -14,25 +14,10 @@ export const availableLocales: ILocales = {
         iso: 'en',
         flag: '🇺🇸',
     },
-    id: {
-        name: 'Bahasa',
-        iso: 'id',
-        flag: '🇮🇩',
-    },
-    ja: {
-        name: '日本語',
-        iso: 'ja',
-        flag: '🇯🇵',
-    },
-    ko: {
-        name: '한국어',
-        iso: 'ko',
-        flag: '🇰🇷',
-    },
-    zh: {
-        name: '简体中文',
-        iso: 'zh',
-        flag: '🇨🇳',
+    th: {
+        name: 'ไทย',
+        iso: 'th',
+        flag: '🇹🇭',
     },
 }
 
@@ -44,10 +29,10 @@ export function LanguageManager() {
     // methods
     const getSystemLocale = (): string => {
         try {
-            const foundLang = window ? window.navigator.language.substring(0, 2) : 'en'
-            return availableLocales[foundLang] ? foundLang : 'en'
+            const foundLang = window ? window.navigator.language.substring(0, 2) : 'th'
+            return availableLocales[foundLang] ? foundLang : 'th'
         } catch (error) {
-            return 'en'
+            return 'th'
         }
     }
     const getUserLocale = (): string => localeUserSetting.value || getSystemLocale()

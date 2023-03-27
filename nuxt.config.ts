@@ -16,7 +16,7 @@ export default defineNuxtConfig({
     css: ['~/assets/sass/vendor.scss', '~/assets/sass/app.scss'],
 
     // plugins
-    plugins: ['~/plugins/navbar.ts'],
+    plugins: ['~/plugins/navbar.ts', '~/plugins/i18n.ts'],
 
     // build
     build: {
@@ -59,8 +59,8 @@ export default defineNuxtConfig({
     intlify: {
         localeDir: 'locales',
         vueI18n: {
-            locale: 'en',
-            fallbackLocale: 'en',
+            locale: 'th',
+            fallbackLocale: 'th',
             availableLocales: ['th', 'en'],
         },
     },
@@ -97,7 +97,7 @@ export default defineNuxtConfig({
     // Environment variables
     runtimeConfig: {
         public: {
-            name: process.env.NUXT_APP_NAME || 'Ro Visual Simulator',
+            name: process.env.NUXT_APP_NAME || 'Ro Simulator',
             apiUrl: process.env.NUXT_APP_API_URL || 'http://rovis.miixel2.com/api',
             apiKey: process.env.NUXT_APP_API_KEY || 'iaj9kosn8noevx3p3g7jn7wqot4girhi',
             itemUrl: process.env.NUXT_APP_ITEM_URL || 'https://static.divine-pride.net/images/items/item',
