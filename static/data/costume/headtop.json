@@ -1,6 +1,9 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 31631, "name": "Costume Drooping Schmidt", "viewId": 1859},
+    {"id": 31632, "name": "Costume Drooping Oscar", "viewId": 1860},
+    {"id": 31633, "name": "Costume Drooping Heinrich", "viewId": 1861},
     {"id": 420015, "name": "Costume Onihime Camellia", "viewId": 2026},
     {"id": 400343, "name": "Costume Fox Bamboo Hat", "viewId": 2294},
     {"id": 31151, "name": "Costume Cheshire Ear", "viewId": 1565},
