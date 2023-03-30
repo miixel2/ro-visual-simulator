@@ -8,6 +8,9 @@ pages:
   index:
     nav: home
     title: Ragnarok Online[]ROGGT[]Simulator
+  costume:
+    nav: costume
+    title: Costume
   404:
     title: page not found
   blank:
@@ -93,10 +96,10 @@ options: Options
 reset: Reset
 resetCharacter: Character
 aboutProject: About Project
-aboutText: VisualSimulator is a plataform that allow you and your friends simulate
-  a ragnarok character outifit, this project is based on 'Brazil Ragnarok Online'
+aboutText: Ro Simulator is a plataform that allow you and your friends simulate
+  a ragnarok character outifit, this project is based on 'Thailand Ragnarok Online'
   visual system. You can find hundred of item to try until you find the most beautiful
-  outifit. VisualSimulator is weekly updated according to bRO
+  outifit.
 technologies: Technologies
 warning: Warning
 warningText: VisualSimulator is not endorsed by or affiliated with Gravity / Warp

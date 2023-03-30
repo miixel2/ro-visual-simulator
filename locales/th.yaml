@@ -8,8 +8,11 @@ pages:
   index:
     nav: หน้าหลัก
     title: เว็บจำลอง[]แร็คนาร็อค ออนไลน์[]ROGGT
+  costume:
+    nav: แต่งตัว
+    title: แต่งตัวกันหน่อย
   404:
-    title: page not found
+    title: ไม่พบหน้าที่เลือก
   blank:
     nav: blank
     title: blank page
@@ -93,10 +96,9 @@ options: ตัวเลือก
 reset: ล้างค่า
 resetCharacter: ทั้งตัวละคร
 aboutProject: เกี่ยวกับโปรเจค
-aboutText: VisualSimulator เป็นแพลตฟอร์มที่สามารถให้เพื่อนๆ สามารถจำลองของสวมใส่ส่วนคอสตูมได้ตามใจชอบ,
-  โปรเจคนี้ทำขึ้นมาโดยอิงจากระบบของ 'Brazil Ragnarok Online' เป็นหลัก แต่จะมีการอัพเดตจากทาง
-  'Thailand Ragnarok Online' ด้วยเป็นระยะ. คุณสามารถลองชุดมากกว่าร้อยชิ้น. VisualSimulator
-  จะมีการอัพเดตรายสัปดาห์จากทาง bRO และ thRO (ถ้ามีการอัพเดต)
+aboutText: Ro Simulator เป็นแพลตฟอร์มที่สามารถให้เพื่อนๆ สามารถจำลองของสวมใส่ส่วนคอสตูมได้ตามใจชอบ,
+  โปรเจคนี้ทำขึ้นมาโดยอิงจากระบบของ 'Thailand Ragnarok Online'. คุณสามารถลองชุดมากกว่าร้อยชิ้น.
+  จะมีการอัพเดตรายสัปดาห์จากทาง thRO (ถ้ามีการอัพเดต)
 technologies: เทคโนโลยีที่ใช้
 warning: คำเตือน
 warningText: VisualSimulator ไม่ได้มีการรับรองจากทาง Gravity / Warp Portal. Ragnarok

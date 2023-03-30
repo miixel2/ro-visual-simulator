@@ -16,7 +16,12 @@ const menus = computed((): IMenuItem[] => [
     {
         type: 'link',
         text: t('pages.index.nav'),
-        route: { name: 'home' },
+        route: { name: 'index' },
+    },
+    {
+        type: 'link',
+        text: t('pages.costume.nav'),
+        route: { name: 'costume' },
     },
     { type: 'link', text: t('pages.about.nav'), route: { name: 'about' } },
     {
