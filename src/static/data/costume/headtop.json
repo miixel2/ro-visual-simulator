@@ -1,6 +1,13 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 15925, "name": "Costume Splash Hat", "viewId":649},
+    {"id": 31123, "name": "Costume Ghostring Tall Hat", "viewId":1551},
+    {"id": 31565, "name": "Costume Princess Ribbon Crown", "viewId":1786},
+    {"id": 400112, "name": "Costume Shining Santa Hat", "viewId":961},
+    {"id": 400434, "name": "Fallen Angel Lost", "viewId":907},
+    {"id": 400444, "name": "Costume Black Fox Ear Ribbon", "viewId":1726},
+    {"id": 400451, "name": "Costume Angeling Bread Hat", "viewId":2019},
     {"id": 31631, "name": "Costume Drooping Schmidt", "viewId": 1859},
     {"id": 31632, "name": "Costume Drooping Oscar", "viewId": 1860},
     {"id": 31633, "name": "Costume Drooping Heinrich", "viewId": 1861},

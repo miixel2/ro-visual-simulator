@@ -1,6 +1,11 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 15926, "name": "Costume Beer Server", "viewId": 117},
+    {"id": 20563, "name": "Aura of Razer (3rd Anniversary)", "viewId": 0},
+    {"id": 20620, "name": "Costume Songkran Water Gun", "viewId": 174},
+    {"id": 480203,"name":  "Costume Blue Magic Circle", "viewId": 0},
+    {"id": 20621, "name": "Costume Dark Lord Manteau", "viewId": 0},
     {"id": 480223, "name": "Costume Muramasa Blade", "viewId": 147},
     {"id": 480222, "name": "Costume Wagasa", "viewId": 146},
     {"id": 480221, "name": "Costume Nine Tails", "viewId": 145},
