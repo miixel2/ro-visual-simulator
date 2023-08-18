@@ -33,11 +33,40 @@ npm run build
 ### Customize configuration
 See [Configuration Reference](https://cli.vuejs.org/config/).
 
-### Update Data from Divide-Pride command
+### Extract Ragnarok Online GRF files
+Ref: https://github.com/zhad3/zextractor
+Config: `docs/extractor/zextractor.conf`
 ```
-for i in $(< ggt_headup_ids.json); do
+# Run zextractor with config file in same directory
+./zextractor
+```
+
+### Compile item lua with luad decompiler
+File: `docs/luadecompiler/luad.bat`
+
+Must have unluac.jar in same directory
+
+Get file `<Ragnarok dir>\System\itemInfo_new.lub` from RO folder
+```
+luad.bat -i itemInfo_new.lub
+```
+Result file will be `itemInfo_new.lub_dec_<date>.lua`
+
+Compare with previous revision.
+
+### Update Data from Divide-Pride command
+
+Save item id in **[xxxxx]** to file `ggt_costume_ids.json`
+
+Run following command with input file above to get information of costume item from divine-pride API
+
+```
+#Run in WSL Ubuntu terminal
+for i in $(< ggt_costume_ids.json); do
     echo "Fething for $i"
     item=$(curl -s "https://www.divine-pride.net/api/database/Item/${i}?server=thROG&apiKey=2099a2704d2291dfa89392089e874d78")
-    echo "{\"id\": $i, \"name\": \"$(echo $item | jq -r '.name')\", \"viewId\": $(echo $item | jq -r '.classNum')},"  >> ggt_headup_ids_update.json    
+    echo "{\"id\": $i, \"name\": \"$(echo $item | jq -r '.name')\", \"viewId\": $(echo $item | jq -r '.classNum'), \"location\": \"$(echo $item | jq -r '.location')\"},"  >> ggt_costume_ids_update.json    
 done
 ```
+
+Use record in `ggt_costume_ids_update.json` to update in `src/static/data/costume/*.json`
