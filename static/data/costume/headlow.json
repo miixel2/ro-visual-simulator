@@ -1,6 +1,16 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 31057, "name": "Costume Eremes Scarf (Black)", "viewId": 1501, "location": "Lower"},
+    {"id": 31316, "name": "Costume Black Swallowtail Wings", "viewId": 0, "location": "Lower"},
+    {"id": 31916, "name": "Costume Frill Tie", "viewId": 1988, "location": "Lower"},
+    {"id": 31732, "name": "Costume Teddy Bear Balloon", "viewId": 1734, "location": "Lower"},
+    {"id": 420195, "name": "Costume Poooooring Balloon", "viewId": 0, "location": "Lower"},
+    {"id": 420010, "name": "Costume Cons of Darkness", "viewId": 2020, "location": "Lower"},
+    {"id": 31957, "name": "Costume Cons of Poison", "viewId": 2061, "location": "Lower"},
+    {"id": 420165, "name": "Costume Tent" ,"viewId":2279},
+    {"id": 420214, "name": "Costume Fallen Angel Valletta" ,"viewId":1674},
+    {"id": 480274, "name": "Costume Angelic Long Hair (Royal Silver)" ,"viewId":2331},
     {"id": 420161, "name": "Costume Starry Long Wave", "viewId": 2271},
     {"id": 420159, "name": "Costume Magic Card", "viewId": 2264},
     {"id": 31460, "name": "Costume Sky Lantern", "viewId": 1720},
