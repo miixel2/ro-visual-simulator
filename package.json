@@ -6,10 +6,10 @@
     "type": "git",
     "url": "git://github.com/miixel2/ro-visual-simulator"
   },
-  "author": "Thanakit Jumparuang",
+  "author": "Thanakit Jumparuang <jthanakit.dev@gmail.com>",
   "license": "GNU",
   "engines": {
-    "node": "16",
+    "node": ">=16",
     "yarn": ">=1.22.7"
   },
   "scripts": {
@@ -23,10 +23,10 @@
     "lint": "eslint --ext \".ts,.js,.vue\" --ignore-path .eslintignore .",
     "lint-fix": "eslint --fix --ext \".ts,.js,.vue\" --ignore-path .eslintignore .",
     "prepare": "husky install",
+    "precommit": "yarn lint-fix",
     "generate:locales": "node tools/translator.js ./locales th.yml",
     "prepush": "yarn lint",
-    "semantic-release": "semantic-release",
-    "pretty": "prettier --write --ignore-unknown ./**/*.ts ./**/*.js ./**/*.vue"
+    "semantic-release": "semantic-release"
   },
   "dependencies": {
     "bootstrap": "^5.2.3",
@@ -80,7 +80,6 @@
   },
   "lint-staged": {
     "**/*.{js,ts,vue,html}": [
-      "prettier --write --ignore-unknown",
       "eslint --fix"
     ]
   }

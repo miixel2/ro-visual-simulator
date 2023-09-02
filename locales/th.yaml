@@ -1,9 +1,9 @@
 components:
   language_switcher:
-    change_language: change language
+    change_language: เปลี่ยนภาษา
   theme_switcher:
-    theme: theme
-    change_theme: change theme
+    theme: ธีม
+    change_theme: เปลี่ยนธีม
 pages:
   index:
     nav: หน้าหลัก
