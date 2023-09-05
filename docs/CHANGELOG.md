@@ -1,3 +1,10 @@
+# [1.11.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.10.0...v1.11.0) (2023-09-05)
+
+
+### Features
+
+* update job layout and mount ([10f6c20](https://github.com/miixel2/ro-visual-simulator/commit/10f6c2010002a07270ace5eea2a89a8ce2e8e0e3))
+
 # [1.10.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.9.0...v1.10.0) (2023-08-18)
 
 
