@@ -21,10 +21,10 @@ const getFiles = (dir) => {
     fs.readdirSync(dir).forEach((file) => {
         const filePath = path.join(dir, file)
         const stat = fs.statSync(filePath)
-        if (stat.isFile() && file.endsWith('.yml'))
+        if (stat.isFile() && file.endsWith('.yaml'))
             files.push({
                 path: filePath,
-                lang: file.replace('.yml', ''),
+                lang: file.replace('.yaml', ''),
             })
     })
     return files
@@ -76,7 +76,7 @@ const translateFile = async (file, locale) => {
 // vars
 const cwd = process.cwd()
 const localePath = path.join(cwd, getArg(0, './locales'))
-const engLocale = path.join(localePath, getArg(1, 'en.yml'))
+const engLocale = path.join(localePath, getArg(1, 'en.yaml'))
 const listLocaleToTranslate = getFiles(localePath).filter((l) => l.lang !== 'en')
 
 // main funcs

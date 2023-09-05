@@ -1,4 +1,4 @@
-import { IntlifyModuleOptions } from '@intlify/nuxt3'
+import { IntlifyModuleOptions } from '@nuxtjs/i18n'
 import { VueUseNuxtOptions } from '@vueuse/nuxt'
 import { ModuleOptions as NuxtWindiCssModuleOptions } from 'nuxt-windicss'
 import { ModuleOptions as NuxtContentModuleOptions } from '@nuxt/content'

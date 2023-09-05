@@ -1,5 +1,6 @@
 import UnpluginComponentsVite from 'unplugin-vue-components/vite'
 import IconsResolver from 'unplugin-icons/resolver'
+import { defineNuxtConfig } from 'nuxt/config'
 
 // https://v3.nuxtjs.org/docs/directory-structure/nuxt.config
 export default defineNuxtConfig({
@@ -24,7 +25,7 @@ export default defineNuxtConfig({
     },
 
     // modules
-    modules: ['unplugin-icons/nuxt', '@intlify/nuxt3', '@pinia/nuxt', '@nuxt/content', '@vueuse/nuxt', 'nuxt-windicss'],
+    modules: ['unplugin-icons/nuxt', '@nuxtjs/i18n', '@pinia/nuxt', '@nuxt/content', '@vueuse/nuxt', 'nuxt-windicss'],
 
     // experimental features
     experimental: {
@@ -53,16 +54,6 @@ export default defineNuxtConfig({
         // global transition
         pageTransition: { name: 'page', mode: 'out-in' },
         layoutTransition: { name: 'layout', mode: 'out-in' },
-    },
-
-    // localization - i18n config
-    intlify: {
-        localeDir: 'locales',
-        vueI18n: {
-            locale: 'th',
-            fallbackLocale: 'th',
-            availableLocales: ['th', 'en'],
-        },
     },
 
     // vueuse
