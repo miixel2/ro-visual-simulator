@@ -8,7 +8,7 @@
         >
             <img
                 :id="item.id"
-                v-lazy="{ src: `${dp_img_url}/${item.id}.png` }"
+                v-lazy="{ src: `${dp_img_url}/${item.id}.png`, delay: 500 }"
                 class="img-item"
                 :class="{
                     'item-selected': parseInt(item.id) === $store.state.headgear_mid_id,
@@ -53,6 +53,8 @@ export default {
 <style scoped>
 .ul-item-list {
     list-style: none;
+    padding-top: 2px;
+    padding-left: 1rem;
 }
 
 .li-item {
@@ -71,7 +73,7 @@ export default {
 }
 
 .item-selected {
-    border: 2px dashed #0d6efd;
+    outline: 2px dashed #0d6efd;
     border-radius: 5px;
     filter: contrast(105%) brightness(110%);
 }

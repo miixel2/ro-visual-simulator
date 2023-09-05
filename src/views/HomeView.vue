@@ -20,7 +20,11 @@
                                     <div class="card card-job-shadow">
                                         <div class="card p-1">
                                             <div class="card-job-inner p-2">
-                                                <JobList />
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <JobList />
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -28,7 +32,7 @@
                                 <div class="col-md-12">
                                     <div class="card card-job-shadow">
                                         <div class="card p-1">
-                                            <div class="card-job-inner">
+                                            <div class="card-job-inner p-2">
                                                 <div class="row">
                                                     <div class="col-md-12">
                                                         <form class="form">
@@ -63,12 +67,15 @@
                                                             aria-controls="v-pills-top"
                                                             aria-selected="true"
                                                         >
-                                                            <img v-lazy="{ src: item_top_src }" alt="Item Top Tab" />
-                                                            <br />
+                                                            <img
+                                                                v-lazy="{ src: item_top_src, delay: 500 }"
+                                                                alt="Item Top Tab"
+                                                            />
                                                             <label v-if="$store.state.headgear_top_name !== null">
                                                                 {{ $store.state.headgear_top_name }}
                                                             </label>
                                                             <label v-else>{{ $t('top') }}</label>
+                                                            <span>{{ $t('top') }}</span>
                                                         </button>
                                                         <button
                                                             id="v-pills-mid-tab"
@@ -80,12 +87,15 @@
                                                             aria-controls="v-pills-mid"
                                                             aria-selected="false"
                                                         >
-                                                            <img v-lazy="{ src: item_mid_src }" alt="Item Mid Tab" />
-                                                            <br />
+                                                            <img
+                                                                v-lazy="{ src: item_mid_src, delay: 500 }"
+                                                                alt="Item Mid Tab"
+                                                            />
                                                             <label v-if="$store.state.headgear_mid_name !== null">
                                                                 {{ $store.state.headgear_mid_name }}
                                                             </label>
                                                             <label v-else>{{ $t('mid') }}</label>
+                                                            <span>{{ $t('mid') }}</span>
                                                         </button>
                                                         <button
                                                             id="v-pills-bot-tab"
@@ -97,12 +107,15 @@
                                                             aria-controls="v-pills-bot"
                                                             aria-selected="false"
                                                         >
-                                                            <img v-lazy="{ src: item_bot_src }" alt="Item Bot Tab" />
-                                                            <br />
+                                                            <img
+                                                                v-lazy="{ src: item_bot_src, delay: 500 }"
+                                                                alt="Item Bot Tab"
+                                                            />
                                                             <label v-if="$store.state.headgear_bottom_name !== null">
                                                                 {{ $store.state.headgear_bottom_name }}
                                                             </label>
                                                             <label v-else>{{ $t('bot') }}</label>
+                                                            <span>{{ $t('bot') }}</span>
                                                         </button>
                                                         <button
                                                             id="v-pills-garment-tab"
@@ -115,14 +128,14 @@
                                                             aria-selected="false"
                                                         >
                                                             <img
-                                                                v-lazy="{ src: item_garment_src }"
+                                                                v-lazy="{ src: item_garment_src, delay: 500 }"
                                                                 alt="Item Garment Tab"
                                                             />
-                                                            <br />
                                                             <label v-if="$store.state.garment_name !== null">
                                                                 {{ $store.state.garment_name }}
                                                             </label>
                                                             <label v-else>{{ $t('garment') }}</label>
+                                                            <span>{{ $t('garment') }}</span>
                                                         </button>
                                                     </div>
                                                     <div id="v-pills-tabContent" class="tab-content">
@@ -158,6 +171,16 @@
                                                         >
                                                             <ItemListGarment :item_filter="searchItemQuery" />
                                                         </div>
+                                                        <div class="helper">
+                                                            {{ $t('arrowHelperBefore') }}
+                                                            <img
+                                                                v-lazy="{
+                                                                    src: require(`../assets/img/interface/arrows.png`),
+                                                                    delay: 500,
+                                                                }"
+                                                            />
+                                                            {{ $t('arrowHelperAfter') }}
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -189,6 +212,7 @@
                                                             :data-bs-original-title="
                                                                 'Download your ' + selected_job + ' character'
                                                             "
+                                                            alt="Download"
                                                             @click="downloadImage(selected_job)"
                                                         />
                                                         <Character />
@@ -232,6 +256,9 @@
                                     <div class="col-md-6">
                                         <h6>{{ $t('costume') }}</h6>
                                         <OutfitCheckbox />
+                                        <h6>{{ $t('mount') }}</h6>
+                                        <RegularMountCheckbox />
+                                        <CashMountCheckbox />
                                     </div>
                                     <div class="col-md-6">
                                         <h6>{{ $t('reset') }}</h6>
@@ -265,6 +292,8 @@ import TurnCharacter from '@/components/character/TurnCharacter.vue'
 import ActionList from '@/components/character/ActionList.vue'
 import ClearCharacterButton from '@/components/character/ClearCharacterButton.vue'
 import OutfitCheckbox from '@/components/character/OutfitCheckbox.vue'
+import RegularMountCheckbox from '@/components/character/RegularMountCheckbox.vue'
+import CashMountCheckbox from '@/components/character/CashMountCheckbox.vue'
 
 export default {
     components: {
@@ -282,6 +311,8 @@ export default {
         ActionList,
         ClearCharacterButton,
         OutfitCheckbox,
+        RegularMountCheckbox,
+        CashMountCheckbox,
     },
     data() {
         return {
@@ -298,6 +329,7 @@ export default {
         document.title = 'Ragnarok Online Visual Simulator'
         this.loadLocalStorage()
         this.activeTooltip()
+        this.updatePanelUrls()
 
         document.addEventListener('keydown', (event) => {
             const keyName = event.key
@@ -307,36 +339,78 @@ export default {
                     'div.tab-pane-items[id^=v-pills-].show.active'
                 ).clientWidth
                 const numberOfItems = document.querySelectorAll(
-                    'div.tab-pane-items[id^=v-pills-].show.active li.li-item'
+                    "div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item:not([style*='display: none'])"
                 ).length
                 const itemsPerRow = parseInt((tabPaneItemsWidth - 32) / 32)
                 const listOfAllItems = document.querySelector(
-                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list'
+                    "div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item:not([style*='display: none'])"
                 )
                 const selectedItem = document.querySelector(
-                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list img.item-selected'
+                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item img.item-selected'
                 ).parentElement
                 const selectedItemIndex = Array.prototype.indexOf.call(listOfAllItems.children, selectedItem)
                 const itemList = document.querySelectorAll(
-                    'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item'
+                    "div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item:not([style*='display: none'])"
                 )
+                if (
+                    document.querySelectorAll(
+                        "div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item:not([style*='display: none'])"
+                    ).length > 0
+                ) {
+                    if (
+                        document.querySelector(
+                            "div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item[style*='display: none'] img.item-selected"
+                        ) != null
+                    ) {
+                        itemList[0].children[0].click()
+                    } else if (
+                        document.querySelectorAll(
+                            "div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item:not([style*='display: none'])"
+                        ).length > 0
+                    ) {
+                        switch (keyName) {
+                            case 'ArrowUp':
+                                if (selectedItemIndex >= itemsPerRow)
+                                    itemList[selectedItemIndex - itemsPerRow].children[0].click()
+                                break
+                            case 'ArrowDown':
+                                if (selectedItemIndex < numberOfItems - itemsPerRow)
+                                    itemList[selectedItemIndex + itemsPerRow].children[0].click()
+                                break
+                            case 'ArrowLeft':
+                                if (selectedItemIndex >= 1) itemList[selectedItemIndex - 1].children[0].click()
+                                break
+                            case 'ArrowRight':
+                                if (selectedItemIndex < numberOfItems - 1)
+                                    itemList[selectedItemIndex + 1].children[0].click()
+                                break
+                            default:
+                        }
+                    }
 
-                switch (keyName) {
-                    case 'ArrowUp':
-                        if (selectedItemIndex >= itemsPerRow)
-                            itemList[selectedItemIndex - itemsPerRow].children[0].click()
-                        break
-                    case 'ArrowDown':
-                        if (selectedItemIndex < numberOfItems - itemsPerRow)
-                            itemList[selectedItemIndex + itemsPerRow].children[0].click()
-                        break
-                    case 'ArrowLeft':
-                        if (selectedItemIndex >= 1) itemList[selectedItemIndex - 1].children[0].click()
-                        break
-                    case 'ArrowRight':
-                        if (selectedItemIndex < numberOfItems - 1) itemList[selectedItemIndex + 1].children[0].click()
-                        break
-                    default:
+                    setTimeout(function () {
+                        const divTop = document.querySelector('div.tab-pane-items[id^=v-pills-].show.active').scrollTop
+                        const divHeight = document.querySelector(
+                            'div.tab-pane-items[id^=v-pills-].show.active'
+                        ).offsetHeight
+                        const firstVisibleItem = document.querySelector(
+                            "div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item:not([style*='display: none']) img"
+                        ).offsetTop
+                        const newSelectedItem = document.querySelector(
+                            'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item img.item-selected'
+                        ).offsetTop
+                        const itemHeight = document.querySelector(
+                            'div.tab-pane-items[id^=v-pills-].show.active ul.ul-item-list li.li-item img.item-selected'
+                        ).offsetHeight
+
+                        if (newSelectedItem - firstVisibleItem < divTop) {
+                            document.querySelector('div.tab-pane-items[id^=v-pills-].show.active').scrollTop =
+                                newSelectedItem - firstVisibleItem
+                        } else if (newSelectedItem + itemHeight - firstVisibleItem > divTop + divHeight) {
+                            document.querySelector('div.tab-pane-items[id^=v-pills-].show.active').scrollTop =
+                                newSelectedItem - firstVisibleItem + itemHeight - divHeight + 4
+                        }
+                    }, 10)
                 }
             }
         })
@@ -356,6 +430,20 @@ export default {
                 this.SAVE_CHARACTER(JSON.parse(character))
             } else {
                 this.RESET_CHARACTER()
+            }
+        },
+        updatePanelUrls() {
+            if (this.$store.state.headgear_top_id !== 0) {
+                this.item_top_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.headgear_top_id}.png`
+            }
+            if (this.$store.state.headgear_mid_id !== 0) {
+                this.item_mid_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.headgear_mid_id}.png`
+            }
+            if (this.$store.state.headgear_bottom_id !== 0) {
+                this.item_bot_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.headgear_bottom_id}.png`
+            }
+            if (this.$store.state.garment_id !== 0) {
+                this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.garment_id}.png`
             }
         },
         downloadImage(jobName) {
@@ -436,7 +524,7 @@ export default {
 }
 
 .tab-pane-items {
-    max-height: 250px;
+    max-height: 320px;
     overflow-y: scroll;
 }
 
@@ -452,10 +540,6 @@ export default {
     min-height: 90vh;
 }
 
-.btn-tab-item {
-    min-width: 125px;
-}
-
 .character-box #download-icon {
     width: 1.3rem;
     height: 1.3rem;
@@ -464,5 +548,61 @@ export default {
     top: 0;
     right: 0;
     z-index: 1;
+}
+.btn-tab-item {
+    position: relative;
+    width: 130px;
+    min-height: 75px;
+    border: 1px solid #d8d8d8 !important;
+    margin-bottom: 3px;
+    margin-left: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 25px;
+    padding-right: 5px;
+}
+
+.btn-tab-item img {
+    width: 25px;
+}
+
+.btn-tab-item label {
+    font-size: 12px;
+    line-height: 1.1em;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+.btn-tab-item span {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    height: 100%;
+    width: 20px;
+    background: #e8e8e8;
+    color: #5b5b5b;
+    border-radius: 5px 0 0 5px;
+    font-size: 12px;
+    line-height: 20px;
+    text-transform: uppercase;
+    writing-mode: vertical-lr;
+    transform: rotate(-180deg);
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+.btn-tab-item.active span {
+    color: #fff;
+    background: var(--bs-nav-pills-link-active-bg);
+}
+
+.helper {
+    border-top: 1px solid #eee;
+    margin: 10px 30px 10px 1rem;
+    font-size: 12px;
+    padding-top: 5px;
+    color: #7e7e7e;
 }
 </style>

@@ -6,7 +6,12 @@
                 :id="action.id"
                 :key="action.id"
                 class="simicon"
-                :class="action.class"
+                :class="[
+                    action.class,
+                    parseInt($store.state.character.action) - ($store.state.character.action % 8) == action.id
+                        ? 'action-selected'
+                        : '',
+                ]"
                 data-bs-toggle="tooltip"
                 data-bs-placement="top"
                 :alt="action.name"
@@ -42,9 +47,8 @@ export default {
     methods: {
         ...mapMutations(['SAVE_ACTION']),
         clickAction(event) {
-            if (this.active) {
-                this.active.target.classList.remove('action-selected')
-            }
+            if (this.active) this.active.target.classList.remove('action-selected')
+
             this.active = event
             this.active.target.classList.add('action-selected')
             this.SAVE_ACTION(parseInt(event.target.id))

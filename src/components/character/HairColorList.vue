@@ -4,7 +4,7 @@
             <li v-for="(color, index) in colors" :key="index" class="li-hair-color">
                 <img
                     :id="color.id"
-                    v-lazy="{ src: require('../../assets/img/color/color' + color.id + '_off.png') }"
+                    v-lazy="{ src: require('../../assets/img/color/color' + color.id + '_off.png'), delay: 500 }"
                     :alt="color.name"
                     class="img-hair-color"
                     @click="clickHairColor($event)"
