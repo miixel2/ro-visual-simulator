@@ -1,4 +1,5 @@
 import { createStore } from 'vuex'
+import createPersistedState from 'vuex-persistedstate'
 
 export default createStore({
     state: {
@@ -24,6 +25,8 @@ export default createStore({
         headgear_bottom_name: null,
         garment_id: 0,
         garment_name: null,
+        cash_mount_checked: 0,
+        regular_mount_checked: 0,
     },
     getters: {},
     mutations: {
@@ -122,6 +125,20 @@ export default createStore({
                 state.character.outfit = 0
             }
         },
+        SAVE_CASH_MOUNT(state, checked) {
+            if (checked) {
+                state.cash_mount_checked = 1
+            } else {
+                state.cash_mount_checked = 0
+            }
+        },
+        SAVE_REGULAR_MOUNT(state, checked) {
+            if (checked) {
+                state.regular_mount_checked = 1
+            } else {
+                state.regular_mount_checked = 0
+            }
+        },
         RESET_CHARACTER(state, payload) {
             state.character.gender = 1
             state.character.job = ['0']
@@ -141,4 +158,5 @@ export default createStore({
     },
     actions: {},
     modules: {},
+    plugins: [createPersistedState()],
 })

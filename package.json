@@ -11,7 +11,7 @@
   },
   "scripts": {
     "prepare": "husky install",
-    "precommit": "yarn lint-fix && yarn pretty",
+    "precommit": "yarn lint-fix",
     "prepush": "yarn lint",
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
@@ -38,7 +38,8 @@
     "vue-i18n": "^9.1.0",
     "vue-router": "^4.0.3",
     "vue3-lazyload": "^0.3.6",
-    "vuex": "^4.0.0"
+    "vuex": "^4.0.0",
+    "vuex-persistedstate": "^4.1.0"
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.15.0",

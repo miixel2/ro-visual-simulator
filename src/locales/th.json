@@ -10,6 +10,8 @@
     "top": "ส่วนหัว",
     "mid": "ส่วนกลาง",
     "bot": "ส่วนล่าง",
+    "arrowHelperBefore": "ใช้ลูกศร",
+    "arrowHelperAfter": "ในการเปลี่ยนตำแหน่ง",
     "garment": "ส่วนปีก",
     "actions": "ท่าทาง",
     "costume": "ชุดสวมใส่",
@@ -23,5 +25,8 @@
     "warning": "คำเตือน",
     "warningText": "VisualSimulator ไม่ได้มีการรับรองจากทาง Gravity / Warp Portal. Ragnarok Online® is ©2002-2022 Gravity Co., Ltd. & Lee Myoungjin. โดยใช้กราฟิกจากตัวเกม (เช่น item/sprite graphics) © 2002-2022 Gravity Corp. & Lee Myoungjin.",
     "team": "ทีมร่วมพัฒนา",
-    "socialMedia": "Social Media"
+    "socialMedia": "Social Media",
+    "mount": "พาหนะ",
+    "regularMount": "พาหนะประจำอาชีพ",
+    "cashMount": "พาหนะเสียเงิน"
 }
