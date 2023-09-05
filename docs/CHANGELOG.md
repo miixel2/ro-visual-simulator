@@ -1,3 +1,10 @@
+## [1.11.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.11.0...v1.11.1) (2023-09-05)
+
+
+### Bug Fixes
+
+* **mount:** check mount id value ([73aa87d](https://github.com/miixel2/ro-visual-simulator/commit/73aa87ddf536bf1c93da7cfb844fe9e7dfe171ce))
+
 # [1.11.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.10.0...v1.11.0) (2023-09-05)
 
 
