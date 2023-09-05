@@ -765,7 +765,7 @@ export default {
         '$store.state.cash_mount_checked': {
             deep: true,
             handler(newValue, oldValue) {
-                const currentJob = this.$store.state.character.job[0]
+                const currentJob = parseInt(this.$store.state.character.job[0])
                 if (newValue === 1) {
                     if (currentJob in this.cash_mount_list) {
                         this.SAVE_JOB(this.cash_mount_list[currentJob])
@@ -782,7 +782,7 @@ export default {
         '$store.state.regular_mount_checked': {
             deep: true,
             handler(newValue, oldValue) {
-                const currentJob = this.$store.state.character.job[0]
+                const currentJob = parseInt(this.$store.state.character.job[0])
                 if (newValue === 1) {
                     if (currentJob in this.regular_mount_list) {
                         this.SAVE_JOB(this.regular_mount_list[currentJob])
