@@ -4,7 +4,7 @@
             <li v-for="(head, index) in heads.human_male" :key="index">
                 <img
                     :id="head"
-                    :src="getImgAssets('img_hairstyle' + head + '.png')"
+                    v-lazy="{ src: getImgAssets('img_hairstyle' + head + '.png'), delay: 500 }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === character.head }"
                     @click="clickHead($event)"
@@ -15,7 +15,7 @@
             <li v-for="(head, index) in heads.human_female" :key="index">
                 <img
                     :id="head"
-                    :src="getImgAssets('img_hairstyle_girl' + head + '.png')"
+                    v-lazy="{ src: getImgAssets('img_hairstyle_girl' + head + '.png'), delay: 500 }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === character.head }"
                     @click="clickHead($event)"
@@ -26,7 +26,7 @@
             <li v-for="(head, index) in heads.doram_male" :key="index">
                 <img
                     :id="head"
-                    :src="getImgAssets('img_hairstyle_doramboy' + head + '.png')"
+                    v-lazy="{ src: getImgAssets('img_hairstyle_doramboy' + head + '.png'), delay: 500 }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === character.head }"
                     @click="clickHead($event)"

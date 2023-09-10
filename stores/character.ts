@@ -20,6 +20,8 @@ interface Character {
     headgearBottomName: string | null
     garmentId: number
     garmentName: string | null
+    cashMountChecked: number
+    regularMountChecked: number
 }
 
 interface State {
@@ -49,6 +51,8 @@ export const useCharacterStore = defineStore('character', {
             headgearBottomName: null,
             garmentId: 0,
             garmentName: null,
+            cashMountChecked: 0,
+            regularMountChecked: 0,
         },
     }),
 
@@ -151,6 +155,20 @@ export const useCharacterStore = defineStore('character', {
                 this.character.outfit = 1
             } else {
                 this.character.outfit = 0
+            }
+        },
+        SAVE_CASH_MOUNT(checked: boolean) {
+            if (checked) {
+                this.character.cashMountChecked = 1
+            } else {
+                this.character.cashMountChecked = 0
+            }
+        },
+        SAVE_REGULAR_MOUNT(checked: boolean) {
+            if (checked) {
+                this.character.regularMountChecked = 1
+            } else {
+                this.character.regularMountChecked = 0
             }
         },
         RESET_CHARACTER() {

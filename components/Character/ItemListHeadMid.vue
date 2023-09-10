@@ -8,7 +8,7 @@
         >
             <img
                 :id="item.id.toString()"
-                :src="`${dpImgUrl}/${item.id}.png`"
+                v-lazy="{ src: `${dpImgUrl}/${item.id}.png`, delay: 500 }"
                 class="img-item"
                 :class="{
                     'item-selected': item.id === character.headgearMidId,
@@ -47,6 +47,8 @@ const clickItem = (event: any) => {
 <style scoped>
 .ul-item-list {
     list-style: none;
+    padding-top: 2px;
+    padding-left: 1rem;
 }
 
 .li-item {
@@ -65,7 +67,7 @@ const clickItem = (event: any) => {
 }
 
 .item-selected {
-    border: 2px dashed #0d6efd;
+    outline: 2px dashed #0d6efd;
     border-radius: 5px;
     filter: contrast(105%) brightness(110%);
 }

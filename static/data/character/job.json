@@ -1,268 +1,877 @@
 {
-    "jobs": [
-        {
-            "id": 0,
-            "name": "Novice"
-        },
-        {
-            "id": 1,
-            "name": "Swordman"
-        },
-        {
-            "id": 2,
-            "name": "Magician"
-        },
-        {
-            "id": 3,
-            "name": "Archer"
-        },
-        {
-            "id": 4,
-            "name": "Acolyte"
-        },
-        {
-            "id": 5,
-            "name": "Merchant"
-        },
-        {
-            "id": 6,
-            "name": "Thief"
-        },
-        {
-            "id": 7,
-            "name": "Knight"
-        },
-        {
-            "id": 8,
-            "name": "Priest"
-        },
-        {
-            "id": 9,
-            "name": "Wizard"
-        },
-        {
-            "id": 10,
-            "name": "Blacksmith"
-        },
-        {
-            "id": 11,
-            "name": "Hunter"
-        },
-        {
-            "id": 12,
-            "name": "Assassin"
-        },
-        {
-            "id": 14,
-            "name": "Crusader"
-        },
-        {
-            "id": 15,
-            "name": "Monk"
-        },
-        {
-            "id": 16,
-            "name": "Sage"
-        },
-        {
-            "id": 17,
-            "name": "Rogue"
-        },
-        {
-            "id": 18,
-            "name": "Alchemist"
-        },
-        {
-            "id": 19,
-            "name": "Bard"
-        },
-        {
-            "id": 20,
-            "name": "Dancer"
-        },
-        {
-            "id": 22,
-            "name": "Wedding"
-        },
-        {
-            "id": 23,
-            "name": "Super Novice"
-        },
-        {
-            "id": 24,
-            "name": "Gunslinger"
-        },
-        {
-            "id": 25,
-            "name": "Ninja"
-        },
-        {
-            "id": 26,
-            "name": "Christmas"
-        },
-        {
-            "id": 27,
-            "name": "Summer"
-        },
-        {
-            "id": 28,
-            "name": "Hanbok"
-        },
-        {
-            "id": 29,
-            "name": "Oktoberfest"
-        },
-        {
-            "id": 30,
-            "name": "Summer"
-        },
-        {
-            "id": 4008,
-            "name": "Lord Knight"
-        },
-        {
-            "id": 4009,
-            "name": "High Priest"
-        },
-        {
-            "id": 4010,
-            "name": "High Wizard"
-        },
-        {
-            "id": 4011,
-            "name": "Whitesmith"
-        },
-        {
-            "id": 4012,
-            "name": "Sniper"
-        },
-        {
-            "id": 4013,
-            "name": "Assassin Cross"
-        },
-        {
-            "id": 4015,
-            "name": "Paladin"
-        },
-        {
-            "id": 4016,
-            "name": "Champion"
-        },
-        {
-            "id": 4017,
-            "name": "Professor"
-        },
-        {
-            "id": 4018,
-            "name": "Stalker"
-        },
-        {
-            "id": 4019,
-            "name": "Creator"
-        },
-        {
-            "id": 4020,
-            "name": "Clown"
-        },
-        {
-            "id": 4021,
-            "name": "Gypsy"
-        },
-        {
-            "id": 4046,
-            "name": "Taekwon"
-        },
-        {
-            "id": 4047,
-            "name": "Star Gladiator"
-        },
-        {
-            "id": 4048,
-            "name": "Star Gladiator (Union)"
-        },
-        {
-            "id": 4049,
-            "name": "Soul Linker"
-        },
-        {
-            "id": 4060,
-            "name": "Rune Knight"
-        },
-        {
-            "id": 4061,
-            "name": "Warlock"
-        },
-        {
-            "id": 4062,
-            "name": "Ranger"
-        },
-        {
-            "id": 4063,
-            "name": "Arch Bishop"
-        },
-        {
-            "id": 4064,
-            "name": "Mechanic"
-        },
-        {
-            "id": 4065,
-            "name": "Guillotine Cross"
-        },
-        {
-            "id": 4066,
-            "name": "Royal Guard"
-        },
-        {
-            "id": 4067,
-            "name": "Sorcerer"
-        },
-        {
-            "id": 4068,
-            "name": "Minstrel"
-        },
-        {
-            "id": 4069,
-            "name": "Wanderer"
-        },
-        {
-            "id": 4070,
-            "name": "Sura"
-        },
-        {
-            "id": 4071,
-            "name": "Genetic"
-        },
-        {
-            "id": 4072,
-            "name": "Shadow Chaser"
-        },
-        {
-            "id": 4190,
-            "name": "Ex. Super Novice"
-        },
-        {
-            "id": 4211,
-            "name": "Kagerou"
-        },
-        {
-            "id": 4212,
-            "name": "Oboro"
-        },
-        {
-            "id": 4215,
-            "name": "Rebellion"
-        },
-        {
-            "id": 4218,
-            "name": "Summoner"
-        },
-        {
-            "id": 4239,
-            "name": "Star Emperor"
-        },
-        {
-            "id": 4240,
-            "name": "Soul Reaper"
-        }
-    ]
+  "noviceJob": [
+    {
+      "id": "0",
+      "name": "Novice"
+    }
+  ],
+  "firstJob": [
+    {
+      "id": "1",
+      "name": "Swordman"
+    },
+    {
+      "id": "2",
+      "name": "Magician"
+    },
+    {
+      "id": "3",
+      "name": "Archer",
+      "colspan": 3
+    },
+    {
+      "id": "4",
+      "name": "Acolyte"
+    },
+    {
+      "id": "5",
+      "name": "Merchant"
+    },
+    {
+      "id": "6",
+      "name": "Thief"
+    }
+  ],
+  "secondJob": [
+    {
+      "id": "7",
+      "name": "Knight"
+    },
+    {
+      "id": "14",
+      "name": "Crusader"
+    },
+    {
+      "id": "9",
+      "name": "Wizard"
+    },
+    {
+      "id": "16",
+      "name": "Sage"
+    },
+    {
+      "id": "11",
+      "name": "Hunter"
+    },
+    {
+      "id": "19",
+      "name": "Bard"
+    },
+    {
+      "id": "20",
+      "name": "Dancer"
+    },
+    {
+      "id": "8",
+      "name": "Priest"
+    },
+    {
+      "id": "15",
+      "name": "Monk"
+    },
+    {
+      "id": "10",
+      "name": "Blacksmith"
+    },
+    {
+      "id": "18",
+      "name": "Alchemist"
+    },
+    {
+      "id": "12",
+      "name": "Assassin"
+    },
+    {
+      "id": "17",
+      "name": "Rogue"
+    }
+  ],
+  "transcendenceJob": [
+    {
+      "id": "4008",
+      "name": "Lord Knight"
+    },
+    {
+      "id": "4015",
+      "name": "Paladin"
+    },
+    {
+      "id": "4010",
+      "name": "High Wizard"
+    },
+    {
+      "id": "4017",
+      "name": "Professor"
+    },
+    {
+      "id": "4012",
+      "name": "Sniper"
+    },
+    {
+      "id": "4020",
+      "name": "Clown"
+    },
+    {
+      "id": "4021",
+      "name": "Gypsy"
+    },
+    {
+      "id": "4009",
+      "name": "High Priest"
+    },
+    {
+      "id": "4016",
+      "name": "Champion"
+    },
+    {
+      "id": "4011",
+      "name": "Whitesmith"
+    },
+    {
+      "id": "4019",
+      "name": "Creator"
+    },
+    {
+      "id": "4013",
+      "name": "Assassin Cross"
+    },
+    {
+      "id": "4018",
+      "name": "Stalker"
+    }
+  ],
+  "thirdJob": [
+    {
+      "id": "4060",
+      "name": "Rune Knight"
+    },
+    {
+      "id": "4066",
+      "name": "Royal Guard"
+    },
+    {
+      "id": "4061",
+      "name": "Warlock"
+    },
+    {
+      "id": "4067",
+      "name": "Sorcerer"
+    },
+    {
+      "id": "4062",
+      "name": "Ranger"
+    },
+    {
+      "id": "4068",
+      "name": "Minstrel"
+    },
+    {
+      "id": "4069",
+      "name": "Wanderer"
+    },
+    {
+      "id": "4063",
+      "name": "Arch Bishop"
+    },
+    {
+      "id": "4070",
+      "name": "Sura"
+    },
+    {
+      "id": "4064",
+      "name": "Mechanic"
+    },
+    {
+      "id": "4071",
+      "name": "Genetic"
+    },
+    {
+      "id": "4065",
+      "name": "Guillotine Cross"
+    },
+    {
+      "id": "4072",
+      "name": "Shadow Chaser"
+    }
+  ],
+  "fourthJob": [
+    {
+      "id": "4252",
+      "name": "Dragon Knight"
+    },
+    {
+      "id": "4258",
+      "name": "Imperial Guard"
+    },
+    {
+      "id": "4255",
+      "name": "Arch Mage"
+    },
+    {
+      "id": "4261",
+      "name": "Elemental Master"
+    },
+    {
+      "id": "4257",
+      "name": "Windhawk"
+    },
+    {
+      "id": "4263",
+      "name": "Troubadour"
+    },
+    {
+      "id": "4264",
+      "name": "Trouvere"
+    },
+    {
+      "id": "4256",
+      "name": "Cardinal"
+    },
+    {
+      "id": "4262",
+      "name": "Inquisitor"
+    },
+    {
+      "id": "4253",
+      "name": "Meister"
+    },
+    {
+      "id": "4259",
+      "name": "Biolo"
+    },
+    {
+      "id": "4254",
+      "name": "Shadow Cross"
+    },
+    {
+      "id": "4260",
+      "name": "Abyss Chaser"
+    }
+  ],
+  "expandedFirstJob": [
+    {
+      "id": "4046",
+      "name": "Taekwon",
+      "colspan": 2
+    },
+    {
+      "id": "25",
+      "name": "Ninja",
+      "colspan": 2
+    },
+    {
+      "id": "24",
+      "name": "Gunslinger"
+    },
+    {
+      "id": "23",
+      "name": "Super Novice"
+    },
+    {
+      "id": "4218",
+      "name": "Summoner"
+    }
+  ],
+  "expandedSecondJob": [
+    {
+      "id": "4047",
+      "name": "Star Gladiator"
+    },
+    {
+      "id": "4049",
+      "name": "Soul Linker"
+    }
+  ],
+  "expandedThirdJob": [
+    {
+      "id": "4239",
+      "name": "Star Emperor"
+    },
+    {
+      "id": "4240",
+      "name": "Soul Reaper"
+    },
+    {
+      "id": "4211",
+      "name": "Kagerou"
+    },
+    {
+      "id": "4212",
+      "name": "Oboro"
+    },
+    {
+      "id": "4215",
+      "name": "Rebellion"
+    },
+    {
+      "id": "4190",
+      "name": "Ex. Super Novice"
+    }
+  ],
+  "expandedFourthJob": [
+    {
+      "id": "4302",
+      "name": "JT_SKY_EMPEROR"
+    },
+    {
+      "id": "4303",
+      "name": "JT_SOUL_ASCETIC"
+    },
+    {
+      "id": "4304",
+      "name": "JT_SHINKIRO"
+    },
+    {
+      "id": "4305",
+      "name": "JT_SHIRANUI"
+    },
+    {
+      "id": "4306",
+      "name": "JT_NIGHT_WATCH"
+    },
+    {
+      "id": "4307",
+      "name": "JT_HYPER_NOVICE"
+    },
+    {
+      "id": "4308",
+      "name": "JT_SPIRIT_HANDLER"
+    },
+    {
+      "id": "22",
+      "name": "Wedding"
+    },
+    {
+      "id": "26",
+      "name": "Christmas"
+    },
+    {
+      "id": "27",
+      "name": "Summer"
+    },
+    {
+      "id": "30",
+      "name": "Summer"
+    },
+    {
+      "id": "28",
+      "name": "Hanbok"
+    },
+    {
+      "id": "29",
+      "name": "Oktoberfest"
+    }
+  ],
+  "regularMountList": [
+    {
+      "jobId": "7",
+      "mountId": "13"
+    },
+    {
+      "jobId": "14",
+      "mountId": "21"
+    },
+    {
+      "jobId": "4008",
+      "mountId": "4014"
+    },
+    {
+      "jobId": "4015",
+      "mountId": "4022"
+    },
+    {
+      "jobId": "4060",
+      "mountId": "4081"
+    },
+    {
+      "jobId": "4073",
+      "mountId": "4083"
+    },
+    {
+      "jobId": "4062",
+      "mountId": "4085"
+    },
+    {
+      "jobId": "4064",
+      "mountId": "4087"
+    },
+    {
+      "jobId": "4066",
+      "mountId": "4082"
+    },
+    {
+      "jobId": "4257",
+      "mountId": "4278"
+    },
+    {
+      "jobId": "4253",
+      "mountId": "4279"
+    },
+    {
+      "jobId": "4252",
+      "mountId": "4280"
+    },
+    {
+      "jobId": "4258",
+      "mountId": "4281}"
+    }
+  ],
+  "cashMountList": [
+    {
+      "jobId": "0",
+      "mountId": "4124"
+    },
+    {
+      "jobId": "1",
+      "mountId": "4116"
+    },
+    {
+      "jobId": "2",
+      "mountId": "4130"
+    },
+    {
+      "jobId": "3",
+      "mountId": "4122"
+    },
+    {
+      "jobId": "4",
+      "mountId": "4126"
+    },
+    {
+      "jobId": "5",
+      "mountId": "4119"
+    },
+    {
+      "jobId": "6",
+      "mountId": "4141"
+    },
+    {
+      "jobId": "7",
+      "mountId": "4199"
+    },
+    {
+      "jobId": "8",
+      "mountId": "4156"
+    },
+    {
+      "jobId": "9",
+      "mountId": "4134"
+    },
+    {
+      "jobId": "10",
+      "mountId": "4138"
+    },
+    {
+      "jobId": "11",
+      "mountId": "4154"
+    },
+    {
+      "jobId": "12",
+      "mountId": "4145"
+    },
+    {
+      "jobId": "14",
+      "mountId": "4203"
+    },
+    {
+      "jobId": "15",
+      "mountId": "4125"
+    },
+    {
+      "jobId": "16",
+      "mountId": "4131"
+    },
+    {
+      "jobId": "17",
+      "mountId": "4142"
+    },
+    {
+      "jobId": "18",
+      "mountId": "4137"
+    },
+    {
+      "jobId": "19",
+      "mountId": "4149"
+    },
+    {
+      "jobId": "20",
+      "mountId": "4147"
+    },
+    {
+      "jobId": "23",
+      "mountId": "4128"
+    },
+    {
+      "jobId": "24",
+      "mountId": "4115"
+    },
+    {
+      "jobId": "25",
+      "mountId": "4114"
+    },
+    {
+      "jobId": "4001",
+      "mountId": "4183"
+    },
+    {
+      "jobId": "4002",
+      "mountId": "4184"
+    },
+    {
+      "jobId": "4003",
+      "mountId": "4185"
+    },
+    {
+      "jobId": "4004",
+      "mountId": "4186"
+    },
+    {
+      "jobId": "4005",
+      "mountId": "4187"
+    },
+    {
+      "jobId": "4006",
+      "mountId": "4188"
+    },
+    {
+      "jobId": "4007",
+      "mountId": "4189"
+    },
+    {
+      "jobId": "4008",
+      "mountId": "4200"
+    },
+    {
+      "jobId": "4009",
+      "mountId": "4157"
+    },
+    {
+      "jobId": "4010",
+      "mountId": "4136"
+    },
+    {
+      "jobId": "4011",
+      "mountId": "4118"
+    },
+    {
+      "jobId": "4012",
+      "mountId": "4150"
+    },
+    {
+      "jobId": "4013",
+      "mountId": "4146"
+    },
+    {
+      "jobId": "4015",
+      "mountId": "4204"
+    },
+    {
+      "jobId": "4016",
+      "mountId": "4139"
+    },
+    {
+      "jobId": "4017",
+      "mountId": "4135"
+    },
+    {
+      "jobId": "4018",
+      "mountId": "4144"
+    },
+    {
+      "jobId": "4019",
+      "mountId": "4121"
+    },
+    {
+      "jobId": "4020",
+      "mountId": "4153"
+    },
+    {
+      "jobId": "4021",
+      "mountId": "4152"
+    },
+    {
+      "jobId": "4023",
+      "mountId": "4158"
+    },
+    {
+      "jobId": "4024",
+      "mountId": "4159"
+    },
+    {
+      "jobId": "4025",
+      "mountId": "4160"
+    },
+    {
+      "jobId": "4026",
+      "mountId": "4161"
+    },
+    {
+      "jobId": "4027",
+      "mountId": "4162"
+    },
+    {
+      "jobId": "4028",
+      "mountId": "4163"
+    },
+    {
+      "jobId": "4029",
+      "mountId": "4181"
+    },
+    {
+      "jobId": "4030",
+      "mountId": "4207"
+    },
+    {
+      "jobId": "4031",
+      "mountId": "4194"
+    },
+    {
+      "jobId": "4032",
+      "mountId": "4195"
+    },
+    {
+      "jobId": "4033",
+      "mountId": "4196"
+    },
+    {
+      "jobId": "4034",
+      "mountId": "4164"
+    },
+    {
+      "jobId": "4035",
+      "mountId": "4165"
+    },
+    {
+      "jobId": "4037",
+      "mountId": "4210"
+    },
+    {
+      "jobId": "4038",
+      "mountId": "4166"
+    },
+    {
+      "jobId": "4039",
+      "mountId": "4167"
+    },
+    {
+      "jobId": "4040",
+      "mountId": "4168"
+    },
+    {
+      "jobId": "4041",
+      "mountId": "4169"
+    },
+    {
+      "jobId": "4042",
+      "mountId": "4170"
+    },
+    {
+      "jobId": "4043",
+      "mountId": "4171"
+    },
+    {
+      "jobId": "4045",
+      "mountId": "4172"
+    },
+    {
+      "jobId": "4046",
+      "mountId": "4155"
+    },
+    {
+      "jobId": "4047",
+      "mountId": "4123"
+    },
+    {
+      "jobId": "4049",
+      "mountId": "4117"
+    },
+    {
+      "jobId": "4054",
+      "mountId": "4202"
+    },
+    {
+      "jobId": "4055",
+      "mountId": "4133"
+    },
+    {
+      "jobId": "4056",
+      "mountId": "4198"
+    },
+    {
+      "jobId": "4057",
+      "mountId": "4129"
+    },
+    {
+      "jobId": "4058",
+      "mountId": "4197"
+    },
+    {
+      "jobId": "4059",
+      "mountId": "4140"
+    },
+    {
+      "jobId": "4060",
+      "mountId": "4202"
+    },
+    {
+      "jobId": "4061",
+      "mountId": "4133"
+    },
+    {
+      "jobId": "4062",
+      "mountId": "4198"
+    },
+    {
+      "jobId": "4063",
+      "mountId": "4129"
+    },
+    {
+      "jobId": "4064",
+      "mountId": "4197"
+    },
+    {
+      "jobId": "4065",
+      "mountId": "4140"
+    },
+    {
+      "jobId": "4066",
+      "mountId": "4201"
+    },
+    {
+      "jobId": "4067",
+      "mountId": "4132"
+    },
+    {
+      "jobId": "4068",
+      "mountId": "4148"
+    },
+    {
+      "jobId": "4069",
+      "mountId": "4151"
+    },
+    {
+      "jobId": "4070",
+      "mountId": "4127"
+    },
+    {
+      "jobId": "4071",
+      "mountId": "4120"
+    },
+    {
+      "jobId": "4072",
+      "mountId": "4143"
+    },
+    {
+      "jobId": "4073",
+      "mountId": "4201"
+    },
+    {
+      "jobId": "4074",
+      "mountId": "4132"
+    },
+    {
+      "jobId": "4075",
+      "mountId": "4148"
+    },
+    {
+      "jobId": "4076",
+      "mountId": "4151"
+    },
+    {
+      "jobId": "4077",
+      "mountId": "4127"
+    },
+    {
+      "jobId": "4078",
+      "mountId": "4120"
+    },
+    {
+      "jobId": "4079",
+      "mountId": "4143"
+    },
+    {
+      "jobId": "4096",
+      "mountId": "4209"
+    },
+    {
+      "jobId": "4097",
+      "mountId": "4173"
+    },
+    {
+      "jobId": "4098",
+      "mountId": "4206"
+    },
+    {
+      "jobId": "4099",
+      "mountId": "4174"
+    },
+    {
+      "jobId": "4100",
+      "mountId": "4205"
+    },
+    {
+      "jobId": "4101",
+      "mountId": "4175"
+    },
+    {
+      "jobId": "4102",
+      "mountId": "4208"
+    },
+    {
+      "jobId": "4103",
+      "mountId": "4176"
+    },
+    {
+      "jobId": "4104",
+      "mountId": "4177"
+    },
+    {
+      "jobId": "4105",
+      "mountId": "4178"
+    },
+    {
+      "jobId": "4106",
+      "mountId": "4179"
+    },
+    {
+      "jobId": "4107",
+      "mountId": "4180"
+    },
+    {
+      "jobId": "4108",
+      "mountId": "4182"
+    },
+    {
+      "jobId": "4190",
+      "mountId": "4192"
+    },
+    {
+      "jobId": "4191",
+      "mountId": "4193"
+    },
+    {
+      "jobId": "4211",
+      "mountId": "4213"
+    },
+    {
+      "jobId": "4212",
+      "mountId": "4214"
+    },
+    {
+      "jobId": "4215",
+      "mountId": "4216"
+    },
+    {
+      "jobId": "4218",
+      "mountId": "4219"
+    },
+    {
+      "jobId": "4239",
+      "mountId": "4245"
+    },
+    {
+      "jobId": "4240",
+      "mountId": "4246"
+    }
+  ]
 }

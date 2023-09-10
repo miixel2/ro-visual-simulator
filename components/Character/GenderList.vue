@@ -1,14 +1,14 @@
 <template>
     <div class="container-gender">
         <img
-            :src="maleBtnImgSrc"
+            v-lazy="{ src: maleBtnImgSrc, delay: 500 }"
             alt="Male"
             @click="clickSexBtn(1)"
             @mouseover="overSexBtn(1)"
             @mouseleave="outSexBtn(1)"
         />
         <img
-            :src="femaleBtnImgSrc"
+            v-lazy="{ src: femaleBtnImgSrc, delay: 500 }"
             alt="Female"
             @click="clickSexBtn(0)"
             @mouseover="overSexBtn(0)"

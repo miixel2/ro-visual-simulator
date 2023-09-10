@@ -6,7 +6,12 @@
                 :id="action.id.toString()"
                 :key="action.id"
                 class="simicon"
-                :class="action.class"
+                :class="[
+                    action.class,
+                    parseInt($store.state.character.action) - ($store.state.character.action % 8) == action.id
+                        ? 'action-selected'
+                        : '',
+                ]"
                 data-bs-toggle="tooltip"
                 data-bs-placement="top"
                 :alt="action.name"

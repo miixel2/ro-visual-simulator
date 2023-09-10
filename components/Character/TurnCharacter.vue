@@ -1,12 +1,27 @@
 <template>
     <div>
         <div>
-            <img :src="turnLeftSrc" class="mx-1 min_turn" alt="turnLeftSrc" @click="turnHeadLeft($event)" />
-            <img :src="turnRightSrc" class="mx-1 min_turn" alt="turnRightSrc" @click="turnHeadRight($event)" />
+            <img
+                v-lazy="{ src: turnLeftSrc, delay: 500 }"
+                class="mx-1 min_turn"
+                alt="turnLeftSrc"
+                @click="turnHeadLeft($event)"
+            />
+            <img
+                v-lazy="{ src: turnRightSrc, delay: 500 }"
+                class="mx-1 min_turn"
+                alt="turnRightSrc"
+                @click="turnHeadRight($event)"
+            />
         </div>
         <div>
-            <img :src="turnLeftSrc" class="mx-1" alt="turnLeftSrc" @click="turnLeft($event)" />
-            <img :src="turnRightSrc" class="mx-1" alt="turnRightSrc" @click="turnRight($event)" />
+            <img v-lazy="{ src: turnLeftSrc, delay: 500 }" class="mx-1" alt="turnLeftSrc" @click="turnLeft($event)" />
+            <img
+                v-lazy="{ src: turnRightSrc, delay: 500 }"
+                class="mx-1"
+                alt="turnRightSrc"
+                @click="turnRight($event)"
+            />
         </div>
     </div>
 </template>

@@ -3,6 +3,8 @@
 </template>
 
 <script lang="ts" setup>
+import { onMounted } from 'vue'
+import { useFetch, useRuntimeConfig } from 'nuxt/app'
 import { useCharacterStore } from '~/stores/character'
 const config = useRuntimeConfig()
 const baseApiUrl = config.public.apiUrl
