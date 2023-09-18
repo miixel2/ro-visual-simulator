@@ -1,3 +1,10 @@
+## [1.11.2](https://github.com/miixel2/ro-visual-simulator/compare/v1.11.1...v1.11.2) (2023-09-18)
+
+
+### Bug Fixes
+
+* add charactor imageid ([0e769a6](https://github.com/miixel2/ro-visual-simulator/commit/0e769a6d6e2ea95104c55a5739a206479d5034d7))
+
 ## [1.11.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.11.0...v1.11.1) (2023-09-05)
 
 
