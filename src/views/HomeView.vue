@@ -278,6 +278,8 @@
 import { Tooltip } from 'bootstrap'
 import { mapMutations } from 'vuex'
 import dayjs from 'dayjs'
+import GIF from 'gif.js'
+import parseAPNG from 'apng-js'
 import GenderList from '@/components/character/GenderList.vue'
 import HairColorList from '@/components/character/HairColorList.vue'
 import HeadList from '@/components/character/HeadList.vue'
@@ -425,7 +427,6 @@ export default {
         },
         loadLocalStorage() {
             const character = localStorage.getItem('character')
-
             if (character != null) {
                 this.SAVE_CHARACTER(JSON.parse(character))
             } else {
@@ -450,9 +451,29 @@ export default {
             const charImage = document.getElementById('charImage')
             const imageLink = document.createElement('a')
             const date = dayjs().format('YYYY-MM-DD-HHmmss')
-            imageLink.download = `Your-${jobName}-style-${date}.png`
-            imageLink.href = charImage.src
-            imageLink.click()
+            const gif = new GIF({
+                workers: 2,
+                quality: 10,
+            })
+
+            // Decode the APNG
+            fetch(charImage.src)
+                .then((response) => response.arrayBuffer())
+                .then((buffer) => {
+                    const apng = parseAPNG(buffer)
+                    // Add each frame from the APNG to the GIF
+                    apng.createImages().then(() => {
+                        apng?.frames.forEach((frame) => {
+                            gif.addFrame(frame.imageElement, { delay: frame.delay })
+                        })
+                        gif.on('finished', (blob) => {
+                            imageLink.download = `Your-${jobName}-style-${date}.gif`
+                            imageLink.href = URL.createObjectURL(blob)
+                            imageLink.click()
+                        })
+                        gif.render()
+                    })
+                })
         },
     },
     watch: {
