@@ -3,8 +3,8 @@
 echo "Starting Zrenderer Server for ROGGT (thROG)"
 
 ## Local
-cd D:\Work\Workspace\MiiXel2\GinReab\ggtdata
-docker run -d --name zrenderer -v ./accesstokens.conf:/zren/accesstokens.conf -v ./zrenderer.docker.conf:/zren/zrenderer.conf -v "D:\Work\Workspace\MiiXel2\GinReab\ggtdata\output\zout":/zren/output -v "D:\Work\Workspace\MiiXel2\GinReab\ggtdata\output":/zren/resources -p 11011:11011 thanakit/rovis:0.2
+cd G:\Workspace\MiiXel2\GinReab\ggtdata
+docker run -d --name zrenderer -v "G:\Workspace\MiiXel2\GinReab\ggtdata\accesstokens.conf":/zren/accesstokens.conf -v "G:\Workspace\MiiXel2\GinReab\ggtdata\/zrenderer.docker.conf":/zren/zrenderer.conf -v "G:\Workspace\MiiXel2\GinReab\ggtdata\output\zout":/zren/output -v "G:\Workspace\MiiXel2\GinReab\ggtdata\output\resource":/zren/resources -p 11011:11011 thanakit/rovis:0.2
 
 ## Server
 sudo docker run -d --name rorender \

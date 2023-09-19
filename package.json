@@ -11,7 +11,7 @@
   },
   "scripts": {
     "prepare": "husky install",
-    "precommit": "yarn lint-fix",
+    "precommit": "yarn lint:fix",
     "prepush": "yarn lint",
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
@@ -19,19 +19,21 @@
     "i18n:report": "vue-cli-service i18n:report --src \"./src/**/*.?(js|vue)\" --locales \"./src/locales/**/*.json\"",
     "create-env": "printenv > .env",
     "semantic-release": "semantic-release",
-    "lint": "eslint src/**/*.js src/**/*.vue",
-    "lint-fix": "eslint --fix src/**/*.js src/**/*.vue",
-    "pretty": "prettier --write src/**/*.js src/**/*.vue"
+    "lint": "eslint src/**/*.{js,vue}",
+    "lint:fix": "eslint --fix src/**/*.{js,vue}",
+    "pretty": "prettier --write src/**/*.{js,vue}"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.2",
     "@semantic-release/changelog": "^6.0.1",
     "@semantic-release/git": "^10.0.1",
+    "apng-js": "^1.1.1",
     "autoprefixer": "10.4.5",
     "bootstrap": "^5.1.3",
     "core-js": "^3.8.3",
     "dayjs": "^1.11.7",
     "express": "^4.18.1",
+    "gif.js": "^0.2.0",
     "semantic-release": "^19.0.3",
     "serve-static": "^1.15.0",
     "vue": "^3.2.13",
