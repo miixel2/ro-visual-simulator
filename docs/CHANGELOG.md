@@ -1,3 +1,10 @@
+# [1.12.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.11.2...v1.12.0) (2023-09-19)
+
+
+### Features
+
+* **img:** download image as gif ([db85aae](https://github.com/miixel2/ro-visual-simulator/commit/db85aae2be94b1a0de4b09962483c5c7ee6760a1))
+
 ## [1.11.2](https://github.com/miixel2/ro-visual-simulator/compare/v1.11.1...v1.11.2) (2023-09-18)
 
 
