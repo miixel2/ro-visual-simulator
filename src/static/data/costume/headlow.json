@@ -1,6 +1,7 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 31593, "name": "Costume Yellow Scarf", "viewId": 1170, "location": "Lower"},
     {"id": 31057, "name": "Costume Eremes Scarf (Black)", "viewId": 1501, "location": "Lower"},
     {"id": 31316, "name": "Costume Black Swallowtail Wings", "viewId": 0, "location": "Lower"},
     {"id": 31916, "name": "Costume Frill Tie", "viewId": 1988, "location": "Lower"},

@@ -1,6 +1,9 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 20550, "name": "Costume Aura of Violet", "viewId": 0, "location": "Garment"},
+    {"id": 20561, "name": "Costume Aura of Orchid", "viewId": 0, "location": "Garment"},
+    {"id": 480246, "name": "Costume Valkyrie Spear", "viewId": 154, "location": "Garment"},
     {"id": 480056, "name": "Costume Wavy Black Angel Wings", "viewId": 73, "location": "Garment"},
     {"id": 480198, "name": "Costume Laurel Wing", "viewId": 136, "location": "Garment"},
     {"id": 20507, "name": "Costume Poring Bag", "viewId": 16, "location": "Garment"},
