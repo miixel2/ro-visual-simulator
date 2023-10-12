@@ -1,6 +1,8 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 400495, "name": "Costume Crescent Helm", "viewId": 213, "location": "Upper"},
+    {"id": 400496, "name": "Costume White Fox Ears", "viewId": 2419, "location": "Upper"},
     {"id": 31591, "name": "Costume Crown of Saint", "viewId": 1117, "location": "Upper"},
     {"id": 20103, "name": "Costume Drooping Panda", "viewId": 1029, "location": "Upper"},
     {"id": 20250, "name": "Costume White Strong Hair", "viewId": 1317, "location": "Upper"},
