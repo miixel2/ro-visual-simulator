@@ -1,6 +1,8 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 410258, "name": "Costume Kabuki Mask", "viewId": 214, "location": "Middle"},
+    {"id": 420242, "name": "Costume Fluttering Haze", "viewId": 2420, "location": "Middle"},
     {"id": 31851, "name": "Costume Floating Shields", "viewId": 1949, "location": "Middle"},
     {"id": 19624, "name": "Costume Round Eyes", "viewId": 185, "location": "Middle"},
     {"id": 410245, "name": "Costume Brother's Keen Eyes", "viewId": 2399, "location": "Middle"},

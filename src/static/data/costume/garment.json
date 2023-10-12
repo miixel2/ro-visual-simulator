@@ -1,6 +1,10 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 480288, "name": "Costume Dark Lord Cloak", "viewId": 164, "location": "Garment"},
+    {"id": 480360, "name": "Costume Great Shuriken", "viewId": 190, "location": "Garment"},
+    {"id": 480361, "name": "Costume Evil Dual Swords", "viewId": 191, "location": "Garment"},
+    {"id": 480362, "name": "Costume White Nine Tails", "viewId": 192, "location": "Garment"},
     {"id": 20550, "name": "Costume Aura of Violet", "viewId": 0, "location": "Garment"},
     {"id": 20561, "name": "Costume Aura of Orchid", "viewId": 0, "location": "Garment"},
     {"id": 480246, "name": "Costume Valkyrie Spear", "viewId": 154, "location": "Garment"},

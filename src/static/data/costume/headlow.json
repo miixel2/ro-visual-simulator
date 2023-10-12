@@ -1,6 +1,8 @@
 {
   "items": [
     {"id": 0, "name": "X", "viewId": 0},
+    {"id": 420240, "name": "Costume Tsunade's Scroll", "viewId": 1090, "location": "Lower"},
+    {"id": 420241, "name": "Costume Temari Candy Hair", "viewId": 2418, "location": "Lower"},
     {"id": 31593, "name": "Costume Yellow Scarf", "viewId": 1170, "location": "Lower"},
     {"id": 31057, "name": "Costume Eremes Scarf (Black)", "viewId": 1501, "location": "Lower"},
     {"id": 31316, "name": "Costume Black Swallowtail Wings", "viewId": 0, "location": "Lower"},
