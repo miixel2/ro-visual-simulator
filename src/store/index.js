@@ -17,14 +17,16 @@ export default createStore({
             canvas: '200x200+100+150',
             outfit: 0,
         },
-        headgear_top_id: 0,
-        headgear_top_name: null,
-        headgear_mid_id: 0,
-        headgear_mid_name: null,
-        headgear_bottom_id: 0,
-        headgear_bottom_name: null,
-        garment_id: 0,
-        garment_name: null,
+        headgear_type: {
+            isTop: false,
+            isMid: false,
+            isBot: false,
+            isGarment: false,
+        },
+        headgear_top_item: {},
+        headgear_mid_item: {},
+        headgear_bottom_item: {},
+        garment_item: {},
         cash_mount_checked: 0,
         regular_mount_checked: 0,
     },
@@ -51,6 +53,9 @@ export default createStore({
         SAVE_HEADGEAR_TOP(state, viewId) {
             state.character.headgear[1] = viewId
         },
+        SAVE_HEADGEAR_TOP_ITEM(state, item) {
+            state.headgear_top_item = item
+        },
         SAVE_HEADGEAR_TOP_ID(state, itemId) {
             state.headgear_top_id = itemId
         },
@@ -59,6 +64,9 @@ export default createStore({
         },
         SAVE_HEADGEAR_MID(state, viewId) {
             state.character.headgear[2] = viewId
+        },
+        SAVE_HEADGEAR_MID_ITEM(state, item) {
+            state.headgear_mid_item = item
         },
         SAVE_HEADGEAR_MID_ID(state, itemId) {
             state.headgear_mid_id = itemId
@@ -69,6 +77,9 @@ export default createStore({
         SAVE_HEADGEAR_BOTTOM(state, viewId) {
             state.character.headgear[0] = viewId
         },
+        SAVE_HEADGEAR_BOTTOM_ITEM(state, item) {
+            state.headgear_bottom_item = item
+        },
         SAVE_HEADGEAR_BOTTOM_ID(state, itemId) {
             state.headgear_bottom_id = itemId
         },
@@ -77,6 +88,9 @@ export default createStore({
         },
         SAVE_GARMENT(state, viewId) {
             state.character.garment = viewId
+        },
+        SAVE_GARMENT_ITEM(state, item) {
+            state.garment_item = item
         },
         SAVE_GARMENT_ID(state, itemId) {
             state.garment_id = itemId
