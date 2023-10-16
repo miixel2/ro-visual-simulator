@@ -68,7 +68,7 @@
                                                             aria-selected="true"
                                                         >
                                                             <img
-                                                                v-lazy="{ src: item_top_src, delay: 500 }"
+                                                                v-lazy="{ src: item_top_src, delay: 250 }"
                                                                 alt="Item Top Tab"
                                                             />
                                                             <label v-if="$store.state.headgear_top_name !== null">
@@ -88,7 +88,7 @@
                                                             aria-selected="false"
                                                         >
                                                             <img
-                                                                v-lazy="{ src: item_mid_src, delay: 500 }"
+                                                                v-lazy="{ src: item_mid_src, delay: 250 }"
                                                                 alt="Item Mid Tab"
                                                             />
                                                             <label v-if="$store.state.headgear_mid_name !== null">
@@ -108,7 +108,7 @@
                                                             aria-selected="false"
                                                         >
                                                             <img
-                                                                v-lazy="{ src: item_bot_src, delay: 500 }"
+                                                                v-lazy="{ src: item_bot_src, delay: 250 }"
                                                                 alt="Item Bot Tab"
                                                             />
                                                             <label v-if="$store.state.headgear_bottom_name !== null">
@@ -128,7 +128,7 @@
                                                             aria-selected="false"
                                                         >
                                                             <img
-                                                                v-lazy="{ src: item_garment_src, delay: 500 }"
+                                                                v-lazy="{ src: item_garment_src, delay: 250 }"
                                                                 alt="Item Garment Tab"
                                                             />
                                                             <label v-if="$store.state.garment_name !== null">

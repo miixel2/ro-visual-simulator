@@ -8,7 +8,7 @@
         >
             <img
                 :id="item.id"
-                v-lazy="{ src: `${dp_img_url}/${item.id}.png`, delay: 500 }"
+                v-lazy="{ src: `${dp_img_url}/${item.id}.png`, delay: 250 }"
                 class="img-item"
                 :class="{
                     'item-selected': parseInt(item.id) === $store.state.headgear_top_id,
