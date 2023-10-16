@@ -114,28 +114,6 @@
                         />
                     </td>
                 </tr>
-                <!--                <tr>
-                    <td
-                        v-for="job in fourth_job"
-                        :key="job.id"
-                        class="text-center"
-                        :class="{
-                            'job-selected': job.id === this.selected_job,
-                        }"
-                    >
-                        <img
-                            :id="job.id"
-                            v-lazy="{ src: require('../../assets/img/job/icon_jobs_' + job.id + '.png'), delay: 250 }"
-                            class="job-image"
-                            :alt="job.name"
-                            :title="job.name"
-                            :name="job.name"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="top"
-                            @click="clickJob($event)"
-                        />
-                    </td>
-                </tr>-->
                 <tr>
                     <td
                         v-for="job in expanded_first_job"
@@ -211,28 +189,6 @@
                     <td colspan="1"></td>
                     <td colspan="13"></td>
                 </tr>
-                <!--                <tr>
-                    <td
-                        v-for="job in expanded_fourth_job"
-                        :key="job.id"
-                        class="text-center"
-                        :class="{
-                            'job-selected': job.id === this.selected_job,
-                        }"
-                    >
-                        <img
-                            :id="job.id"
-                            v-lazy="{ src: require('../../assets/img/job/icon_jobs_' + job.id + '.png'), delay: 250 }"
-                            class="job-image"
-                            :alt="job.name"
-                            :title="job.name"
-                            :name="job.name"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="top"
-                            @click="clickJob($event)"
-                        />
-                    </td>
-                </tr>-->
             </tbody>
         </table>
     </div>

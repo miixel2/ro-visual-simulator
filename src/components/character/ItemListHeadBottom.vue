@@ -2,7 +2,7 @@
     <ul class="ul-item-list">
         <li
             v-for="item in items"
-            v-show="item.name.toLowerCase().includes(item_filter.toLowerCase())"
+            v-show="item.name.toLowerCase().includes(itemFilter.toLowerCase())"
             :key="item.id"
             class="li-item"
         >
@@ -11,7 +11,7 @@
                 v-lazy="{ src: `${dp_img_url}/${item.id}.png`, delay: 250 }"
                 class="img-item"
                 :class="{
-                    'item-selected': parseInt(item.id) === $store.state.headgear_bottom_id,
+                    'item-selected': parseInt(item.id) === $store.state.headgear_bottom_item.id,
                     'item-disabled': parseInt(item.viewId) === 0,
                 }"
                 :viewId="item.viewId"
@@ -20,6 +20,7 @@
                 :alt="item.name"
                 :title="item.name"
                 :name="item.name"
+                :item="JSON.stringify(item)"
                 @click="clickItem($event)"
             />
         </li>
@@ -28,23 +29,124 @@
 
 <script>
 import { mapMutations } from 'vuex'
-import headLow from '../../static/data/costume/headlow.json'
+import items from '../../static/data/costume/items.json'
+
 export default {
     name: 'ItemListHeadBottom',
-    props: ['item_filter'],
+    props: ['itemFilter'],
     data() {
         return {
             dp_img_url: process.env.VUE_APP_ITEM_URL,
-            items: headLow.items,
+            items: items.filter(function (item) {
+                return item.bottom === true
+            }),
             active: false,
         }
     },
     methods: {
-        ...mapMutations(['SAVE_HEADGEAR_BOTTOM', 'SAVE_HEADGEAR_BOTTOM_ID', 'SAVE_HEADGEAR_BOTTOM_NAME']),
+        ...mapMutations([
+            'SAVE_HEADGEAR_TOP',
+            'SAVE_HEADGEAR_TOP_ID',
+            'SAVE_HEADGEAR_TOP_NAME',
+            'SAVE_HEADGEAR_MID',
+            'SAVE_HEADGEAR_MID_ID',
+            'SAVE_HEADGEAR_MID_NAME',
+            'SAVE_HEADGEAR_BOTTOM',
+            'SAVE_HEADGEAR_BOTTOM_ITEM',
+            'SAVE_HEADGEAR_TOP',
+            'SAVE_HEADGEAR_TOP_ITEM',
+            'SAVE_HEADGEAR_MID',
+            'SAVE_HEADGEAR_MID_ITEM',
+            'SAVE_GARMENT',
+            'SAVE_GARMENT_ITEM',
+        ]),
         clickItem(event) {
             this.SAVE_HEADGEAR_BOTTOM(parseInt(event.target.getAttribute('viewId')))
-            this.SAVE_HEADGEAR_BOTTOM_ID(parseInt(event.target.getAttribute('id')))
-            this.SAVE_HEADGEAR_BOTTOM_NAME(event.target.getAttribute('name'))
+            this.validBot()
+        },
+        validBot() {
+            const itemFormat = JSON.parse(event.target.getAttribute('item'))
+            const stateFormat = JSON.parse(JSON.stringify(this.$store.state))
+
+            const database = []
+            database.push(stateFormat.headgear_top_item)
+            database.push(stateFormat.headgear_mid_item)
+            database.push(stateFormat.headgear_bottom_item)
+            database.push(stateFormat.garment_item)
+            const novoItem = itemFormat
+
+            const itensParaRemover = database.filter(
+                (item) =>
+                    (item?.top && novoItem.top) ||
+                    (item?.middle && novoItem.middle) ||
+                    (item?.bottom && novoItem.bottom) ||
+                    (item?.garment && novoItem.garment)
+            )
+
+            itensParaRemover.forEach((item) => {
+                const index = database.indexOf(item)
+
+                if (index !== -1) {
+                    database.splice(index, 1)
+                }
+            })
+
+            const remover = itensParaRemover.filter((item) => item.id !== novoItem.id)
+            database.push(novoItem)
+
+            // remover
+            for (let index = 0; index < remover.length; index++) {
+                const item = remover[index]
+                const removeItem = { viewID: 0 }
+
+                if (item.top) {
+                    this.updateHeadgearTop(removeItem)
+                }
+                if (item.middle) {
+                    this.updateHeadgearMid(removeItem)
+                }
+                if (item.garment) {
+                    this.updateGarment(removeItem)
+                }
+            }
+
+            const itemTypes = []
+
+            if (itemFormat.top) {
+                itemTypes.push('TOP')
+                this.updateHeadgearTop(itemFormat)
+            }
+            if (itemFormat.middle) {
+                itemTypes.push('MID')
+                this.updateHeadgearMid(itemFormat)
+            }
+            if (itemFormat.bottom) {
+                itemTypes.push('BOT')
+            }
+            if (itemFormat.garment) {
+                itemTypes.push('GARMENT')
+                this.updateGarment(itemFormat)
+            }
+
+            itemFormat.location = itemTypes
+
+            this.SAVE_HEADGEAR_BOTTOM_ITEM(itemFormat)
+        },
+        updateHeadgearTop(item) {
+            this.SAVE_HEADGEAR_TOP(item.viewID)
+            this.SAVE_HEADGEAR_TOP_ITEM(item)
+        },
+        updateHeadgearMid(item) {
+            this.SAVE_HEADGEAR_MID(item.viewID)
+            this.SAVE_HEADGEAR_MID_ITEM(item)
+        },
+        updateHeadgearBot(item) {
+            this.SAVE_HEADGEAR_BOTTOM(item.viewID)
+            this.SAVE_HEADGEAR_BOTTOM_ITEM(item)
+        },
+        updateGarment(item) {
+            this.SAVE_GARMENT(item.viewID)
+            this.SAVE_GARMENT_ITEM(item)
         },
     },
 }
