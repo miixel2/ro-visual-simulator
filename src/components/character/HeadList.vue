@@ -4,7 +4,7 @@
             <li v-for="(head, index) in heads.human_male" :key="index">
                 <img
                     :id="head"
-                    v-lazy="{ src: require('../../assets/img/head/img_hairstyle' + head + '.png'), delay: 500 }"
+                    v-lazy="{ src: require('../../assets/img/head/img_hairstyle' + head + '.png'), delay: 250 }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
                     @click="clickHead($event)"
@@ -15,7 +15,7 @@
             <li v-for="(head, index) in heads.human_female" :key="index">
                 <img
                     :id="head"
-                    v-lazy="{ src: require('../../assets/img/head/img_hairstyle_girl' + head + '.png'), delay: 500 }"
+                    v-lazy="{ src: require('../../assets/img/head/img_hairstyle_girl' + head + '.png'), delay: 250 }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
                     @click="clickHead($event)"
