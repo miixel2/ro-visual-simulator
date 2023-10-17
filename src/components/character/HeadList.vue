@@ -28,7 +28,7 @@
                     :id="head"
                     v-lazy="{
                         src: require('../../assets/img/head/img_hairstyle_doramboy' + head + '.png'),
-                        delay: 500,
+                        delay: 250,
                     }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"
@@ -42,7 +42,7 @@
                     :id="head"
                     v-lazy="{
                         src: require('../../assets/img/head/img_hairstyle_doramgirl' + head + '.png'),
-                        delay: 500,
+                        delay: 250,
                     }"
                     class="li-head-normal"
                     :class="{ 'li-head-select': parseInt(head) === $store.state.character.head }"

@@ -176,7 +176,7 @@
                                                             <img
                                                                 v-lazy="{
                                                                     src: require(`../assets/img/interface/arrows.png`),
-                                                                    delay: 500,
+                                                                    delay: 250,
                                                                 }"
                                                             />
                                                             {{ $t('arrowHelperAfter') }}
