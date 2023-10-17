@@ -25,6 +25,7 @@ module.exports = {
                 allowModifiers: true,
             },
         ],
+        'vue/attribute-hyphenation': ['off'],
     },
     globals: {
         _: true,

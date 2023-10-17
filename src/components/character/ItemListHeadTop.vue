@@ -33,7 +33,7 @@ import items from '../../static/data/costume/items.json'
 
 export default {
     name: 'ItemListHeadTop',
-    props: ['itemFilter'],
+    props: { itemFilter: { type: String, default: '' } },
     data() {
         return {
             dp_img_url: process.env.VUE_APP_ITEM_URL,

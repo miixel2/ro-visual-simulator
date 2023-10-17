@@ -11,6 +11,17 @@ export default {
             img_src: '',
         }
     },
+    computed: {
+        ...mapState({
+            character: (state) => state.character,
+        }),
+    },
+    watch: {
+        '$store.state.character': {
+            deep: true,
+            handler: 'requestCharacter',
+        },
+    },
     methods: {
         async requestCharacter() {
             const char = JSON.stringify(this.character)
@@ -28,20 +39,10 @@ export default {
                     self.img_src = URL.createObjectURL(myBlob)
                 })
                 .catch(function (error) {
+                    // eslint-disable-next-line no-console
                     console.log('There has been a problem with character fetch operation: ' + error.message)
                 })
             localStorage.setItem('character', char)
-        },
-    },
-    computed: {
-        ...mapState({
-            character: (state) => state.character,
-        }),
-    },
-    watch: {
-        '$store.state.character': {
-            deep: true,
-            handler: 'requestCharacter',
         },
     },
 }

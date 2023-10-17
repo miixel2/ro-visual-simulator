@@ -23,7 +23,11 @@
 <script>
 export default {
     name: 'Footer',
-    props: ['projectName', 'projectGit', 'authorGit'],
+    props: {
+        projectName: { type: String, default: '' },
+        projectGit: { type: String, default: '' },
+        authorGit: { type: String, default: '' },
+    },
 }
 </script>
 

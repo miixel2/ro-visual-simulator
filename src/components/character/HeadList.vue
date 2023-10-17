@@ -142,6 +142,20 @@ export default {
             character: (state) => state.character,
         }),
     },
+    watch: {
+        '$store.state.character.gender': {
+            deep: true,
+            handler(newValue, oldValue) {
+                this.changeHeadList()
+            },
+        },
+        '$store.state.character.job': {
+            deep: true,
+            handler(newValue, oldValue) {
+                this.changeHeadList()
+            },
+        },
+    },
     methods: {
         ...mapMutations(['SAVE_HEAD']),
         clickHead(event) {
@@ -156,20 +170,6 @@ export default {
                 this.human_male = this.character.gender
                 this.human_female = !this.character.gender
             }
-        },
-    },
-    watch: {
-        '$store.state.character.gender': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.changeHeadList()
-            },
-        },
-        '$store.state.character.job': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.changeHeadList()
-            },
         },
     },
 }
