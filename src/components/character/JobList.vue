@@ -699,24 +699,6 @@ export default {
             selected_job: 0,
         }
     },
-    methods: {
-        ...mapMutations(['SAVE_JOB', 'SAVE_JOB_NAME']),
-        clickJob(event) {
-            this.selected_job = parseInt(event.target.id)
-            let jobId = this.selected_job
-            if (this.$store.state.cash_mount_checked) {
-                if (jobId in this.cash_mount_list) {
-                    jobId = this.cash_mount_list[this.selected_job]
-                }
-            } else if (this.$store.state.regular_mount_checked) {
-                if (jobId in this.regular_mount_list) {
-                    jobId = this.regular_mount_list[jobId]
-                }
-            }
-            this.SAVE_JOB(jobId)
-            this.SAVE_JOB_NAME(event.target.getAttribute('name'))
-        },
-    },
     watch: {
         '$store.state.cash_mount_checked': {
             deep: true,
@@ -751,6 +733,24 @@ export default {
                     })
                 }
             },
+        },
+    },
+    methods: {
+        ...mapMutations(['SAVE_JOB', 'SAVE_JOB_NAME']),
+        clickJob(event) {
+            this.selected_job = parseInt(event.target.id)
+            let jobId = this.selected_job
+            if (this.$store.state.cash_mount_checked) {
+                if (jobId in this.cash_mount_list) {
+                    jobId = this.cash_mount_list[this.selected_job]
+                }
+            } else if (this.$store.state.regular_mount_checked) {
+                if (jobId in this.regular_mount_list) {
+                    jobId = this.regular_mount_list[jobId]
+                }
+            }
+            this.SAVE_JOB(jobId)
+            this.SAVE_JOB_NAME(event.target.getAttribute('name'))
         },
     },
 }

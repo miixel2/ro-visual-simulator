@@ -28,6 +28,16 @@ export default {
             female_btn_state: 0,
         }
     },
+    watch: {
+        '$store.state.character.gender': {
+            handler(newValue, oldValue) {
+                this.clickSexBtn(newValue)
+            },
+        },
+    },
+    mounted() {
+        this.clickSexBtn(this.$store.state.character.gender)
+    },
     methods: {
         ...mapMutations(['SAVE_GENDER']),
         clickSexBtn(id) {
@@ -74,16 +84,6 @@ export default {
                 this.female_btn_src = require('../../assets/img/gender/bt_female_off.png')
             }
         },
-    },
-    watch: {
-        '$store.state.character.gender': {
-            handler(newValue, oldValue) {
-                this.clickSexBtn(newValue)
-            },
-        },
-    },
-    mounted() {
-        this.clickSexBtn(this.$store.state.character.gender)
     },
 }
 </script>

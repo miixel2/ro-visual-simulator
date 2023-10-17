@@ -42,7 +42,11 @@ export default {
     components: {
         LocaleSwitcher,
     },
-    props: ['logoImage', 'logoImageAlt', 'projectName'],
+    props: {
+        logoImage: { type: String, default: '' },
+        logoImageAlt: { type: String, default: '' },
+        projectName: { type: String, default: '' },
+    },
 }
 </script>
 

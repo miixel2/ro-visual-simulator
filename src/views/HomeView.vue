@@ -71,8 +71,8 @@
                                                                 v-lazy="{ src: item_top_src, delay: 250 }"
                                                                 alt="Item Top Tab"
                                                             />
-                                                            <label v-if="$store.state.headgear_top_name !== null">
-                                                                {{ $store.state.headgear_top_name }}
+                                                            <label v-if="$store.state.headgear_top_item.name !== null">
+                                                                {{ $store.state.headgear_top_item.name }}
                                                             </label>
                                                             <label v-else>{{ $t('top') }}</label>
                                                             <span>{{ $t('top') }}</span>
@@ -91,8 +91,8 @@
                                                                 v-lazy="{ src: item_mid_src, delay: 250 }"
                                                                 alt="Item Mid Tab"
                                                             />
-                                                            <label v-if="$store.state.headgear_mid_name !== null">
-                                                                {{ $store.state.headgear_mid_name }}
+                                                            <label v-if="$store.state.headgear_mid_item.name !== null">
+                                                                {{ $store.state.headgear_mid_item.name }}
                                                             </label>
                                                             <label v-else>{{ $t('mid') }}</label>
                                                             <span>{{ $t('mid') }}</span>
@@ -111,8 +111,10 @@
                                                                 v-lazy="{ src: item_bot_src, delay: 250 }"
                                                                 alt="Item Bot Tab"
                                                             />
-                                                            <label v-if="$store.state.headgear_bottom_name !== null">
-                                                                {{ $store.state.headgear_bottom_name }}
+                                                            <label
+                                                                v-if="$store.state.headgear_bottom_item.name !== null"
+                                                            >
+                                                                {{ $store.state.headgear_bottom_item.name }}
                                                             </label>
                                                             <label v-else>{{ $t('bot') }}</label>
                                                             <span>{{ $t('bot') }}</span>
@@ -327,6 +329,38 @@ export default {
             searchItemQuery: '',
         }
     },
+    watch: {
+        '$store.state.headgear_top_item.id': {
+            deep: true,
+            handler(newValue, oldValue) {
+                this.item_top_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
+            },
+        },
+        '$store.state.headgear_mid_item.id': {
+            deep: true,
+            handler(newValue, oldValue) {
+                this.item_mid_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
+            },
+        },
+        '$store.state.headgear_bottom_item.id': {
+            deep: true,
+            handler(newValue, oldValue) {
+                this.item_bot_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
+            },
+        },
+        '$store.state.garment_item.id': {
+            deep: true,
+            handler(newValue, oldValue) {
+                this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
+            },
+        },
+        '$store.state.character.jobName': {
+            deep: true,
+            handler(newValue, oldValue) {
+                this.selected_job = `${newValue}`
+            },
+        },
+    },
     mounted() {
         document.title = 'Ragnarok Online Visual Simulator'
         this.loadLocalStorage()
@@ -434,17 +468,17 @@ export default {
             }
         },
         updatePanelUrls() {
-            if (this.$store.state.headgear_top_id !== 0) {
-                this.item_top_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.headgear_top_id}.png`
+            if (this.$store.state.headgear_top_item.id !== 0) {
+                this.item_top_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.headgear_top_item.id}.png`
             }
-            if (this.$store.state.headgear_mid_id !== 0) {
-                this.item_mid_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.headgear_mid_id}.png`
+            if (this.$store.state.headgear_mid_item.id !== 0) {
+                this.item_mid_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.headgear_mid_item.id}.png`
             }
-            if (this.$store.state.headgear_bottom_id !== 0) {
-                this.item_bot_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.headgear_bottom_id}.png`
+            if (this.$store.state.headgear_bottom_item.id !== 0) {
+                this.item_bot_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.headgear_bottom_item.id}.png`
             }
-            if (this.$store.state.garment_id !== 0) {
-                this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.garment_id}.png`
+            if (this.$store.state.garment_item.id !== 0) {
+                this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${this.$store.state.garment_item.id}.png`
             }
         },
         downloadImage(jobName) {
@@ -474,38 +508,6 @@ export default {
                         gif.render()
                     })
                 })
-        },
-    },
-    watch: {
-        '$store.state.headgear_top_id': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.item_top_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.headgear_mid_id': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.item_mid_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.headgear_bottom_id': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.item_bot_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.garment_id': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.item_garment_src = `${process.env.VUE_APP_ITEM_URL}/${newValue}.png`
-            },
-        },
-        '$store.state.character.jobName': {
-            deep: true,
-            handler(newValue, oldValue) {
-                this.selected_job = `${newValue}`
-            },
         },
     },
 }

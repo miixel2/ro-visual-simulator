@@ -23,10 +23,22 @@ export default createStore({
             isBot: false,
             isGarment: false,
         },
-        headgear_top_item: {},
-        headgear_mid_item: {},
-        headgear_bottom_item: {},
-        garment_item: {},
+        headgear_top_item: {
+            id: 0,
+            name: '',
+        },
+        headgear_mid_item: {
+            id: 0,
+            name: '',
+        },
+        headgear_bottom_item: {
+            id: 0,
+            name: '',
+        },
+        garment_item: {
+            id: 0,
+            name: '',
+        },
         cash_mount_checked: 0,
         regular_mount_checked: 0,
     },
@@ -56,23 +68,11 @@ export default createStore({
         SAVE_HEADGEAR_TOP_ITEM(state, item) {
             state.headgear_top_item = item
         },
-        SAVE_HEADGEAR_TOP_ID(state, itemId) {
-            state.headgear_top_id = itemId
-        },
-        SAVE_HEADGEAR_TOP_NAME(state, name) {
-            state.headgear_top_name = name
-        },
         SAVE_HEADGEAR_MID(state, viewId) {
             state.character.headgear[2] = viewId
         },
         SAVE_HEADGEAR_MID_ITEM(state, item) {
             state.headgear_mid_item = item
-        },
-        SAVE_HEADGEAR_MID_ID(state, itemId) {
-            state.headgear_mid_id = itemId
-        },
-        SAVE_HEADGEAR_MID_NAME(state, name) {
-            state.headgear_mid_name = name
         },
         SAVE_HEADGEAR_BOTTOM(state, viewId) {
             state.character.headgear[0] = viewId
@@ -80,23 +80,11 @@ export default createStore({
         SAVE_HEADGEAR_BOTTOM_ITEM(state, item) {
             state.headgear_bottom_item = item
         },
-        SAVE_HEADGEAR_BOTTOM_ID(state, itemId) {
-            state.headgear_bottom_id = itemId
-        },
-        SAVE_HEADGEAR_BOTTOM_NAME(state, name) {
-            state.headgear_bottom_name = name
-        },
         SAVE_GARMENT(state, viewId) {
             state.character.garment = viewId
         },
         SAVE_GARMENT_ITEM(state, item) {
             state.garment_item = item
-        },
-        SAVE_GARMENT_ID(state, itemId) {
-            state.garment_id = itemId
-        },
-        SAVE_GARMENT_NAME(state, name) {
-            state.garment_name = name
         },
         SAVE_CHARACTER_POSITION(state, side) {
             if (side === 'left') {
