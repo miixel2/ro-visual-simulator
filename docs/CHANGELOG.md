@@ -1,3 +1,11 @@
+# [1.15.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.14.0...v1.15.0) (2023-10-17)
+
+
+### Features
+
+* **data:** amend store structure and lint ([b40a412](https://github.com/miixel2/ro-visual-simulator/commit/b40a412c53dd5cd535b6c116d88c46559bbd0692))
+* update costume item to support multiple locations ([18fa2b3](https://github.com/miixel2/ro-visual-simulator/commit/18fa2b37a0ae84bd9f48970bc0b9b6fcf2137a50))
+
 # [1.14.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.13.0...v1.14.0) (2023-10-12)
 
 
