@@ -92,7 +92,7 @@ export default {
             // remover
             for (let index = 0; index < remover.length; index++) {
                 const item = remover[index]
-                const removeItem = { viewID: 0 }
+                const removeItem = { viewId: 0 }
 
                 if (item.middle) {
                     this.updateHeadgearMid(removeItem)
@@ -128,19 +128,19 @@ export default {
             this.SAVE_HEADGEAR_TOP_ITEM(itemFormat)
         },
         updateHeadgearTop(item) {
-            this.SAVE_HEADGEAR_TOP(item.viewID)
+            this.SAVE_HEADGEAR_TOP(item.viewId)
             this.SAVE_HEADGEAR_TOP_ITEM(item)
         },
         updateHeadgearMid(item) {
-            this.SAVE_HEADGEAR_MID(item.viewID)
+            this.SAVE_HEADGEAR_MID(item.viewId)
             this.SAVE_HEADGEAR_MID_ITEM(item)
         },
         updateHeadgearBot(item) {
-            this.SAVE_HEADGEAR_BOTTOM(item.viewID)
+            this.SAVE_HEADGEAR_BOTTOM(item.viewId)
             this.SAVE_HEADGEAR_BOTTOM_ITEM(item)
         },
         updateGarment(item) {
-            this.SAVE_GARMENT(item.viewID)
+            this.SAVE_GARMENT(item.viewId)
             this.SAVE_GARMENT_ITEM(item)
         },
     },

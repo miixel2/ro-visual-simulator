@@ -196,7 +196,6 @@
   {"id": 400204, "name": "Costume Pink Witch Hat", "viewId": 2153 , "top":  true},
   {"id": 31161, "name": "Costume Tiger Mask", "viewId": 181 , "top":  true},
   {"id": 19540, "name": "Costume Rabbit Earplugs", "viewId": 515 , "top":  true},
-  {"id": 19424, "name": "Costume Master Cat", "viewId": 1806 , "top":  true},
   {"id": 436008, "name": "Costume Hwa Ho Jom Jong", "viewId": 2216 , "top":  true},
   {"id": 31030, "name": "Costume Tiger Face", "viewId": 483 , "top":  true},
   {"id": 20397, "name": "Costume Jakk", "viewId": 1415 , "top":  true},
@@ -208,7 +207,7 @@
 
   {"id": 410267, "name": "Costume Cinnamoroll", "viewId": 2427, "location": "Middle", "middle":  true},
   {"id": 410268, "name": "Costume Flying Cinnamoroll", "viewId": 2427, "location": "Middle", "middle":  true},
-  {"id": 19424, "name": "Costume Master Cat", "viewId": 1806, "location": "Middle-Lower", "middle":  true, "bottom":  true},
+  {"id": 19424, "name": "Costume Master Cat", "viewId": 1806, "location": "Middle", "middle":  true, "bottom":  true},
   {"id": 410258, "name": "Costume Kabuki Mask", "viewId": 214, "location": "Middle", "middle":  true},
   {"id": 420242, "name": "Costume Fluttering Haze", "viewId": 2420, "location": "Middle", "middle":  true},
   {"id": 31851, "name": "Costume Floating Shields", "viewId": 1949, "location": "Middle", "middle":  true},
