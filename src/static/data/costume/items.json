@@ -1,4 +1,5 @@
 [
+  {"id": 19705, "name": "Costume GOC Afro Wig Yellow", "viewId": 971, "location": "Upper" , "top":  true},
   {"id": 400495, "name": "Costume Crescent Helm", "viewId": 213, "location": "Upper" , "top":  true},
   {"id": 400496, "name": "Costume White Fox Ears", "viewId": 2419, "location": "Upper" , "top":  true},
   {"id": 31591, "name": "Costume Crown of Saint", "viewId": 1117, "location": "Upper" , "top":  true},
@@ -205,6 +206,9 @@
   {"id": 440010, "name": "Costume Bear Head", "viewId": 2147 , "top":  true},
   {"id": 20163, "name": "Costume Lamb Hat", "viewId": 1278 , "top":  true},
 
+  {"id": 410267, "name": "Costume Cinnamoroll", "viewId": 2427, "location": "Middle", "middle":  true},
+  {"id": 410268, "name": "Costume Flying Cinnamoroll", "viewId": 2427, "location": "Middle", "middle":  true},
+  {"id": 19424, "name": "Costume Master Cat", "viewId": 1806, "location": "Middle-Lower", "middle":  true, "bottom":  true},
   {"id": 410258, "name": "Costume Kabuki Mask", "viewId": 214, "location": "Middle", "middle":  true},
   {"id": 420242, "name": "Costume Fluttering Haze", "viewId": 2420, "location": "Middle", "middle":  true},
   {"id": 31851, "name": "Costume Floating Shields", "viewId": 1949, "location": "Middle", "middle":  true},
@@ -308,6 +312,8 @@
   {"id": 410127, "name": "Costume Spotlight", "viewId": 0, "middle":  true},
   {"id": 20439, "name": "Costume Glow Of New Year", "viewId": 0, "middle":  true},
 
+  {"id": 31819, "name": "Costume Dullahan Mask", "viewId": 1931, "location": "Lower" , "bottom":  true},
+  {"id": 420025, "name": "Costume One Eyed Jack", "viewId": 2023, "location": "Lower" , "bottom":  true},
   {"id": 420240, "name": "Costume Tsunade's Scroll", "viewId": 1090, "location": "Lower" , "bottom":  true},
   {"id": 420241, "name": "Costume Temari Candy Hair", "viewId": 2418, "location": "Lower" , "bottom":  true},
   {"id": 31593, "name": "Costume Yellow Scarf", "viewId": 1170, "location": "Lower" , "bottom":  true},
@@ -440,6 +446,13 @@
   {"id": 31172, "name": "Costume Roast Memory", "viewId": 1576 , "top":  true, "middle":  true, "bottom":  true},
   {"id": 440000, "name": "Costume Shark Hat", "viewId": 1919 , "top":  true, "middle":  true, "bottom":  true},
 
+  {"id": 20625, "name": "Costume Star Champion's Manteau", "viewId": 197, "location": "Garment", "garment":  true},
+  {"id": 20626, "name": "Costume Star Runner-Up Manteau", "viewId": 198, "location": "Garment", "garment":  true},
+  {"id": 400171, "name": "Costume Angel Feather", "viewId": 18, "location": "Garment", "garment":  true},
+  {"id": 480298, "name": "Costume Magic Wonderland", "viewId": null, "location": "Garment", "garment":  true},
+  {"id": 480318, "name": "Costume Divine Phoenix", "viewId": 178, "location": "Garment", "garment":  true},
+  {"id": 480243, "name": "Costume Cinnamoroll Bag", "viewId": 152, "location": "Garment", "garment":  true},
+  {"id": 480244, "name": "Costume Crown Cinnamoroll Bag", "viewId": 153, "location": "Garment", "garment":  true},
   {"id": 480288, "name": "Costume Dark Lord Cloak", "viewId": 164, "location": "Garment" , "garment":  true},
   {"id": 480360, "name": "Costume Great Shuriken", "viewId": 190, "location": "Garment" , "garment":  true},
   {"id": 480361, "name": "Costume Evil Dual Swords", "viewId": 191, "location": "Garment" , "garment":  true},
