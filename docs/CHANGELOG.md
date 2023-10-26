@@ -1,3 +1,10 @@
+## [1.16.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.16.0...v1.16.1) (2023-10-26)
+
+
+### Bug Fixes
+
+* view id var name ([8dc6b76](https://github.com/miixel2/ro-visual-simulator/commit/8dc6b764614d67b033fd7d718f3b6b76729254f1))
+
 # [1.16.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.15.0...v1.16.0) (2023-10-26)
 
 
