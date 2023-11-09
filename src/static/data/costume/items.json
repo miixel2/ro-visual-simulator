@@ -1,4 +1,5 @@
 [
+  {"id": 31160, "name": "Costume Rune Helm", "viewId": 1361, "top": true},
   {"id": 19705, "name": "Costume GOC Afro Wig Yellow", "viewId": 971, "location": "Upper" , "top":  true},
   {"id": 400495, "name": "Costume Crescent Helm", "viewId": 213, "location": "Upper" , "top":  true},
   {"id": 400496, "name": "Costume White Fox Ears", "viewId": 2419, "location": "Upper" , "top":  true},
@@ -205,6 +206,10 @@
   {"id": 440010, "name": "Costume Bear Head", "viewId": 2147 , "top":  true},
   {"id": 20163, "name": "Costume Lamb Hat", "viewId": 1278 , "top":  true},
 
+  {"id": 410277, "name": "Costume Ragdoll", "viewId": 2436, "middle": true},
+  {"id": 410289, "name": "Costume Baby Gloom Under Night", "viewId": 2481, "middle": true},
+  {"id": 410290, "name": "Costume Jellyfish", "viewId": 2482, "middle": true},
+  {"id": 410231, "name": "Costume Wonderland Tea Party", "viewId": 0, "middle": true},
   {"id": 410267, "name": "Costume Cinnamoroll", "viewId": 2427, "location": "Middle", "middle":  true},
   {"id": 410268, "name": "Costume Flying Cinnamoroll", "viewId": 2427, "location": "Middle", "middle":  true},
   {"id": 19424, "name": "Costume Master Cat", "viewId": 1806, "location": "Middle", "middle":  true, "bottom":  true},
@@ -311,6 +316,8 @@
   {"id": 410127, "name": "Costume Spotlight", "viewId": 0, "middle":  true},
   {"id": 20439, "name": "Costume Glow Of New Year", "viewId": 0, "middle":  true},
 
+  {"id": 420221, "name": "Costume Skia Hairstyle", "viewId": 2389, "bottom": true},
+  {"id": 420222, "name": "Costume Consecrate Fides Aureola", "viewId": 2396, "bottom": true},
   {"id": 31819, "name": "Costume Dullahan Mask", "viewId": 1931, "location": "Lower" , "bottom":  true},
   {"id": 420025, "name": "Costume One Eyed Jack", "viewId": 2023, "location": "Lower" , "bottom":  true},
   {"id": 420240, "name": "Costume Tsunade's Scroll", "viewId": 1090, "location": "Lower" , "bottom":  true},
@@ -445,6 +452,8 @@
   {"id": 31172, "name": "Costume Roast Memory", "viewId": 1576 , "top":  true, "middle":  true, "bottom":  true},
   {"id": 440000, "name": "Costume Shark Hat", "viewId": 1919 , "top":  true, "middle":  true, "bottom":  true},
 
+  {"id": 480344, "name": "Costume Half Dragon Princess Scythe", "viewId": 189, "garment": true},
+  {"id": 480282, "name": "Costume Ancient Dragon Spear", "viewId": 163, "garment": true},
   {"id": 20625, "name": "Costume Star Champion's Manteau", "viewId": 197, "location": "Garment", "garment":  true},
   {"id": 20626, "name": "Costume Star Runner-Up Manteau", "viewId": 198, "location": "Garment", "garment":  true},
   {"id": 400171, "name": "Costume Angel Feather", "viewId": 18, "location": "Garment", "garment":  true},
