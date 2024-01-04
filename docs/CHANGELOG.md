@@ -1,3 +1,10 @@
+## [1.18.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.18.0...v1.18.1) (2024-01-04)
+
+
+### Bug Fixes
+
+* add missing Bijou Hat ([70177db](https://github.com/miixel2/ro-visual-simulator/commit/70177db8e81332b536d0bcb94eed3ce6428311c2))
+
 # [1.18.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.17.0...v1.18.0) (2024-01-04)
 
 
