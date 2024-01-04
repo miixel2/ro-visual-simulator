@@ -62,10 +62,11 @@ Run following command with input file above to get information of costume item f
 
 ```
 #Run in WSL Ubuntu terminal
-for i in $(< ggt_costume_ids.json); do
-    echo "Fething for $i"
-    item=$(curl -s "https://www.divine-pride.net/api/database/Item/${i}?server=thROG&apiKey=2099a2704d2291dfa89392089e874d78")
-    echo "{\"id\": $i, \"name\": \"$(echo $item | jq -r '.name')\", \"viewId\": $(echo $item | jq -r '.classNum'), \"location\": \"$(echo $item | jq -r '.location')\"},"  >> ggt_costume_ids_update.json    
+for i in $(< 20240104_Costume.txt); do
+    itemUrl="https://www.divine-pride.net/api/database/Item/$i?server=thROG&apiKey=2099a2704d2291dfa89392089e874d78"
+    echo "Fething for $i with $itemUrl"
+    item=$(curl -s "$itemUrl")
+    echo "{\"id\": $i, \"name\": \"$(echo $item | jq -r '.name')\", \"viewId\": $(echo $item | jq -r '.classNum'), \"location\": \"$(echo $item | jq -r '.location')\"},"  >> 20240104_Costume_update.txt   
 done
 ```
 
