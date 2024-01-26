@@ -1,4 +1,6 @@
 [
+  {"id": 31628, "name": "Costume Dokebi Cap", "viewId": 430, "location": "Upper", "top": true},
+  {"id": 20447, "name": "Costume Rolling Poring", "viewId": 955, "location": "Upper", "top": true},
   {"id": 20288, "name": "Costume Bijou Hat", "viewId": 1334, "location": "Upper", "top": true},
   {"id": 31390, "name": "Costume Let It Snow", "viewId": 1690, "location": "Upper", "top": true},
   {"id": 31588, "name": "Costume Snow Flake Tiara", "viewId": 1799, "location": "Upper", "top": true},
@@ -211,6 +213,8 @@
   {"id": 440010, "name": "Costume Bear Head", "viewId": 2147 , "top":  true},
   {"id": 20163, "name": "Costume Lamb Hat", "viewId": 1278 , "top":  true},
 
+  {"id": 410278, "name": "Costume Blinking Bloody Eyes", "viewId": 2437, "middle": true},
+  {"id": 410200, "name": "Costume Butler Bunny", "viewId": 2362, "middle": true},
   {"id": 410277, "name": "Costume Ragdoll", "viewId": 2436, "middle": true},
   {"id": 410289, "name": "Costume Baby Gloom Under Night", "viewId": 2481, "middle": true},
   {"id": 410290, "name": "Costume Jellyfish", "viewId": 2482, "middle": true},
@@ -321,6 +325,7 @@
   {"id": 410127, "name": "Costume Spotlight", "viewId": 0, "middle":  true},
   {"id": 20439, "name": "Costume Glow Of New Year", "viewId": 0, "middle":  true},
 
+  {"id": 31583, "name": "Costume Will O the Wisp", "viewId": 880, "location": "Lower", "bottom": true},
   {"id": 31500, "name": "Costume Sparkler Stick", "viewId": 0, "location": "Lower", "bottom": true},
   {"id": 420221, "name": "Costume Skia Hairstyle", "viewId": 2389, "bottom": true},
   {"id": 420222, "name": "Costume Consecrate Fides Aureola", "viewId": 2396, "bottom": true},
@@ -458,6 +463,7 @@
   {"id": 31172, "name": "Costume Roast Memory", "viewId": 1576 , "top":  true, "middle":  true, "bottom":  true},
   {"id": 440000, "name": "Costume Shark Hat", "viewId": 1919 , "top":  true, "middle":  true, "bottom":  true},
 
+  {"id": 20524, "name": "Costume Shining Angel Wing", "viewId": 37, "location": "Garment", "garment": true},
   {"id": 20595, "name": "Costume Novice Red Backpack", "viewId": 51, "location": "Garment", "garment": true},
   {"id": 480252, "name": "Costume Mystic Wing", "viewId": 156, "location": "Garment", "garment": true},
   {"id": 20992, "name": "Costume New Year Fairy of Eden", "viewId": 95, "location": "Garment", "garment": true},
@@ -494,7 +500,7 @@
   {"id": 20563, "name": "Aura of Razer (3rd Anniversary)", "viewId": 0 , "garment":  true},
   {"id": 20620, "name": "Costume Songkran Water Gun", "viewId": 174 , "garment":  true},
   {"id": 480203,"name":  "Costume Blue Magic Circle", "viewId": 0 , "garment":  true},
-  {"id": 20621, "name": "Costume Dark Lord Manteau", "viewId": 0 , "garment":  true},
+  {"id": 20621, "name": "Costume Dark Lord Manteau", "viewId": 175 , "garment":  true},
   {"id": 480223, "name": "Costume Muramasa Blade", "viewId": 147 , "garment":  true},
   {"id": 480222, "name": "Costume Wagasa", "viewId": 146 , "garment":  true},
   {"id": 480221, "name": "Costume Nine Tails", "viewId": 145 , "garment":  true},
