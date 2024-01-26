@@ -1,3 +1,10 @@
+## [1.19.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.19.0...v1.19.1) (2024-01-26)
+
+
+### Bug Fixes
+
+* disable costume that unable to display ([e6b6ecf](https://github.com/miixel2/ro-visual-simulator/commit/e6b6ecf117d07b0552be5b4c0571d17eb9aa0224))
+
 # [1.19.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.18.1...v1.19.0) (2024-01-26)
 
 
