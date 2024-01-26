@@ -325,7 +325,7 @@
   {"id": 410127, "name": "Costume Spotlight", "viewId": 0, "middle":  true},
   {"id": 20439, "name": "Costume Glow Of New Year", "viewId": 0, "middle":  true},
 
-  {"id": 31583, "name": "Costume Will O the Wisp", "viewId": 880, "location": "Lower", "bottom": true},
+  {"id": 31583, "name": "Costume Will O the Wisp", "viewId": 0, "location": "Lower", "bottom": true},
   {"id": 31500, "name": "Costume Sparkler Stick", "viewId": 0, "location": "Lower", "bottom": true},
   {"id": 420221, "name": "Costume Skia Hairstyle", "viewId": 2389, "bottom": true},
   {"id": 420222, "name": "Costume Consecrate Fides Aureola", "viewId": 2396, "bottom": true},
@@ -463,7 +463,7 @@
   {"id": 31172, "name": "Costume Roast Memory", "viewId": 1576 , "top":  true, "middle":  true, "bottom":  true},
   {"id": 440000, "name": "Costume Shark Hat", "viewId": 1919 , "top":  true, "middle":  true, "bottom":  true},
 
-  {"id": 20524, "name": "Costume Shining Angel Wing", "viewId": 37, "location": "Garment", "garment": true},
+  {"id": 20524, "name": "Costume Shining Angel Wing", "viewId": 0, "location": "Garment", "garment": true},
   {"id": 20595, "name": "Costume Novice Red Backpack", "viewId": 51, "location": "Garment", "garment": true},
   {"id": 480252, "name": "Costume Mystic Wing", "viewId": 156, "location": "Garment", "garment": true},
   {"id": 20992, "name": "Costume New Year Fairy of Eden", "viewId": 95, "location": "Garment", "garment": true},
