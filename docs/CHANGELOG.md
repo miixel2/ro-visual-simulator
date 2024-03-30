@@ -1,3 +1,10 @@
+# [1.20.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.19.1...v1.20.0) (2024-03-30)
+
+
+### Features
+
+* add google adsense ([68521b1](https://github.com/miixel2/ro-visual-simulator/commit/68521b122380e7cce0af13546e58bf9c51fb5370))
+
 ## [1.19.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.19.0...v1.19.1) (2024-01-26)
 
 
