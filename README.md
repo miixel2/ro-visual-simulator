@@ -66,3 +66,17 @@ done
 ```
 
 Use record in `ggt_costume_ids_update.json` to update in `src/static/data/costume/*.json`
+
+### Zip and deploy data to server
+```shell
+# Rovis server extract command
+# Zip data from zextractor above as roggt_data_YYYYMMDD.zip
+
+# 1 clear current
+cd /usr/app/rovisual/rodata/data
+
+sudo rm -rf palette/ luafiles514/ imf/ sprite/
+
+# 2 extract new
+sudo unzip -o roggt_data_YYYYMMDD.zip |& tee -a ../extract_roggt_data_YYYYMMDD.log
+```
