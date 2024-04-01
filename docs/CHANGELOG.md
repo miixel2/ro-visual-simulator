@@ -1,3 +1,10 @@
+## [1.20.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.20.0...v1.20.1) (2024-04-01)
+
+
+### Bug Fixes
+
+* **docs:** update docs ([a5f0fb3](https://github.com/miixel2/ro-visual-simulator/commit/a5f0fb396917d8fcfe80f3bc786e682b23017891))
+
 # [1.20.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.19.1...v1.20.0) (2024-03-30)
 
 
