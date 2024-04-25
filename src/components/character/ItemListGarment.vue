@@ -29,7 +29,7 @@
 
 <script>
 import { mapMutations } from 'vuex'
-import items from '../../static/data/costume/items.json'
+import items from '../../static/data/costume/garment.json'
 export default {
     name: 'ItemListGarment',
     props: { itemFilter: { type: String, default: '' } },
