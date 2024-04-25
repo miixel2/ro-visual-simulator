@@ -1,3 +1,10 @@
+# [1.23.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.22.0...v1.23.0) (2024-04-25)
+
+
+### Features
+
+* separate costume item json file ([fb7f8d7](https://github.com/miixel2/ro-visual-simulator/commit/fb7f8d780575f1473a31f6f015cecc7e341c8748))
+
 # [1.22.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.21.0...v1.22.0) (2024-04-25)
 
 
