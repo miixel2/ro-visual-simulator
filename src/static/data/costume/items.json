@@ -1,4 +1,6 @@
 [
+  {"id": 400270, "name": "Costume Kannam on Head", "viewId":  1003, "location": "Upper", "top": true},
+  {"id": 31051, "name": "Costume Happy Summer Cap", "viewId":  1496, "location": "Upper", "top": true},
   {"id": 15858, "name": "Costume Choco Banana Hat", "viewId":  2087, "location": "Upper", "top": true},
   {"id": 20243, "name": "Costume Mint Chocolate Bonnet", "viewId":  1314, "location": "Upper", "top": true},
   {"id": 19698, "name": "Costume Looking for BF", "viewId":  352, "location": "Upper", "top": true},
@@ -223,6 +225,11 @@
   {"id": 440010, "name": "Costume Bear Head", "viewId": 2147 , "top":  true},
   {"id": 20163, "name": "Costume Lamb Hat", "viewId": 1278 , "top":  true},
 
+  {"id": 410262, "name": "Costume Sonic Minimi", "viewId": 2429, "middle": true},
+  {"id": 410263, "name": "Costume Super Sonic Minimi", "viewId": 2430, "middle": true},
+  {"id": 410264, "name": "Costume Tails Minimi", "viewId": 2431, "middle": true},
+  {"id": 410296, "name": "Costume Sake Bottle", "viewId": 2491, "middle": true},
+  {"id": 31056, "name": "Costume Flaming Blast Wave",  "viewId": 0, "middle": true},
   {"id": 410252, "name": "Costume Red Alien Sunglasses", "viewId": 2407, "middle": true},
   {"id": 15919, "name": "Costume Domovoy", "viewId": 2172, "middle": true},
   {"id": 31973, "name": "Costume Blossom Glasses", "viewId": 2119, "middle": true},
@@ -341,6 +348,9 @@
   {"id": 410127, "name": "Costume Spotlight", "viewId": 0, "middle":  true},
   {"id": 20439, "name": "Costume Glow Of New Year", "viewId": 0, "middle":  true},
 
+  {"id": 410265, "name": "Costume Power Ring Drop", "viewId": 2432, "location": "Lower", "bottom": true},
+  {"id": 420303, "name": "Costume Chaos Emerald", "viewId": 2434, "location": "Lower", "bottom": true},
+  {"id": 5914, "name": "Costume Flutter Butterfly Wings", "viewId": 0, "location": "Lower", "bottom": true},
   {"id": 420211, "name": "Costume Red Sleep Sheep", "viewId": 2277, "location": "Lower", "bottom": true},
   {"id": 31797, "name": "Costume Shih Tzu Hair", "viewId": 1921, "location": "Lower", "bottom": true},
   {"id": 420234, "name": "Costume Festival Stall", "viewId": 2412, "location": "Lower", "bottom": true},
@@ -470,11 +480,14 @@
   {"id": 19604, "name": "Costume Invisible Mask", "viewId": 0 , "bottom":  true},
   {"id": 31257, "name": "Costume Poring Jars Of Clay", "viewId": 0 , "bottom": true},
 
+  {"id": 430001, "name": "Costume Helm of Amon Ra", "viewId": 2094 , "top":  true, "middle":  true},
   {"id": 19823, "name": "Costume White Cat Hood", "viewId": 1052 , "top":  true, "middle":  true},
   {"id": 19840, "name": "Costume Helm Of Sun", "viewId": 138 , "top":  true, "middle":  true},
   {"id": 31028, "name": "Costume Black Cat Hoodie", "viewId": 1481 , "top":  true, "middle":  true},
   {"id": 20299, "name": "Costume Face Crasher", "viewId": 1341 , "middle":  true, "bottom":  true},
   {"id": 21206, "name": "Costume Nut Cracker", "viewId": 1991 , "middle":  true, "bottom":  true},
+  {"id": 440012, "name": "Costume Dr. Eggman Mask", "viewId":  2434, "top":  true, "middle":  true, "bottom":  true},
+  {"id": 20481, "name": "Costume Ifrit Mask", "viewId":  421, "top":  true, "middle":  true, "bottom":  true},
   {"id": 19850, "name": "Costume Bongun Hat", "viewId":  139, "top":  true, "middle":  true, "bottom":  true},
   {"id": 19610, "name": "Costume Whisper Mask", "viewId": 321 , "top":  true, "middle":  true, "bottom":  true},
   {"id": 20102, "name": "Costume Horse King", "viewId": 1189 , "top":  true, "middle":  true, "bottom":  true},
@@ -482,6 +495,8 @@
   {"id": 31172, "name": "Costume Roast Memory", "viewId": 1576 , "top":  true, "middle":  true, "bottom":  true},
   {"id": 440000, "name": "Costume Shark Hat", "viewId": 1919 , "top":  true, "middle":  true, "bottom":  true},
 
+  {"id": 20620, "name": "Costume Songkran Water Gun", "viewId": 174, "location": "Garment", "garment": true},
+  {"id": 480093, "name": "Costume Scepter", "viewId": 97, "location": "Garment", "garment": true},
   {"id": 480055, "name": "Costume Wavy Rudra Angel Wings", "viewId": 72, "location": "Garment", "garment": true},
   {"id": 20581, "name":  "Costume Soldier Backpack",  "viewId": 59, "location": "Garment", "garment": true},
   {"id": 480316, "name": "Costume Labrys", "viewId": 177, "location": "Garment", "garment": true},
