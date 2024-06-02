@@ -1,3 +1,10 @@
+## [1.24.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.24.0...v1.24.1) (2024-06-02)
+
+
+### Bug Fixes
+
+* add location properties ([9b15502](https://github.com/miixel2/ro-visual-simulator/commit/9b155028e4b36c0e1c5cbed8b060855da9948dcc))
+
 # [1.24.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.23.0...v1.24.0) (2024-06-02)
 
 
