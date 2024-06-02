@@ -1,4 +1,5 @@
 [
+  {"id": 440012, "name": "Costume Dr. Eggman Mask", "viewId":  2434, "top":  false, "middle":  false, "bottom":  true},
   {"id": 19817, "name": "Costume Dragon Breath", "viewId": 1050, "location": "Lower", "bottom": true},
   {"id": 420077, "name": "Costume Cat Footprints", "viewId": 2150, "location": "Lower", "bottom": true},
   {"id": 410265, "name": "Costume Power Ring Drop", "viewId": 2432, "location": "Lower", "bottom": true},
