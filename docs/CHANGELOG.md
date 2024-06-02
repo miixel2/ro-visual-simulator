@@ -1,3 +1,10 @@
+# [1.25.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.24.1...v1.25.0) (2024-06-02)
+
+
+### Features
+
+* Costume Dr. Eggman Mask to be separated part ([6bdb1d6](https://github.com/miixel2/ro-visual-simulator/commit/6bdb1d66a4d40f517cf80cbf2f53370ddfa52974))
+
 ## [1.24.1](https://github.com/miixel2/ro-visual-simulator/compare/v1.24.0...v1.24.1) (2024-06-02)
 
 
