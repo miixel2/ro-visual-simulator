@@ -1,4 +1,7 @@
 [
+  {"id": 480181, "name": "Costume Dragon Backpack", "viewId": 129, "location": "Garment"},
+  {"id": 480423, "name": "Costume Unicorn Fantasy Travel", "viewId": 211, "location": "Garment"},
+  {"id": 480408, "name": "Costume Dragon Wings", "viewId": 204, "location": "Garment"},
   {"id": 20620, "name": "Costume Songkran Water Gun", "viewId": 174, "location": "Garment", "garment": true},
   {"id": 480093, "name": "Costume Scepter", "viewId": 97, "location": "Garment", "garment": true},
   {"id": 480055, "name": "Costume Wavy Rudra Angel Wings", "viewId": 72, "location": "Garment", "garment": true},

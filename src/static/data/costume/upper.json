@@ -1,5 +1,5 @@
 [
-  {"id": 440012, "name": "Costume Dr. Eggman Mask", "viewId":  2434, "top":  true, "middle":  true, "bottom":  true},
+  {"id": 440012, "name": "Costume Dr. Eggman Mask", "viewId":  2434, "top":  true, "middle":  false, "bottom":  false},
   {"id": 20481, "name": "Costume Ifrit Mask", "viewId":  421, "top":  true, "middle":  true, "bottom":  true},
   {"id": 19850, "name": "Costume Bongun Hat", "viewId":  139, "top":  true, "middle":  true, "bottom":  true},
   {"id": 19610, "name": "Costume Whisper Mask", "viewId": 321 , "top":  true, "middle":  true, "bottom":  true},
@@ -13,6 +13,11 @@
   {"id": 19840, "name": "Costume Helm Of Sun", "viewId": 138 , "top":  true, "middle":  true},
   {"id": 31028, "name": "Costume Black Cat Hoodie", "viewId": 1481 , "top":  true, "middle":  true},
 
+  {"id": 20373, "name": "Costume Watermelon Hat", "viewId": 690, "location": "Upper", "top": true},
+  {"id": 31974, "name": "Costume Watermelon Headphone", "viewId": 2129, "location": "Upper", "top": true},
+  {"id": 19575, "name": "Costume Black Dragon's Ascension", "viewId": 863, "location": "Upper", "top": true},
+  {"id": 400311, "name": "Costume Helmet of Light and Darkness", "viewId": 2281, "location": "Upper", "top": true},
+  {"id": 400565, "name": "Costume Small Deviling Hat", "viewId": 957, "location": "Upper"},
   {"id": 400270, "name": "Costume Kannam on Head", "viewId":  1003, "location": "Upper", "top": true},
   {"id": 31051, "name": "Costume Happy Summer Cap", "viewId":  1496, "location": "Upper", "top": true},
   {"id": 15858, "name": "Costume Choco Banana Hat", "viewId":  2087, "location": "Upper", "top": true},

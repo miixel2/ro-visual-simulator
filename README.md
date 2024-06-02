@@ -57,11 +57,11 @@ Run following command with input file above to get information of costume item f
 
 ```
 #Run in WSL Ubuntu terminal
-for i in $(< 20240104_Costume.txt); do
+for i in $(< 20240602_Costume.json); do
     itemUrl="https://www.divine-pride.net/api/database/Item/$i?server=thROG&apiKey=2099a2704d2291dfa89392089e874d78"
     echo "Fething for $i with $itemUrl"
     item=$(curl -s "$itemUrl")
-    echo "{\"id\": $i, \"name\": \"$(echo $item | jq -r '.name')\", \"viewId\": $(echo $item | jq -r '.classNum'), \"location\": \"$(echo $item | jq -r '.location')\"},"  >> 20240104_Costume_update.txt   
+    echo "{\"id\": $i, \"name\": \"$(echo $item | jq -r '.name')\", \"viewId\": $(echo $item | jq -r '.classNum'), \"location\": \"$(echo $item | jq -r '.location')\"},"  >> 20240602_Costume_update.txt   
 done
 ```
 

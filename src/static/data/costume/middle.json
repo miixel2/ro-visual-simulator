@@ -2,6 +2,12 @@
   {"id": 20299, "name": "Costume Face Crasher", "viewId": 1341 , "middle":  true, "bottom":  true},
   {"id": 21206, "name": "Costume Nut Cracker", "viewId": 1991 , "middle":  true, "bottom":  true},
 
+  {"id": 410329, "name": "Costume Green Aura Dragon", "viewId": 2539, "location": "Middle", "middle": true},
+  {"id": 410330, "name": "Costume Red Aura Dragon", "viewId": 2540, "location": "Middle", "middle": true},
+  {"id": 410331, "name": "Costume Yellow Aura Dragon", "viewId": 2541, "location": "Middle", "middle": true},
+  {"id": 410212, "name": "Costume Little Abyss Dragon", "viewId": 2316, "location": "Middle", "middle": true},
+  {"id": 410276, "name": "Costume Ears of Grisly Soul", "viewId": 2212, "location": "Middle", "middle": true},
+  {"id": 410316, "name": "Costume Bear Candy Cart", "viewId": 2520, "location": "Middle"},
   {"id": 410262, "name": "Costume Sonic Minimi", "viewId": 2429, "middle": true},
   {"id": 410263, "name": "Costume Super Sonic Minimi", "viewId": 2430, "middle": true},
   {"id": 410264, "name": "Costume Tails Minimi", "viewId": 2431, "middle": true},

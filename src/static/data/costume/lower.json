@@ -1,4 +1,6 @@
 [
+  {"id": 19817, "name": "Costume Dragon Breath", "viewId": 1050, "location": "Lower", "bottom": true},
+  {"id": 420077, "name": "Costume Cat Footprints", "viewId": 2150, "location": "Lower", "bottom": true},
   {"id": 410265, "name": "Costume Power Ring Drop", "viewId": 2432, "location": "Lower", "bottom": true},
   {"id": 420303, "name": "Costume Chaos Emerald", "viewId": 0, "location": "Lower", "bottom": true},
   {"id": 5914, "name": "Costume Flutter Butterfly Wings", "viewId": 0, "location": "Lower", "bottom": true},
