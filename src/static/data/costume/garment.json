@@ -1,4 +1,6 @@
 [
+  {"id": 480419, "name": "Costume Cyber Sword", "viewId": 207, "location": "Garment", "garment": true},
+  {"id": 480420, "name": "Costume Cyber Rifle", "viewId": 208, "location": "Garment", "garment": true},
   {"id": 480181, "name": "Costume Dragon Backpack", "viewId": 129, "location": "Garment", "garment": true},
   {"id": 480423, "name": "Costume Unicorn Fantasy Travel", "viewId": 211, "location": "Garment", "garment": true},
   {"id": 480408, "name": "Costume Dragon Wings", "viewId": 204, "location": "Garment", "garment": true},
@@ -44,7 +46,6 @@
   {"id": 20529, "name": "Costume Commemorative Flag", "viewId": 28, "location": "Garment" , "garment":  true},
   {"id": 15926, "name": "Costume Beer Server", "viewId": 117 , "garment":  true},
   {"id": 20563, "name": "Aura of Razer (3rd Anniversary)", "viewId": 0 , "garment":  true},
-  {"id": 20620, "name": "Costume Songkran Water Gun", "viewId": 174 , "garment":  true},
   {"id": 480203,"name":  "Costume Blue Magic Circle", "viewId": 0 , "garment":  true},
   {"id": 20621, "name": "Costume Dark Lord Manteau", "viewId": 175 , "garment":  true},
   {"id": 480223, "name": "Costume Muramasa Blade", "viewId": 147 , "garment":  true},
