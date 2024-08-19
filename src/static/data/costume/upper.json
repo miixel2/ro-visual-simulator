@@ -1,4 +1,9 @@
 [
+  {"id": 400188, "name": "Costume Ragnarok Hairband", "viewId": 2179, "location": "Upper", "top":  true},
+  {"id": 400406, "name": "Costume Sweets Captive", "viewId": 2347, "location": "Upper", "top":  true},
+  {"id": 20496, "name": "Costume Black Shiba Inu Hat", "viewId": 894, "location": "Upper", "top":  true},
+  {"id": 31457, "name": "Costume Husky Hat", "viewId": 1016, "location": "Upper", "top":  true},
+
   {"id": 440012, "name": "Costume Dr. Eggman Mask", "viewId":  2434, "top":  true, "middle":  false, "bottom":  false},
   {"id": 20481, "name": "Costume Ifrit Mask", "viewId":  421, "top":  true, "middle":  true, "bottom":  true},
   {"id": 19850, "name": "Costume Bongun Hat", "viewId":  139, "top":  true, "middle":  true, "bottom":  true},

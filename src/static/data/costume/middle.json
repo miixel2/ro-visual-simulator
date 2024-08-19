@@ -1,8 +1,10 @@
 [
-  {"id": 440012, "name": "Costume Dr. Eggman Mask", "viewId":  2434, "top":  false, "middle":  true, "bottom":  false},
+  {"id": 410320, "name": "Costume Freyja's Distorted Blink Eyes", "viewId": 2528, "location": "Middle", "middle":  true},
+  {"id": 410350, "name": "Costume Kwaiii", "viewId": 2557, "location": "Middle", "middle":  true},
+  {"id": 440012, "name": "Costume Dr. Eggman Mask", "viewId":  2434, "middle":  true},
+
   {"id": 20299, "name": "Costume Face Crasher", "viewId": 1341 , "middle":  true, "bottom":  true},
   {"id": 21206, "name": "Costume Nut Cracker", "viewId": 1991 , "middle":  true, "bottom":  true},
-
   {"id": 410144, "name": "Costume Omega Golf Bag", "viewId": 2251, "location": "Middle", "middle": true},
   {"id": 410329, "name": "Costume Green Aura Dragon", "viewId": 2539, "location": "Middle", "middle": true},
   {"id": 410330, "name": "Costume Red Aura Dragon", "viewId": 2540, "location": "Middle", "middle": true},

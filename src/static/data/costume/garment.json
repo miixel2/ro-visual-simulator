@@ -1,4 +1,10 @@
 [
+  {"id": 480429, "name": "Costume Cat Donut", "viewId": 212, "location": "Garment", "garment": true},
+  {"id": 480450, "name": "Costume Honey Dipper", "viewId": 222, "location": "Garment", "garment": true},
+  {"id": 480433, "name": "Costume Twin Edge", "viewId": 216, "location": "Garment", "garment": true},
+  {"id": 410287, "name": "Costume Cosmic Connection", "viewId": 0, "location": "Garment", "garment": true},
+  {"id": 480461, "name": "Costume Ragdoll Face Bag", "viewId": 228, "location": "Garment", "garment": true},
+  {"id": 480436, "name": "Costume Baphomet Scythe", "viewId": 217, "location": "Garment", "garment": true},
   {"id": 480419, "name": "Costume Cyber Sword", "viewId": 207, "location": "Garment", "garment": true},
   {"id": 480420, "name": "Costume Cyber Rifle", "viewId": 208, "location": "Garment", "garment": true},
   {"id": 480181, "name": "Costume Dragon Backpack", "viewId": 129, "location": "Garment", "garment": true},
