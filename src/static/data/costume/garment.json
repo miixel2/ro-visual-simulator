@@ -1,4 +1,8 @@
 [
+  {"id": 480289, "name": "Costume Moonlight Bell", "viewId": 165, "location": "Garment", "garment": true},
+  {"id": 480082, "name": "Costume Sandalphon Wing", "viewId": 88, "location": "Garment", "garment": true},
+  {"id": 480207, "name": "Costume Traveller Bag", "viewId": 137, "location": "Garment", "garment": true},
+  {"id": 480445, "name": "Costume Good Luck Tai-Zi", "viewId": 221, "location": "Garment", "garment": true},
   {"id": 480429, "name": "Costume Cat Donut", "viewId": 212, "location": "Garment", "garment": true},
   {"id": 480450, "name": "Costume Honey Dipper", "viewId": 222, "location": "Garment", "garment": true},
   {"id": 480433, "name": "Costume Twin Edge", "viewId": 216, "location": "Garment", "garment": true},

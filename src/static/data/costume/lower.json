@@ -1,4 +1,9 @@
 [
+  {"id": 420181, "name": "Costume Eis Spinne", "viewId": 2317, "location": "Lower", "bottom":  true},
+  {"id": 31975, "name": "Costume Sweet Potato In Mouth", "viewId": 2154, "location": "Lower", "bottom":  true},
+  {"id": 20071, "name": "Costume Baby Wolf In Mouth", "viewId": 1235, "location": "Lower", "bottom":  true},
+  {"id": 420371, "name": "Costume Aura of Amon Ra", "viewId": 2094, "location": "Lower", "bottom":  true},
+  {"id": 420338, "name": "Costume Lazy Cat Luke", "viewId": null, "location": "Lower", "bottom":  true},
   {"id": 31300, "name": "Costume Warm Cat Muffler", "viewId": 1657, "location": "Lower", "bottom":  true},
   {"id": 420340, "name": "Costume Kitchen Car", "viewId": 2534, "location": "Lower", "bottom":  true},
   {"id": 420278, "name": "Costume Guillotine Cross Hair (Yellow)", "viewId": 2456, "location": "Lower", "bottom":  true},

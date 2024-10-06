@@ -1,0 +1,37 @@
+Top
+15858  - 2087 - Costume Choco Banana Hat
+
+
+
+Middle
+410252 - 2407 - Costume Red Alien Sunglasses
+
+
+Lower
+420211 - 2277 - Costume Red Sleep Sheep
+
+
+Garment
+480055 - 72 - Costume Wavy Rudra Angel Wings
+
+
+
+# Bash with WSL in G:\Workspace\MiiXel2\GinReab\ggtdata\
+for i in $(< 20240104_Costume.txt); do
+    itemUrl="https://www.divine-pride.net/api/database/Item/$i?server=thROG&apiKey=2099a2704d2291dfa89392089e874d78"
+    echo "Fething for $i with $itemUrl"
+    item=$(curl -s "$itemUrl")
+    echo "$item"
+    echo "{\"id\": $i, \"name\": \"$(echo $item | jq -r '.name')\", \"viewId\": $(echo $item | jq -r '.classNum'), \"location\": \"$(echo $item | jq -r '.location')\"},"  >> 20240104_Costume_update.txt   
+done
+
+
+# Rovis server extract command
+
+# 1 clear current
+cd /usr/app/rovisual/rodata/data
+
+sudo rm -rf palette/ luafiles514/ imf/ sprite/
+
+# 2 extract new
+sudo unzip -o roggt_data_20240819.zip |& tee -a ../extract_roggt_data_20240819.log
