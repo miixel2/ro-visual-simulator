@@ -1,3 +1,10 @@
+# [1.29.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.28.0...v1.29.0) (2024-12-26)
+
+
+### Features
+
+* add script to get update from ggt site ([a3fe3cb](https://github.com/miixel2/ro-visual-simulator/commit/a3fe3cbc8e0e9bf40283284b3c70b5964c2f0cb6))
+
 # [1.28.0](https://github.com/miixel2/ro-visual-simulator/compare/v1.27.0...v1.28.0) (2024-10-06)
 
 
